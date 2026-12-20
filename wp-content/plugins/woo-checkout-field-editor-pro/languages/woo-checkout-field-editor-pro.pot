@@ -1,0 +1,1931 @@
+# Copyright (C) 2026 ThemeHigh
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Checkout Field Editor for WooCommerce 2.2.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/woo-checkout-field-editor-pro\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-30T10:36:44+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: woo-checkout-field-editor-pro\n"
+
+#. Plugin Name of the plugin
+#: checkout-form-designer.php
+msgid "Checkout Field Editor for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: checkout-form-designer.php
+msgid "https://www.themehigh.com"
+msgstr ""
+
+#. Description of the plugin
+#: checkout-form-designer.php
+msgid "Customize WooCommerce checkout fields(Add, Edit, Delete and re-arrange fields)."
+msgstr ""
+
+#. Author of the plugin
+#: checkout-form-designer.php
+msgid "ThemeHigh"
+msgstr ""
+
+#: admin/class-thwcfd-admin-checkout-form-revamp.php:25
+msgid "You are not allowed to perform this action."
+msgstr ""
+
+#: admin/class-thwcfd-admin-checkout-form-revamp.php:33
+msgid "Unable to save the editor preference. Please try again."
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-block-field.php:404
+msgid "Value"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-block-field.php:573
+#: admin/class-thwcfd-admin-form-field.php:675
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:362
+#: admin/assets/dist/thwcfd-admin-v2.js:2479
+msgid "Options"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:40
+msgid "Text"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:41
+#: admin/class-thwcfd-admin-form-field.php:71
+msgid "Number"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:42
+msgid "Hidden"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:43
+msgid "Password"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:44
+#: admin/class-thwcfd-admin-form-field.php:67
+msgid "Email"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:45
+#: admin/class-thwcfd-admin-form-field.php:68
+msgid "Phone"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:46
+msgid "Textarea"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:47
+msgid "Radio"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:48
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/custom-select.js:103
+#: admin/assets/src/v2/components/field-table.js:171
+#: admin/assets/dist/thwcfd-admin-v2.js:2092
+#: admin/assets/dist/thwcfd-admin-v2.js:2673
+msgid "Select"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:49
+msgid "Multiselect"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:50
+msgid "Checkbox"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:51
+msgid "Checkbox Group"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:52
+msgid "Heading"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:53
+msgid "Datetime local"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:54
+msgid "Date"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:55
+msgid "Time"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:56
+msgid "Month"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:57
+msgid "Week"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:58
+#: admin/class-thwcfd-admin-form-field.php:72
+msgid "URL"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:59
+msgid "Paragraph"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:69
+msgid "Postcode"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:70
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:58
+#: admin/assets/dist/thwcfd-admin-v2.js:2560
+msgid "State"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:76
+msgid "Full width"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:77
+msgid "Half width left"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:78
+msgid "Half width right"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:91
+#: admin/class-thwcfd-admin-settings-block-fields.php:59
+#: admin/class-thwcfd-admin-settings-block-fields.php:97
+#: admin/class-thwcfd-admin-settings-general.php:92
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:155
+#: admin/assets/dist/thwcfd-admin-v2.js:2657
+msgid "Type"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:93
+#: admin/class-thwcfd-admin-settings-block-fields.php:58
+#: admin/class-thwcfd-admin-settings-block-fields.php:96
+#: admin/class-thwcfd-admin-settings-general.php:91
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:155
+#: admin/assets/dist/thwcfd-admin-v2.js:2657
+msgid "Name"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:94
+#: admin/class-thwcfd-admin-settings-block-fields.php:60
+#: admin/class-thwcfd-admin-settings-block-fields.php:98
+#: admin/class-thwcfd-admin-settings-general.php:93
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:155
+#: admin/assets/dist/thwcfd-admin-v2.js:2657
+msgid "Label"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:95
+msgid "Default Value"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:96
+#: admin/class-thwcfd-admin-settings-block-fields.php:61
+#: admin/class-thwcfd-admin-settings-block-fields.php:99
+#: admin/class-thwcfd-admin-settings-general.php:94
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:155
+#: admin/assets/dist/thwcfd-admin-v2.js:2657
+msgid "Placeholder"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:98
+msgid "Class"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:98
+msgid "Separate classes with comma"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:99
+msgid "Validation"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:99
+msgid "Select validations"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:104
+#: admin/class-thwcfd-admin-settings-block-fields.php:63
+#: admin/class-thwcfd-admin-settings-block-fields.php:101
+#: admin/class-thwcfd-admin-settings-general.php:96
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:155
+#: admin/assets/dist/thwcfd-admin-v2.js:2657
+msgid "Required"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:105
+msgid " Checked by default"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:107
+#: admin/class-thwcfd-admin-settings-block-fields.php:64
+#: admin/class-thwcfd-admin-settings-block-fields.php:102
+#: admin/class-thwcfd-admin-settings-general.php:97
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:155
+#: admin/assets/dist/thwcfd-admin-v2.js:2657
+msgid "Enabled"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:109
+msgid "Display in Emails"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:110
+msgid "Display on Order Detail Pages"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:151
+msgid "Save Field"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:154
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:103
+#: admin/assets/src/v2/components/section-modal.js:39
+#: admin/assets/dist/thwcfd-admin-v2.js:2220
+#: admin/assets/dist/thwcfd-admin-v2.js:2978
+msgid "Basic Info"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:186
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:379
+#: admin/assets/src/v2/components/section-modal.js:50
+#: admin/assets/dist/thwcfd-admin-v2.js:2496
+#: admin/assets/dist/thwcfd-admin-v2.js:2989
+msgid "Save & Close"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:189
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:378
+#: admin/assets/dist/thwcfd-admin-v2.js:2495
+msgid "Next"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:192
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:377
+#: admin/assets/dist/thwcfd-admin-v2.js:2494
+msgid "Back"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:206
+msgid "Basic Details"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:220
+msgid "Display Settings"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:683
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/js/inc/thwcfd-admin-field.js:456
+#: admin/assets/js/thwcfd-admin.js:971
+#: admin/assets/src/v2/components/field-modal.js:367
+#: admin/assets/dist/thwcfd-admin-v2.js:2484
+msgid "Option Value"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:684
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/js/inc/thwcfd-admin-field.js:457
+#: admin/assets/js/thwcfd-admin.js:972
+#: admin/assets/src/v2/components/field-modal.js:366
+#: admin/assets/dist/thwcfd-admin-v2.js:2483
+msgid "Option Text"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:686
+#: admin/assets/js/inc/thwcfd-admin-field.js:459
+#: admin/assets/js/thwcfd-admin.js:974
+msgid "Add new option"
+msgstr ""
+
+#: admin/class-thwcfd-admin-form-field.php:686
+#: admin/assets/js/inc/thwcfd-admin-field.js:460
+#: admin/assets/js/thwcfd-admin.js:975
+msgid "Remove option"
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:87
+msgid "You cannot manage checkout fields."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:101
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/api.js:87
+#: admin/assets/dist/thwcfd-admin-v2.js:1364
+msgid "Unable to dismiss the notice. Please try again."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:119
+#: admin/class-thwcfd-admin-rest-controller.php:133
+msgid "Invalid checkout type."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:126
+msgid "Invalid checkout action."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:140
+msgid "Billing Details"
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:140
+msgid "Shipping Details"
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:140
+msgid "Additional Details"
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:209
+#: admin/class-thwcfd-admin-rest-controller.php:462
+msgid "Invalid field data."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:214
+msgid "Invalid section or field action."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:219
+#: admin/class-thwcfd-admin-rest-controller.php:465
+msgid "The field no longer exists. Reload the editor."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:223
+msgid "This field type cannot be duplicated."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:237
+msgid "Invalid validation options."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:242
+#: admin/class-thwcfd-admin-rest-controller.php:476
+msgid "Invalid field property."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:248
+msgid "Use a name starting with a lowercase letter or underscore, followed by lowercase letters, numbers or underscores."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:251
+#: admin/class-thwcfd-admin-rest-controller.php:487
+msgid "A field with this name already exists."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:255
+#: admin/class-thwcfd-admin-rest-controller.php:482
+msgid "Default field names and types cannot be changed."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:258
+#: admin/class-thwcfd-admin-rest-controller.php:483
+msgid "Invalid field type."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:261
+#: admin/class-thwcfd-admin-rest-controller.php:484
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:329
+#: admin/assets/dist/thwcfd-admin-v2.js:2446
+msgid "Title is required"
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:261
+#: admin/class-thwcfd-admin-rest-controller.php:484
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:329
+#: admin/assets/dist/thwcfd-admin-v2.js:2446
+msgid "Content is required"
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:271
+#: admin/class-thwcfd-admin-rest-controller.php:500
+msgid "Invalid field options."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:275
+#: admin/class-thwcfd-admin-rest-controller.php:503
+msgid "Invalid field option."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:279
+#: admin/assets/js/inc/thwcfd-admin-field.js:375
+#: admin/assets/js/thwcfd-admin.js:890
+msgid "Default value must be a number."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:286
+msgid "Choose a default value from the field options."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:327
+msgid "Unable to save the field. Please try again."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:351
+#: admin/class-thwcfd-admin-rest-controller.php:529
+msgid "Invalid checkout table."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:359
+msgid "Invalid table data. Reload the editor and try again."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:363
+#: admin/class-thwcfd-admin-rest-controller.php:540
+msgid "This field cannot be required."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:373
+#: admin/class-thwcfd-admin-rest-controller.php:544
+msgid "The field list has changed. Reload the editor before saving."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:376
+#: admin/class-thwcfd-admin-settings-advanced.php:140
+#: admin/class-thwcfd-admin-settings-advanced.php:304
+#: admin/class-thwcfd-admin-settings-general.php:268
+#: admin/class-thwcfd-admin-settings-general.php:330
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:89
+#: admin/assets/dist/thwcfd-admin-v2.js:1904
+msgid "Your changes were not saved due to an error (or you made none!)."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:389
+msgid "Confirm resetting all Classic checkout fields."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:397
+msgid "Unable to reset all fields. Please try again."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:408
+msgid "Invalid REST nonce."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:451
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/api.js:83
+#: admin/assets/dist/thwcfd-admin-v2.js:1360
+msgid "Unable to save changes."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:467
+msgid "This field cannot be edited."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:468
+msgid "This field cannot be duplicated."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:469
+msgid "Default address fields cannot be duplicated."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:480
+msgid "Invalid field name or type."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:536
+msgid "Invalid table data."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:541
+msgid "Protected fields cannot be changed, removed or reordered."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:556
+msgid "Unable to save fields."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:565
+msgid "Confirm resetting all Block checkout fields."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:567
+msgid "Unable to reset fields."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:576
+msgid "Invalid section details."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:601
+msgid "Invalid settings data."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:605
+msgid "Invalid setting value."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:622
+msgid "Please enter plugin settings data."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:625
+#: admin/class-thwcfd-admin-rest-controller.php:627
+msgid "Invalid plugin settings data."
+msgstr ""
+
+#: admin/class-thwcfd-admin-rest-controller.php:635
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/api.js:96
+#: admin/assets/dist/thwcfd-admin-v2.js:1373
+msgid "Unable to save settings."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:64
+msgid "Use legacy admin UI"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:67
+msgid "Enable label override for address fields."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:70
+msgid "Enable placeholder override for address fields."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:73
+msgid "Enable class override for address fields."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:76
+msgid "Enable priority override for address fields."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:79
+msgid "Enable required validation override for address fields."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:102
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:116
+#: admin/assets/dist/thwcfd-admin-v2.js:1763
+msgid "Settings successfully reset."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:138
+#: admin/class-thwcfd-admin-settings-general.php:266
+#: admin/class-thwcfd-admin-settings-general.php:328
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:116
+#: admin/assets/src/v2/components/checkout-fields-panel.js:100
+#: admin/assets/src/v2/components/checkout-fields-panel.js:126
+#: admin/assets/src/v2/components/checkout-fields-panel.js:170
+#: admin/assets/dist/thwcfd-admin-v2.js:1763
+#: admin/assets/dist/thwcfd-admin-v2.js:1915
+#: admin/assets/dist/thwcfd-admin-v2.js:1941
+#: admin/assets/dist/thwcfd-admin-v2.js:1985
+msgid "Your changes were saved."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:173
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:102
+#: admin/assets/dist/thwcfd-admin-v2.js:1749
+msgid "Are you sure you want to reset to default settings? all your changes will be deleted."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:225
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:152
+#: admin/assets/dist/thwcfd-admin-v2.js:1799
+msgid "Backup and Import Settings"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:227
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:154
+#: admin/assets/dist/thwcfd-admin-v2.js:1801
+msgid "Plugin Settings Data"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:228
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:155
+#: admin/assets/dist/thwcfd-admin-v2.js:1802
+msgid "You can transfer the saved settings data between different installs by copying the text inside the text box. To import data from another install, replace the data in the text box with the one from another install and click \"Import Settings\"."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:245
+msgid "Import Settings"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:270
+msgid "The entered import settings data is invalid. Please try again with valid data."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-advanced.php:301
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:116
+#: admin/assets/dist/thwcfd-admin-v2.js:1763
+msgid "Your Settings Updated."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:62
+#: admin/class-thwcfd-admin-settings-block-fields.php:100
+#: admin/class-thwcfd-admin-settings-general.php:95
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:155
+#: admin/assets/dist/thwcfd-admin-v2.js:2657
+msgid "Validations"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:65
+#: admin/class-thwcfd-admin-settings-general.php:98
+#: admin/class-thwcfd-admin-settings-general.php:201
+msgid "Edit"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:72
+#: admin/class-thwcfd-admin-settings-general.php:105
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:151
+#: admin/assets/src/v2/components/field-modal.js:349
+#: admin/assets/src/v2/components/field-table.js:186
+#: admin/assets/dist/thwcfd-admin-v2.js:1966
+#: admin/assets/dist/thwcfd-admin-v2.js:2466
+#: admin/assets/dist/thwcfd-admin-v2.js:2688
+msgid "Add field"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:73
+#: admin/class-thwcfd-admin-settings-general.php:106
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/custom-select.js:110
+#: admin/assets/dist/thwcfd-admin-v2.js:2099
+msgid "Remove"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:74
+#: admin/class-thwcfd-admin-settings-general.php:107
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:153
+#: admin/assets/dist/thwcfd-admin-v2.js:1968
+msgid "Enable"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:75
+#: admin/class-thwcfd-admin-settings-general.php:108
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:154
+#: admin/assets/dist/thwcfd-admin-v2.js:1969
+msgid "Disable"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:78
+#: admin/class-thwcfd-admin-settings-general.php:111
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:134
+#: admin/assets/src/v2/components/checkout-fields-panel.js:162
+#: admin/assets/dist/thwcfd-admin-v2.js:1781
+#: admin/assets/dist/thwcfd-admin-v2.js:1977
+msgid "Save changes"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:79
+#: admin/class-thwcfd-admin-settings-general.php:112
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:161
+#: admin/assets/dist/thwcfd-admin-v2.js:1976
+msgid "Reset to default fields"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:80
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:92
+#: admin/assets/dist/thwcfd-admin-v2.js:1907
+msgid "Are you sure you want to reset to the default fields? All your changes will be deleted, and all sections will be restored to their default fields."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:103
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:156
+#: admin/assets/dist/thwcfd-admin-v2.js:2658
+msgid "Actions"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:186
+#: block/class-thwcfd-block-order-data.php:419
+#: block/class-thwcfd-block-order-data.php:547
+#: admin/assets/js/inc/thwcfd-admin.js:97
+#: admin/assets/js/thwcfd-admin.js:1297
+msgid "Yes"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:215
+#: admin/assets/js/inc/thwcfd-admin-field.js:93
+#: admin/assets/js/thwcfd-admin.js:608
+msgid "Edit Field"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:222
+msgid "Duplicate Field"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:233
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:185
+#: admin/assets/dist/thwcfd-admin-v2.js:2687
+msgid "No checkout fields found. Click on Add Field button to create new fields."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:323
+#: admin/class-thwcfd-admin-settings-general.php:286
+msgid "Your changes were not saved due to no fields found."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:377
+#: admin/class-thwcfd-admin-settings-general.php:77
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:100
+#: admin/assets/dist/thwcfd-admin-v2.js:1915
+msgid "Checkout fields successfully reset"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-block-fields.php:596
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/section-modal.js:37
+#: admin/assets/dist/thwcfd-admin-v2.js:2976
+msgid "Edit Section"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-general.php:32
+#: admin/class-thwcfd-admin-settings.php:25
+msgid "Checkout Fields"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-general.php:34
+#: admin/class-thwcfd-admin-settings.php:27
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/constants.js:8
+#: admin/assets/dist/thwcfd-admin-v2.js:3008
+msgid "Advanced Settings"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-general.php:35
+#: admin/class-thwcfd-admin-settings.php:28
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/constants.js:10
+#: admin/assets/dist/thwcfd-admin-v2.js:3010
+msgid "Premium Features"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-general.php:36
+#: admin/class-thwcfd-admin-settings.php:29
+msgid "Other Free Plugins"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-general.php:39
+msgid "Billing Fields"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-general.php:40
+msgid "Shipping Fields"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-general.php:41
+msgid "Additional Fields"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-general.php:113
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:92
+#: admin/assets/dist/thwcfd-admin-v2.js:1907
+msgid "Are you sure you want to reset to default fields? all your changes will be deleted."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-general.php:271
+#: admin/class-thwcfd-admin-settings-general.php:333
+msgid "Your changes were not saved due to an error."
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-themehigh-plugins.php:146
+msgid "Compatible Plugins"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-themehigh-plugins.php:184
+msgid "Other Plugins"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-themehigh-plugins.php:233
+msgid "Activated"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-themehigh-plugins.php:246
+msgid "Activate"
+msgstr ""
+
+#: admin/class-thwcfd-admin-settings-themehigh-plugins.php:267
+msgid "Install now"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:60
+msgid "WooCommerce Checkout Field Editor"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:60
+#: admin/class-thwcfd-admin.php:104
+msgid "Checkout Form"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:68
+msgid "WooCommerce"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:74
+msgid "Settings"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:76
+msgid "Get Pro"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:91
+msgid "Join Community"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:92
+msgid "Review us"
+msgstr ""
+
+#. translators: %s: Support team link
+#: admin/class-thwcfd-admin.php:155
+#, php-format
+msgid ""
+"Our Checkout Field Editor now supports WooCommerce Checkout Blocks!\n"
+"\t\t\t\t\t\t\tIf you're using Block Checkout, make sure to switch to the Block Checkout Fields tab, otherwise, your changes won’t be reflected. Have questions or need help? \n"
+"\t\t\t\t\t\t\tReach out to our  %s ."
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:158
+msgid " Support team"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:239
+msgid "Dismiss announcement"
+msgstr ""
+
+#. translators: %1$s and %2$s wrap the highlighted words in the announcement heading.
+#: admin/class-thwcfd-admin.php:249
+#, php-format
+msgid "A %1$sFresh New Experience%2$s Is Here"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:252
+msgid "Checkout Field Editor now features a cleaner, smarter interface for easier navigation & field management."
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:253
+msgid "Check our documentation for guidance."
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:254
+msgid "See Docs"
+msgstr ""
+
+#. translators: %s: plugin name in bold.
+#: admin/class-thwcfd-admin.php:499
+#, php-format
+msgid "Got a moment to review our %s?"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:500
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/app.js:222
+#: admin/assets/dist/thwcfd-admin-v2.js:1597
+msgid "Checkout Field Editor"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:505
+msgid "Review"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:506
+msgid "Later"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:508
+msgid "Dismiss review notice"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:599
+msgid "Close quick links"
+msgstr ""
+
+#: admin/class-thwcfd-admin.php:691
+msgid "ThemeHigh quick links"
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:20
+msgid "Checkout field editor Landing page"
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:38
+msgid "Welcome to Checkout Field Editor!"
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:40
+msgid "We’re excited to have you on board! Now, you can easily customize your WooCommerce checkout using both the Block Checkout Editor and the Classic Checkout Field Editor. Enjoy complete flexibility and control! "
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:44
+msgid "Get Started"
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:48
+msgid "Learn more about both editors to make the most out of your checkout"
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:54
+msgid "Read More!"
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:60
+msgid "We support both Classic and Block Checkout. Choose the one you're using"
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:61
+msgid "Which Checkout Fields should you use?"
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:72
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/constants.js:4
+#: admin/assets/dist/thwcfd-admin-v2.js:3004
+msgid "Classic Checkout"
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:78
+msgid "Use this if you’re still using the traditional WooCommerce checkout page."
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:84
+msgid "Compatible with older checkout layouts."
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:90
+msgid "Best for users who prefer the classic, non-block experience."
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:103
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/constants.js:5
+#: admin/assets/dist/thwcfd-admin-v2.js:3005
+msgid "Block Checkout"
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:109
+msgid "Use this if you’ve transitioned to WooCommerce’s new Block-based checkout."
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:115
+msgid "Easier to customize with block elements."
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:121
+msgid "Best for users looking for a more modern, flexible checkout design"
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:132
+msgid "Go with Classic Checkout Editor"
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:135
+msgid "Go with Block Checkout Editor"
+msgstr ""
+
+#: admin/thwcfd-landing-page.php:140
+msgid "Let's Get started"
+msgstr ""
+
+#. Translators: %s is the section ID.
+#: block/class-thwcfd-block-extend-store-endpoint.php:80
+#, php-format
+msgid "Additional checkout fields for section %s"
+msgstr ""
+
+#: block/class-thwcfd-block-order-data.php:419
+#: block/class-thwcfd-block-order-data.php:547
+msgid "No"
+msgstr ""
+
+#. translators: %s is the title of the field being validated.
+#: block/class-thwcfd-block.php:263
+#, php-format
+msgid "The provided %s is not a valid email address."
+msgstr ""
+
+#. translators: %s is the title of the field being validated.
+#: block/class-thwcfd-block.php:277
+#, php-format
+msgid "The provided %s is not a valid phone number."
+msgstr ""
+
+#. translators: %s is the title of the field being validated.
+#: block/class-thwcfd-block.php:291
+#, php-format
+msgid "The provided %s is not a valid postcode."
+msgstr ""
+
+#: includes/class-thwcfd.php:184
+msgid "Quick Feedback"
+msgstr ""
+
+#: includes/class-thwcfd.php:189
+#: includes/class-thwcfd.php:220
+msgid "Get Support"
+msgstr ""
+
+#: includes/class-thwcfd.php:193
+msgid "If you have a moment, please let us know why you want to deactivate this plugin"
+msgstr ""
+
+#: includes/class-thwcfd.php:212
+msgid "This form is only for getting your valuable feedback. We do not collect your personal data. To know more read our "
+msgstr ""
+
+#: includes/class-thwcfd.php:212
+msgid "Privacy Policy"
+msgstr ""
+
+#: includes/class-thwcfd.php:216
+msgid "Skip & Deactivate"
+msgstr ""
+
+#: includes/class-thwcfd.php:222
+msgid "Submit and Deactivate"
+msgstr ""
+
+#: includes/class-thwcfd.php:223
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-thwcfd.php:444
+msgid "Deactivate and "
+msgstr ""
+
+#: includes/class-thwcfd.php:446
+msgid "leave a review"
+msgstr ""
+
+#: includes/class-thwcfd.php:450
+msgid "Upgraded"
+msgstr ""
+
+#: includes/class-thwcfd.php:520
+msgid "Upgraded to premium."
+msgstr ""
+
+#: includes/class-thwcfd.php:527
+msgid "A specific feature is missing"
+msgstr ""
+
+#: includes/class-thwcfd.php:529
+msgid "Type in the feature"
+msgstr ""
+
+#: includes/class-thwcfd.php:534
+msgid "Found an error in the plugin/ Plugin was not working"
+msgstr ""
+
+#: includes/class-thwcfd.php:536
+msgid "Specify the issue"
+msgstr ""
+
+#: includes/class-thwcfd.php:541
+msgid "It was hard to use"
+msgstr ""
+
+#: includes/class-thwcfd.php:543
+msgid "How can we improve your experience?"
+msgstr ""
+
+#: includes/class-thwcfd.php:548
+msgid "I found a better Plugin"
+msgstr ""
+
+#: includes/class-thwcfd.php:550
+#: includes/class-thwcfd.php:564
+msgid "Could you please mention the plugin?"
+msgstr ""
+
+#: includes/class-thwcfd.php:562
+msgid "It’s a temporary deactivation - I’m troubleshooting an issue"
+msgstr ""
+
+#: includes/class-thwcfd.php:569
+msgid "Not mentioned here"
+msgstr ""
+
+#: includes/class-thwcfd.php:571
+msgid "Kindly tell us your reason, so that we can improve"
+msgstr ""
+
+#. translators: %s: Field label
+#: public/class-thwcfd-public-checkout.php:562
+#, php-format
+msgid "<strong>%s</strong> is not a valid number."
+msgstr ""
+
+#. translators: %s: Field label
+#: public/class-thwcfd-public-checkout.php:567
+#, php-format
+msgid "<strong>%s</strong> is not a valid url."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/api.js:6
+#: admin/assets/dist/thwcfd-admin-v2.js:1283
+msgid "Unable to renew your session. Check your connection or sign in again in another tab, then try again."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/api.js:46
+#: admin/assets/dist/thwcfd-admin-v2.js:1323
+msgid "Unable to connect to the settings API. Please try again."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/api.js:50
+#: admin/assets/dist/thwcfd-admin-v2.js:1327
+msgid "The server returned an invalid response. Please try again."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/legacy-recovery.js:23
+#: admin/assets/dist/thwcfd-admin-v2.js:2719
+msgid "Switch to the legacy editor"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/navigation.js:8
+#: admin/assets/dist/thwcfd-admin-v2.js:2781
+msgid "Plugin settings"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/custom-select.js:111
+#: admin/assets/dist/thwcfd-admin-v2.js:2100
+msgid "Clear selected items"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/custom-select.js:120
+#: admin/assets/dist/thwcfd-admin-v2.js:2109
+msgid "None"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:36
+#: admin/assets/dist/thwcfd-admin-v2.js:2153
+msgid "Basic"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:37
+#: admin/assets/dist/thwcfd-admin-v2.js:2154
+msgid "Choice"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:38
+#: admin/assets/dist/thwcfd-admin-v2.js:2155
+msgid "Date & Time"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:39
+#: admin/assets/src/v2/components/field-modal.js:282
+#: admin/assets/dist/thwcfd-admin-v2.js:2156
+#: admin/assets/dist/thwcfd-admin-v2.js:2399
+msgid "Content"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:70
+#: admin/assets/dist/thwcfd-admin-v2.js:2187
+msgid " Field names prefixed with billing_ or shipping_ will auto-fill with previous order values. Some names are reserved, using it will cause errors. e.g. \"address\" "
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:71
+#: admin/assets/src/v2/components/field-modal.js:72
+#: admin/assets/dist/thwcfd-admin-v2.js:2188
+#: admin/assets/dist/thwcfd-admin-v2.js:2189
+msgid "Enter a value to automatically fill this field when the page loads"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:73
+#: admin/assets/dist/thwcfd-admin-v2.js:2190
+msgid "A predefined format the input must match, like email or phone"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:74
+#: admin/assets/dist/thwcfd-admin-v2.js:2191
+msgid "Custom CSS classes applied to the field wrapper, separated by commas"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:75
+#: admin/assets/dist/thwcfd-admin-v2.js:2192
+msgid "The HTML tag used for the title, e.g. H3"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:76
+#: admin/assets/dist/thwcfd-admin-v2.js:2193
+msgid "Saves this field's value with the order"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:77
+#: admin/assets/dist/thwcfd-admin-v2.js:2194
+msgid "Saves this field's value to the user profile for future use"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:78
+#: admin/assets/dist/thwcfd-admin-v2.js:2195
+msgid "The main text shown as the heading."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:79
+#: admin/assets/dist/thwcfd-admin-v2.js:2196
+msgid "The text in this field will be displayed on the checkout page."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:82
+#: admin/assets/dist/thwcfd-admin-v2.js:2199
+msgid "Enter an option value to automatically choose when the page loads"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:83
+#: admin/assets/dist/thwcfd-admin-v2.js:2200
+msgid "Enter option values, separated by commas, to automatically choose when the page loads"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:84
+#: admin/assets/dist/thwcfd-admin-v2.js:2201
+msgid "Enter an option value to automatically select when the page loads"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:85
+#: admin/assets/dist/thwcfd-admin-v2.js:2202
+msgid "Enter option values, separated by commas, to automatically select when the page loads"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:86
+#: admin/assets/dist/thwcfd-admin-v2.js:2203
+msgid "Enter a value to store when this checkbox is checked. Defaults to \"1\" if left blank."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:89
+#: admin/assets/dist/thwcfd-admin-v2.js:2206
+msgid "The date and time shown before a customer makes a selection, in YYYY-MM-DDThh:mm format"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:90
+#: admin/assets/dist/thwcfd-admin-v2.js:2207
+msgid "The date shown before a customer makes a selection, in yyyy-mm-dd format"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:91
+#: admin/assets/dist/thwcfd-admin-v2.js:2208
+msgid "The time shown before a customer makes a selection, in hh:mm 24-hour format"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:92
+#: admin/assets/dist/thwcfd-admin-v2.js:2209
+msgid "The month shown before a customer makes a selection, in yyyy-MM format"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:93
+#: admin/assets/dist/thwcfd-admin-v2.js:2210
+msgid "The week shown before a customer makes a selection, in yyyy-Www format, e.g. 2017-W01"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:96
+#: admin/assets/dist/thwcfd-admin-v2.js:2213
+msgid "YYYY-MM-DDThh:mm"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:97
+#: admin/assets/dist/thwcfd-admin-v2.js:2214
+msgid "yyyy-mm-dd"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:98
+#: admin/assets/dist/thwcfd-admin-v2.js:2215
+msgid "hh:mm"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:99
+#: admin/assets/dist/thwcfd-admin-v2.js:2216
+msgid "yyyy-MM"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:100
+#: admin/assets/dist/thwcfd-admin-v2.js:2217
+msgid "yyyy-Www"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:104
+#: admin/assets/dist/thwcfd-admin-v2.js:2221
+msgid "Display Styles"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:107
+#: admin/assets/dist/thwcfd-admin-v2.js:2224
+msgid "Set the primary details for this field."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:108
+#: admin/assets/dist/thwcfd-admin-v2.js:2225
+msgid "Customize how this field looks and where it appears."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/js/inc/thwcfd-admin-field.js:10
+#: admin/assets/js/thwcfd-admin.js:525
+#: admin/assets/src/v2/components/field-modal.js:154
+#: admin/assets/dist/thwcfd-admin-v2.js:2271
+msgid "NAME/ID must begin with a lowercase letter ([a-z]) or underscores (\"_\") and may be followed by any number of lowercase letters, digits ([0-9]) and underscores (\"_\")"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:173
+#: admin/assets/dist/thwcfd-admin-v2.js:2290
+#, js-format
+msgid "Option %d"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:277
+#: admin/assets/dist/thwcfd-admin-v2.js:2394
+msgid "Field Type"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:278
+#: admin/assets/src/v2/components/field-modal.js:279
+#: admin/assets/dist/thwcfd-admin-v2.js:2395
+#: admin/assets/dist/thwcfd-admin-v2.js:2396
+msgid "Field Label"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:280
+#: admin/assets/dist/thwcfd-admin-v2.js:2397
+msgid "Field Name"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:282
+#: admin/assets/src/v2/components/section-modal.js:43
+#: admin/assets/dist/thwcfd-admin-v2.js:2399
+#: admin/assets/dist/thwcfd-admin-v2.js:2982
+msgid "Title"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:287
+#: admin/assets/dist/thwcfd-admin-v2.js:2404
+msgid "field_name"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:288
+#: admin/assets/dist/thwcfd-admin-v2.js:2405
+msgid "e.g. Choose an option"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:288
+#: admin/assets/dist/thwcfd-admin-v2.js:2405
+msgid "e.g. Choose options"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:288
+#: admin/assets/dist/thwcfd-admin-v2.js:2405
+msgid "Add a hint"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:289
+#: admin/assets/dist/thwcfd-admin-v2.js:2406
+msgid "e.g. Delivery Details"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:289
+#: admin/assets/dist/thwcfd-admin-v2.js:2406
+msgid "e.g. Please review our return policy before submitting"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/js/inc/thwcfd-admin-field.js:93
+#: admin/assets/js/thwcfd-admin.js:608
+#: admin/assets/src/v2/components/field-modal.js:289
+#: admin/assets/dist/thwcfd-admin-v2.js:2406
+msgid "New Field"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:318
+#: admin/assets/dist/thwcfd-admin-v2.js:2435
+msgid "Type is required"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:324
+#: admin/assets/dist/thwcfd-admin-v2.js:2441
+msgid "Name is required"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:349
+#: admin/assets/dist/thwcfd-admin-v2.js:2466
+msgid "Copy field"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:349
+#: admin/assets/src/v2/components/field-table.js:179
+#: admin/assets/dist/thwcfd-admin-v2.js:2466
+#: admin/assets/dist/thwcfd-admin-v2.js:2681
+msgid "Edit field"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:350
+#: admin/assets/src/v2/components/section-modal.js:37
+#: admin/assets/dist/thwcfd-admin-v2.js:2467
+#: admin/assets/dist/thwcfd-admin-v2.js:2976
+msgid "Close"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:352
+#: admin/assets/dist/thwcfd-admin-v2.js:2469
+msgid "Field settings"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:365
+#: admin/assets/dist/thwcfd-admin-v2.js:2482
+msgid "Reorder option"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:365
+#: admin/assets/src/v2/components/field-table.js:166
+#: admin/assets/dist/thwcfd-admin-v2.js:2482
+#: admin/assets/dist/thwcfd-admin-v2.js:2668
+msgid "Drag to reorder, or use the Up and Down arrow keys."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:366
+#: admin/assets/dist/thwcfd-admin-v2.js:2483
+msgid "Option text"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:367
+#: admin/assets/dist/thwcfd-admin-v2.js:2484
+msgid "Option value"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:368
+#: admin/assets/dist/thwcfd-admin-v2.js:2485
+msgid "Add option"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-modal.js:368
+#: admin/assets/dist/thwcfd-admin-v2.js:2485
+msgid "Delete option"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/section-modal.js:39
+#: admin/assets/dist/thwcfd-admin-v2.js:2978
+msgid "Set the primary details for this section."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/section-modal.js:42
+#: admin/assets/dist/thwcfd-admin-v2.js:2981
+msgid "Display Position"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/section-modal.js:42
+#: admin/assets/dist/thwcfd-admin-v2.js:2981
+msgid "Position can be changed from the Block Editor"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/section-modal.js:44
+#: admin/assets/dist/thwcfd-admin-v2.js:2983
+msgid "Description"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/section-modal.js:44
+#: admin/assets/dist/thwcfd-admin-v2.js:2983
+msgid "Add optional helper text"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/section-modal.js:45
+#: admin/assets/dist/thwcfd-admin-v2.js:2984
+msgid "Name/ID"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/section-modal.js:46
+#: admin/assets/dist/thwcfd-admin-v2.js:2985
+msgid "Show section title on the checkout page"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:57
+#: admin/assets/dist/thwcfd-admin-v2.js:2559
+msgid "Country"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:59
+#: admin/assets/dist/thwcfd-admin-v2.js:2561
+msgid "City"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:153
+#: admin/assets/dist/thwcfd-admin-v2.js:2655
+msgid "Reorder"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:154
+#: admin/assets/dist/thwcfd-admin-v2.js:2656
+msgid "Select all fields"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:161
+#: admin/assets/dist/thwcfd-admin-v2.js:2663
+msgid "Required validation is not applicable to Heading and Paragraph fields because they do not accept customer input."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:162
+#: admin/assets/dist/thwcfd-admin-v2.js:2664
+msgid "Removing the country field causes checkout error"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:166
+#: admin/assets/dist/thwcfd-admin-v2.js:2668
+msgid "Reorder field"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:171
+#: admin/assets/src/v2/components/field-table.js:179
+#: admin/assets/dist/thwcfd-admin-v2.js:2673
+#: admin/assets/dist/thwcfd-admin-v2.js:2681
+msgid "Undo delete field"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:177
+#: admin/assets/dist/thwcfd-admin-v2.js:2679
+msgid "required"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:178
+#: admin/assets/dist/thwcfd-admin-v2.js:2680
+msgid "enabled"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:179
+#: admin/assets/dist/thwcfd-admin-v2.js:2681
+msgid "Duplicate field"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:179
+#: admin/assets/dist/thwcfd-admin-v2.js:2681
+msgid "Delete field"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/field-table.js:185
+#: admin/assets/dist/thwcfd-admin-v2.js:2687
+msgid "No fields match your search."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:134
+#: admin/assets/src/v2/components/notice-toast.js:19
+#: admin/assets/dist/thwcfd-admin-v2.js:1949
+#: admin/assets/dist/thwcfd-admin-v2.js:2809
+msgid "Dismiss notice"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:85
+#: admin/assets/src/v2/components/checkout-fields-panel.js:46
+#: admin/assets/dist/thwcfd-admin-v2.js:1732
+#: admin/assets/dist/thwcfd-admin-v2.js:1861
+msgid "You have unsaved changes. Leave without saving?"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:133
+#: admin/assets/dist/thwcfd-admin-v2.js:1948
+msgid "You're currently editing Classic Checkout fields. If your store uses Block Checkout, the fields added here won't appear on your checkout page."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:133
+#: admin/assets/dist/thwcfd-admin-v2.js:1948
+msgid "Find out which one you use."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:139
+#: admin/assets/dist/thwcfd-admin-v2.js:1954
+msgid "Checkout sections"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:144
+#: admin/assets/dist/thwcfd-admin-v2.js:1959
+msgid "Edit section"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:152
+#: admin/assets/dist/thwcfd-admin-v2.js:1967
+msgid "Delete"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:158
+#: admin/assets/dist/thwcfd-admin-v2.js:1973
+msgid "Search fields"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/checkout-fields-panel.js:158
+#: admin/assets/dist/thwcfd-admin-v2.js:1973
+msgid "Search fields..."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:52
+#: admin/assets/dist/thwcfd-admin-v2.js:1699
+msgid "Switches back to the old version of the admin interface"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:103
+#: admin/assets/dist/thwcfd-admin-v2.js:1750
+msgid "Replace existing settings with this backup?"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:128
+#: admin/assets/dist/thwcfd-admin-v2.js:1775
+msgid "Advanced settings sections"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:129
+#: admin/assets/dist/thwcfd-admin-v2.js:1776
+msgid "General"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:130
+#: admin/assets/dist/thwcfd-admin-v2.js:1777
+msgid "Backup & Import"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:133
+#: admin/assets/dist/thwcfd-admin-v2.js:1780
+msgid "Reset to default"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:142
+#: admin/assets/dist/thwcfd-admin-v2.js:1789
+msgid "Locale Override Settings"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:142
+#: admin/assets/dist/thwcfd-admin-v2.js:1789
+msgid "Enable these overrides to replace the WooCommerce default address field behavior."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:152
+#: admin/assets/dist/thwcfd-admin-v2.js:1799
+msgid "Transfer plugin settings to another site"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:77
+#: admin/assets/dist/thwcfd-admin-v2.js:1724
+msgid "Unable to copy settings data."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:158
+#: admin/assets/dist/thwcfd-admin-v2.js:1805
+msgid "Copied"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:158
+#: admin/assets/dist/thwcfd-admin-v2.js:1805
+msgid "Copy plugin settings data"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/advanced-settings-panel.js:161
+#: admin/assets/dist/thwcfd-admin-v2.js:1808
+msgid "Save settings"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/components/loading-state.js:8
+#: admin/assets/dist/thwcfd-admin-v2.js:2730
+msgid "Loading checkout field editor data"
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/api.js:74
+#: admin/assets/src/v2/app.js:66
+#: admin/assets/dist/thwcfd-admin-v2.js:1351
+#: admin/assets/dist/thwcfd-admin-v2.js:1441
+msgid "Unable to load settings."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/app.js:234
+#: admin/assets/dist/thwcfd-admin-v2.js:1609
+msgid "Couldn’t load checkout settings."
+msgstr ""
+
+#: admin/assets/dist/thwcfd-admin-v2.js:1
+#: admin/assets/src/v2/app.js:242
+#: admin/assets/dist/thwcfd-admin-v2.js:1617
+msgid "Try again"
+msgstr ""
+
+#: admin/assets/js/inc/thwcfd-admin-field.js:361
+#: admin/assets/js/thwcfd-admin.js:876
+msgid "Enter default value given in the options."
+msgstr ""
+
+#: admin/assets/js/inc/thwcfd-admin-field.js:368
+#: admin/assets/js/thwcfd-admin.js:883
+msgid "Enter default values given in the options."
+msgstr ""
+
+#: block/assets/dist/additional-sections-frontend.js:1
+#: block/assets/dist/additional-sections.js:1
+#: block/assets/dist/contact-info-section-frontend.js:1
+#: block/assets/dist/contact-info-section.js:1
+#: block/assets/js/components/select/index.js:27
+#: block/assets/dist/additional-sections-frontend.js:727
+#: block/assets/dist/additional-sections.js:914
+#: block/assets/dist/contact-info-section-frontend.js:393
+#: block/assets/dist/contact-info-section.js:502
+msgid "Please select a valid option"
+msgstr ""
+
+#. translators: %s will be label of the field. For example "country/region".
+#: block/assets/dist/additional-sections-frontend.js:4
+#: block/assets/dist/additional-sections.js:4
+#: block/assets/dist/contact-info-section-frontend.js:4
+#: block/assets/dist/contact-info-section.js:4
+#: block/assets/js/components/select/index.js:45
+#: block/assets/dist/additional-sections-frontend.js:745
+#: block/assets/dist/additional-sections.js:932
+#: block/assets/dist/contact-info-section-frontend.js:411
+#: block/assets/dist/contact-info-section.js:520
+#, js-format
+msgid "Select a %s"
+msgstr ""
+
+#: block/assets/dist/additional-sections-frontend.js:4
+#: block/assets/dist/additional-sections.js:4
+#: block/assets/dist/contact-info-section-frontend.js:4
+#: block/assets/dist/contact-info-section.js:4
+#: block/assets/js/components/radio-control/index.js:21
+#: block/assets/dist/additional-sections-frontend.js:490
+#: block/assets/dist/additional-sections.js:677
+#: block/assets/dist/contact-info-section-frontend.js:156
+#: block/assets/dist/contact-info-section.js:265
+msgid "Please select an option"
+msgstr ""
+
+#: block/assets/dist/additional-sections-frontend.js:4
+#: block/assets/dist/additional-sections.js:4
+#: block/assets/dist/contact-info-section-frontend.js:4
+#: block/assets/dist/contact-info-section.js:4
+#: block/assets/js/components/custom-validation-handler.js:37
+#: block/assets/dist/additional-sections-frontend.js:414
+#: block/assets/dist/additional-sections.js:408
+#: block/assets/dist/contact-info-section-frontend.js:80
+#: block/assets/dist/contact-info-section.js:96
+msgid "Please enter a valid email address"
+msgstr ""
+
+#: block/assets/dist/additional-sections-frontend.js:4
+#: block/assets/dist/additional-sections.js:4
+#: block/assets/dist/contact-info-section-frontend.js:4
+#: block/assets/dist/contact-info-section.js:4
+#: block/assets/js/components/custom-validation-handler.js:30
+#: block/assets/dist/additional-sections-frontend.js:407
+#: block/assets/dist/additional-sections.js:401
+#: block/assets/dist/contact-info-section-frontend.js:73
+#: block/assets/dist/contact-info-section.js:89
+msgid "Please enter a valid URL"
+msgstr ""
+
+#: block/assets/dist/additional-sections-frontend.js:4
+#: block/assets/dist/additional-sections.js:4
+#: block/assets/dist/contact-info-section-frontend.js:4
+#: block/assets/dist/contact-info-section.js:4
+#: block/assets/js/components/custom-validation-handler.js:23
+#: block/assets/dist/additional-sections-frontend.js:400
+#: block/assets/dist/additional-sections.js:394
+#: block/assets/dist/contact-info-section-frontend.js:66
+#: block/assets/dist/contact-info-section.js:82
+msgid "Please enter a valid Phone Number"
+msgstr ""
