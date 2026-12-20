@@ -36,7 +36,7 @@ final class TMC_Checkout_Settings {
 		?>
 		<div id="tmc-checkout-feature-panel" style="background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #2271b1; padding: 12px 16px; margin: 16px 20px 16px 0;">
 			<h2 style="margin: 0 0 8px;">Telegram Mini App &amp; Cambodia</h2>
-			<p>Enable or disable the additional features here. The field editor below controls which checkout fields are displayed, including Province / Capital.</p>
+			<p>Enable or disable the additional features here. The field editor below controls which checkout fields are displayed, including Province / Capital. When Country / Region is disabled, checkout automatically uses the store country for payment, tax, and delivery.</p>
 			<?php if ( isset( $_GET['tmc_saved'] ) ) : ?>
 				<p><strong>Telegram checkout settings saved.</strong></p>
 			<?php endif; ?>

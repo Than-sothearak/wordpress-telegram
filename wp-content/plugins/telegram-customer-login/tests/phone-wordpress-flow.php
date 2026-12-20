@@ -66,3 +66,26 @@ update_option( TMC_Checkout_Settings::OPTION, array( 'phone' => 0, 'names' => 0,
 check( ! TMC_Checkout_Settings::enabled( 'phone' ) && ! TMC_Checkout_Settings::enabled( 'cities' ), 'Saved feature switches disable phone and city controls' );
 wp_set_current_user( $replacement->ID );
 check( 503 === route( 'phone/start' )->get_status(), 'Disabled phone sharing rejects new requests' );
+
+// Simulate ThemeHigh removing the country selector in a disposable store.
+if ( ! class_exists( 'THWCFD_Utils' ) ) { class THWCFD_Utils {} }
+update_option( 'woocommerce_default_country', 'KH' );
+update_option( 'wc_fields_billing', array( 'billing_country' => array( 'enabled' => 0 ) ) );
+update_option( 'wc_fields_shipping', array( 'shipping_country' => array( 'enabled' => 0 ) ) );
+add_filter( 'woocommerce_billing_fields', function( $fields ) { unset( $fields['billing_country'] ); return $fields; }, 1000 );
+add_filter( 'woocommerce_shipping_fields', function( $fields ) { unset( $fields['shipping_country'] ); return $fields; }, 1000 );
+$billing = WC()->countries->get_address_fields( 'KH', 'billing_' );
+$shipping = WC()->countries->get_address_fields( 'KH', 'shipping_' );
+check( 'hidden' === $billing['billing_country']['type'] && 'KH' === $billing['billing_country']['default'], 'Disabled billing country uses hidden Cambodia field' );
+check( 'hidden' === $shipping['shipping_country']['type'] && 'KH' === $shipping['shipping_country']['default'], 'Disabled shipping country uses hidden Cambodia field' );
+check( 'KH' === apply_filters( 'woocommerce_checkout_get_value', null, 'billing_country' ), 'Checkout default billing country is Cambodia' );
+check( 'KH' === apply_filters( 'woocommerce_process_checkout_field_billing_country', '' ), 'Missing billing country is populated during submission' );
+check( 'KH' === apply_filters( 'woocommerce_process_checkout_field_billing_country', 'US' ), 'Hidden billing country is enforced server-side' );
+WC()->initialize_session();
+WC()->initialize_cart();
+$_POST = array( 'woocommerce-process-checkout-nonce' => 'synthetic-test' );
+$posted = WC()->checkout()->get_posted_data();
+check( 'KH' === ( $posted['billing_country'] ?? '' ), 'Real WooCommerce checkout posted data contains Cambodia billing country' );
+$_POST = array();
+update_option( 'wc_fields_billing', array( 'billing_country' => array( 'enabled' => 1 ) ) );
+check( 'US' === apply_filters( 'woocommerce_process_checkout_field_billing_country', 'US' ), 'Enabled country selector preserves customer selection' );

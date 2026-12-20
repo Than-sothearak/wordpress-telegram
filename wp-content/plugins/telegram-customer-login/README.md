@@ -117,3 +117,5 @@ For Cambodian addresses, WooCommerce offers the 24 provinces and Phnom Penh usin
 ## Checkout feature switches
 
 Open WooCommerce → Checkout Form → Billing Fields. The Telegram Mini App & Cambodia panel lets the store administrator switch name copying, the phone-sharing button, city suggestions, and Telegram avatars on or off. Save the panel separately using **Save Telegram settings**. The normal ThemeHigh field table controls field visibility (including Province / Capital, Town / City, and Phone). Saved customer details are retained when a feature is disabled.
+
+When ThemeHigh disables the Country / Region selector, checkout retains an invisible, required country field using the WooCommerce store country, provided it is allowed for billing or shipping. An enabled selector keeps its normal behavior. This supplies the address country needed by payment, tax and shipping validation without displaying a country selector.
