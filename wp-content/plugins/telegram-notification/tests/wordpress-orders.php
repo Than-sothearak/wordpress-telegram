@@ -26,3 +26,28 @@ $request->set_body( wp_json_encode( array( 'message' => array( 'text' => '/conne
 $response = rest_do_request( $request );
 check( 200 === $response->get_status() && array( '222' ) === TMN_Notifications::settings()['chat_ids'], 'Pairing succeeds through existing Telegram login webhook' );
 check( count( TMN_Notifications::recipients( $order, TMN_Notifications::settings() ) ) === 2, 'Order resolves real Telegram customer and paired admin' );
+
+$item = new WC_Order_Item_Product();
+$item->set_name( 'Test Cap & Hat' );
+$item->set_quantity( 2 );
+$item->set_subtotal( 30 );
+$item->set_total( 30 );
+$order->add_item( $item );
+$order->set_billing_first_name( 'Test' );
+$order->set_billing_last_name( 'Customer' );
+$order->set_billing_address_1( 'Test street' );
+$order->set_billing_country( 'KH' );
+$order->set_billing_state( 'KH-12' );
+$order->set_billing_city( 'Phnom Penh' );
+$order->set_billing_phone( '+85512345678' );
+$order->set_billing_email( 'telegram+123@users.invalid' );
+$order->set_payment_method_title( 'Cash on delivery' );
+$order->calculate_totals();
+$order->save();
+$message = TMN_Notifications::message( $order, 'cancelled', 'admin' );
+check( stripos( $message, 'Order cancelled:' ) !== false && strpos( $message, 'Test Cap &amp; Hat' ) !== false && strpos( $message, 'Cash on delivery' ) !== false && strpos( $message, 'Cambodia' ) !== false, 'Real WooCommerce order summary includes product, payment and billing details' );
+check( strpos( $message, 'http' ) === false && strpos( $message, 'users.invalid' ) === false, 'Real order message excludes website and placeholder email' );
+
+check( strpos( $message, 'has been cancelled' ) !== false && strpos( $message, '<b>Order summary</b>' ) !== false, 'Native admin cancellation template wording and summary used' );
+$customer_message = TMN_Notifications::message( $order, 'processing', 'customer' );
+check( stripos( $customer_message, 'Thank you for your order' ) !== false && strpos( $customer_message, 'http' ) === false, 'Native customer processing email heading used without links' );
