@@ -9,9 +9,11 @@ final class TMC_Login {
 
 	public static function init() {
 		add_action( 'rest_api_init', array( __CLASS__, 'register_routes' ) );
+		add_action( 'deleted_user', array( __CLASS__, 'delete_mapping' ) );
 		add_action( 'tmc_cleanup_replay_records', array( __CLASS__, 'cleanup_replay_records' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_scripts' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'admin_menu' ) );
+		add_filter( 'get_avatar_url', array( __CLASS__, 'telegram_avatar' ), 20, 3 );
 		add_filter( 'woocommerce_checkout_get_value', array( __CLASS__, 'checkout_value' ), 10, 2 );
 		add_filter( 'woocommerce_checkout_fields', array( __CLASS__, 'checkout_fields' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'woocommerce_notice' ) );
@@ -44,6 +46,11 @@ final class TMC_Login {
 	private static function mapping_table() {
 		global $wpdb;
 		return $wpdb->prefix . 'tmc_telegram_users';
+	}
+
+	public static function delete_mapping( $user_id ) {
+		global $wpdb;
+		$wpdb->delete( self::mapping_table(), array( 'user_id' => (int) $user_id ), array( '%d' ) );
 	}
 
 	private static function used_table() {
@@ -188,6 +195,7 @@ final class TMC_Login {
 			'first_name' => isset( $telegram_user['first_name'] ) ? sanitize_text_field( $telegram_user['first_name'] ) : '',
 			'last_name'  => isset( $telegram_user['last_name'] ) ? sanitize_text_field( $telegram_user['last_name'] ) : '',
 			'username'   => isset( $telegram_user['username'] ) ? sanitize_text_field( $telegram_user['username'] ) : '',
+			'photo_url'  => self::photo_url( $telegram_user['photo_url'] ?? '' ),
 		);
 	}
 
@@ -223,27 +231,83 @@ final class TMC_Login {
 				$wpdb->query( 'ROLLBACK' );
 				return $user;
 			}
+			$previous_user_id = $user_id;
 			$user_id = (int) $user->ID;
-			$updated = $wpdb->update( $mapping, array( 'user_id' => $user_id ), array( 'telegram_user_id' => $telegram['id'], 'user_id' => 0 ), array( '%d' ), array( '%s', '%d' ) );
+			// The previous mapping may refer to a deleted customer. Its row is locked.
+			$updated = $wpdb->update( $mapping, array( 'user_id' => $user_id ), array( 'telegram_user_id' => $telegram['id'], 'user_id' => $previous_user_id ), array( '%d' ), array( '%s', '%d' ) );
 			if ( false === $updated || 1 !== (int) $updated ) {
 				$wpdb->query( 'ROLLBACK' );
 				require_once ABSPATH . 'wp-admin/includes/user.php';
 				wp_delete_user( $user_id );
 				return new WP_Error( 'tmc_storage_error', __( 'Sign-in could not be completed.', 'telegram-customer-login' ), array( 'status' => 500 ) );
 			}
-		} else {
-			self::sync_customizer_profile( $user );
 		}
 
 		update_user_meta( $user_id, self::USER_META_ID, $telegram['id'] );
 		update_user_meta( $user_id, '_telegram_first_name', $telegram['first_name'] );
 		update_user_meta( $user_id, '_telegram_last_name', $telegram['last_name'] );
 		update_user_meta( $user_id, '_telegram_username', $telegram['username'] );
+		self::fill_profile( $user_id, $telegram );
 		if ( false === $wpdb->query( 'COMMIT' ) ) {
 			$wpdb->query( 'ROLLBACK' );
 			return new WP_Error( 'tmc_storage_error', __( 'Sign-in could not be completed.', 'telegram-customer-login' ), array( 'status' => 500 ) );
 		}
 		return get_user_by( 'id', $user_id );
+	}
+
+	private static function photo_url( $value ) {
+		if ( ! is_string( $value ) || 'https' !== wp_parse_url( $value, PHP_URL_SCHEME ) || ! wp_parse_url( $value, PHP_URL_HOST ) ) {
+			return '';
+		}
+		return esc_url_raw( $value, array( 'https' ) );
+	}
+
+	private static function fill_profile( $user_id, $telegram ) {
+		foreach ( array( 'first_name', 'last_name' ) as $field ) {
+			$name = $telegram[ $field ];
+			if ( '' === $name ) {
+				continue;
+			}
+			if ( '' === get_user_meta( $user_id, $field, true ) ) {
+				update_user_meta( $user_id, $field, $name );
+			}
+			foreach ( array( 'billing_', 'shipping_' ) as $prefix ) {
+				if ( '' === get_user_meta( $user_id, $prefix . $field, true ) ) {
+					update_user_meta( $user_id, $prefix . $field, $name );
+				}
+			}
+		}
+		if ( array_key_exists( 'photo_url', $telegram ) ) {
+			$photo = self::photo_url( $telegram['photo_url'] );
+			if ( $photo ) {
+				update_user_meta( $user_id, '_telegram_photo_url', $photo );
+			} else {
+				delete_user_meta( $user_id, '_telegram_photo_url' );
+			}
+		}
+	}
+
+	public static function telegram_avatar( $url, $id_or_email, $args ) {
+		if ( ! empty( $args['force_default'] ) ) {
+			return $url;
+		}
+		$user = false;
+		if ( $id_or_email instanceof WP_User ) {
+			$user = $id_or_email;
+		} elseif ( is_numeric( $id_or_email ) ) {
+			$user = get_user_by( 'id', (int) $id_or_email );
+		} elseif ( is_object( $id_or_email ) && ! empty( $id_or_email->user_id ) ) {
+			$user = get_user_by( 'id', (int) $id_or_email->user_id );
+		} elseif ( is_string( $id_or_email ) && is_email( $id_or_email ) ) {
+			$user = get_user_by( 'email', $id_or_email );
+		}
+		if ( $user && get_user_meta( $user->ID, self::USER_META_ID, true ) ) {
+			$photo = self::photo_url( get_user_meta( $user->ID, '_telegram_photo_url', true ) );
+			if ( $photo ) {
+				return $photo;
+			}
+		}
+		return $url;
 	}
 
 	private static function create_customer( $telegram ) {

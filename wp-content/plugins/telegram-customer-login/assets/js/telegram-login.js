@@ -7,7 +7,9 @@
 
     webApp.ready();
     var user = webApp.initDataUnsafe && webApp.initDataUnsafe.user;
-    if (user && String(user.id) === window.TMCLogin.telegramId) return;
+    var signature = new URLSearchParams(webApp.initData).get('hash');
+    var alreadySignedIn = user && String(user.id) === window.TMCLogin.telegramId;
+    if (alreadySignedIn && window.sessionStorage.getItem('tmc_logged_in') === signature) return;
     fetch(window.TMCLogin.endpoint, {
       method: 'POST',
       credentials: 'same-origin',
@@ -15,15 +17,27 @@
       body: JSON.stringify({ initData: webApp.initData }),
       cache: 'no-store'
     }).then(function (response) {
-      if (!response.ok) throw new Error('Telegram sign-in failed');
+      if (!response.ok) {
+        return response.json().then(function (error) {
+          throw new Error(error.code || 'tmc_login_failed');
+        });
+      }
       // Reload once so WooCommerce and the current theme see the authenticated customer.
-      var signature = new URLSearchParams(webApp.initData).get('hash');
-      if (window.sessionStorage.getItem('tmc_logged_in') !== signature) {
+      if (!alreadySignedIn || window.sessionStorage.getItem('tmc_logged_in') !== signature) {
         window.sessionStorage.setItem('tmc_logged_in', signature);
         window.location.reload();
       }
-    }).catch(function () {
-      // Do not print initData or server response details to the console.
+    }).catch(function (error) {
+      if (alreadySignedIn || document.getElementById('tmc-login-notice')) return;
+      var notice = document.createElement('div');
+      notice.id = 'tmc-login-notice';
+      notice.setAttribute('role', 'alert');
+      notice.style.padding = '0.75rem 1rem';
+      notice.style.textAlign = 'center';
+      notice.textContent = error.message === 'tmc_replayed_init_data' || error.message === 'tmc_expired_init_data'
+        ? 'Please close and reopen the Telegram Mini App to sign in again.'
+        : 'Telegram sign-in could not be completed. Please reopen the Mini App.';
+      document.body.prepend(notice);
     });
   }
 

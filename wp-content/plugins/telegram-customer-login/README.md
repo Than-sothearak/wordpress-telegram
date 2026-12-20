@@ -107,3 +107,9 @@ sh tests/run-wordpress-isolated.sh /path/to/telegram-customer-login /path/to/woo
 ```
 
 Then in a Telegram test Mini App, open checkout, click **Share Telegram Phone Number**, approve the native dialog and confirm that the billing phone is populated and persists in the customer profile. Test declining and manual entry, a different Telegram user's contact, a contact sent without a pending request, and both Classic and Block Checkout.
+
+## Telegram profile and Cambodia address fields
+
+The verified Telegram first and last names fill empty core profile, billing and shipping name fields. Existing customer edits are preserved. The signed HTTPS profile-photo URL is used as the WordPress avatar when Telegram provides it, and removed when Telegram no longer provides a photo. The customizer's explicitly uploaded avatar has priority. Reopening the Mini App with fresh signed data refreshes these details.
+
+For Cambodian addresses, WooCommerce offers the 24 provinces and Phnom Penh using ISO 3166-2 codes. The checkout restores the province field when ThemeHigh has disabled it. Town/city suggestions include provincial centres and selected major towns, while the normal text field accepts any location. The province/city list applies at checkout and when editing a WooCommerce address. Sources: [Cambodia Gazetteer](https://db.ncdd.gov.kh/gazetteer/view/index.castle), [PCGN Cambodia factfile](https://assets.publishing.service.gov.uk/media/6a33d3aec6e94f095f3efa35/Cambodia_Toponymic_Factfile.pdf).

@@ -9,9 +9,21 @@ function check( $condition, $description ) {
 }
 $method = new ReflectionMethod( TMC_Login::class, 'consume_and_get_user' );
 $method->setAccessible( true );
-$user = $method->invoke( null, array( 'id' => '123456789', 'first_name' => 'Test', 'last_name' => 'Customer', 'username' => 'example' ), hash( 'sha256', 'isolated-test' ) );
+$user = $method->invoke( null, array( 'id' => '123456789', 'first_name' => 'Test', 'last_name' => 'Customer', 'username' => 'example', 'photo_url' => 'https://t.me/i/userpic/320/example.jpg' ), hash( 'sha256', 'isolated-test' ) );
 check( $user instanceof WP_User && in_array( 'customer', $user->roles, true ), 'Real WooCommerce customer created' );
 check( '123456789' === get_user_meta( $user->ID, TMC_Login::USER_META_ID, true ), 'New customer Telegram ID persisted' );
+check( 'Test' === get_user_meta( $user->ID, 'billing_first_name', true ) && 'Customer' === get_user_meta( $user->ID, 'billing_last_name', true ), 'Telegram names fill billing profile' );
+check( 'https://t.me/i/userpic/320/example.jpg' === get_avatar_url( $user->ID ), 'Telegram photo used as WordPress avatar' );
+update_user_meta( $user->ID, 'billing_first_name', 'Edited' );
+$again = $method->invoke( null, array( 'id' => '123456789', 'first_name' => 'Changed', 'last_name' => 'Customer', 'username' => 'example', 'photo_url' => '' ), hash( 'sha256', 'isolated-test-return' ) );
+check( $again instanceof WP_User && $again->ID === $user->ID, 'Returning Telegram customer reused' );
+check( 'Edited' === get_user_meta( $user->ID, 'billing_first_name', true ), 'Manual billing name preserved' );
+check( '' === get_user_meta( $user->ID, '_telegram_photo_url', true ), 'Missing Telegram photo removes stored avatar' );
+check( 25 === count( WC()->countries->get_states( 'KH' ) ) && 'Phnom Penh' === WC()->countries->get_states( 'KH' )['KH-12'], 'All Cambodia province codes registered' );
+add_filter( 'woocommerce_billing_fields', function( $fields ) { unset( $fields['billing_state'] ); return $fields; }, 1000 );
+$fields = WC()->countries->get_address_fields( 'KH', 'billing_' );
+check( 'state' === $fields['billing_state']['type'] && 'KH' === $fields['billing_state']['country'] && $fields['billing_state']['required'], 'Cambodia province restored after checkout field editor' );
+
 wp_set_current_user( $user->ID );
 function route( $path, $body = array(), $secret = '' ) {
 	$request = new WP_REST_Request( 'POST', '/telegram-customer-login/v1/' . $path );
@@ -33,3 +45,19 @@ check( 401 === route( 'phone/status', array( 'requestId' => $id ) )->get_status(
 wp_set_current_user( $user->ID );
 $status = route( 'phone/status', array( 'requestId' => $id ) );
 check( 'complete' === $status->get_data()['status'] && '+85512345678' === $status->get_data()['phone'], 'Customer can retrieve own saved phone' );
+
+// An account deleted before the cleanup hook was installed leaves a stale mapping.
+require_once ABSPATH . 'wp-admin/includes/user.php';
+$old_id = $user->ID;
+wp_set_current_user( 0 );
+wp_delete_user( $old_id );
+global $wpdb;
+$mapping = $wpdb->prefix . 'tmc_telegram_users';
+check( null === $wpdb->get_var( $wpdb->prepare( "SELECT user_id FROM {$mapping} WHERE telegram_user_id=%s", '123456789' ) ), 'Deleting customer removes Telegram mapping' );
+$wpdb->insert( $mapping, array( 'telegram_user_id' => '123456789', 'user_id' => $old_id, 'created_at' => current_time( 'mysql', true ) ) );
+$telegram = array( 'id' => '123456789', 'first_name' => 'Test', 'last_name' => 'Customer', 'username' => 'example' );
+$replay = $method->invoke( null, $telegram, hash( 'sha256', 'isolated-test' ) );
+check( is_wp_error( $replay ) && 'tmc_replayed_init_data' === $replay->get_error_code(), 'Deleting a customer does not permit replaying an old credential' );
+$replacement = $method->invoke( null, $telegram, hash( 'sha256', 'isolated-test-new-launch' ) );
+check( $replacement instanceof WP_User && $replacement->ID !== $old_id, 'Fresh Telegram login recreates deleted customer' );
+check( (int) $wpdb->get_var( $wpdb->prepare( "SELECT user_id FROM {$mapping} WHERE telegram_user_id=%s", '123456789' ) ) === $replacement->ID, 'Orphaned mapping repaired' );
