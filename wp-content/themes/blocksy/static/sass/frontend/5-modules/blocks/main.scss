@@ -1,0 +1,26 @@
+@use 'search';
+@use 'gallery';
+@use 'query-loop';
+@use 'contact-info';
+@use 'dynamic-data';
+
+.ct-searching {
+	.ct-search-button-content {
+		opacity: 0;
+	}
+
+	.ct-ajax-loader {
+		opacity: 1;
+	}
+}
+
+
+.ct-widget {
+
+	li {
+		
+		ul, ol {
+			padding-inline-start: 25px;
+		}
+	}
+}
