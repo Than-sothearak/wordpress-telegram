@@ -94,7 +94,7 @@ final class TMC_Login {
 		wp_localize_script(
 			'tmc-login',
 			'TMCLogin',
-			array( 'endpoint' => esc_url_raw( rest_url( self::REST_NAMESPACE . '/login' ) ) )
+			array( 'endpoint' => esc_url_raw( rest_url( self::REST_NAMESPACE . '/login' ) ), 'telegramId' => (string) get_user_meta( get_current_user_id(), self::USER_META_ID, true ) )
 		);
 	}
 
@@ -117,8 +117,13 @@ final class TMC_Login {
 			return $user;
 		}
 
-		wp_set_current_user( $user->ID );
-		wp_set_auth_cookie( $user->ID, true, is_ssl() );
+		if ( function_exists( 'wc_set_customer_auth_cookie' ) ) {
+			// Keep the WooCommerce customer session in sync with WordPress auth.
+			wc_set_customer_auth_cookie( $user->ID );
+		} else {
+			wp_set_current_user( $user->ID );
+			wp_set_auth_cookie( $user->ID, true, is_ssl() );
+		}
 		do_action( 'wp_login', $user->user_login, $user );
 
 		return new WP_REST_Response(
@@ -227,9 +232,10 @@ final class TMC_Login {
 				return new WP_Error( 'tmc_storage_error', __( 'Sign-in could not be completed.', 'telegram-customer-login' ), array( 'status' => 500 ) );
 			}
 		} else {
-			update_user_meta( $user_id, self::USER_META_ID, $telegram['id'] );
+			self::sync_customizer_profile( $user );
 		}
 
+		update_user_meta( $user_id, self::USER_META_ID, $telegram['id'] );
 		update_user_meta( $user_id, '_telegram_first_name', $telegram['first_name'] );
 		update_user_meta( $user_id, '_telegram_last_name', $telegram['last_name'] );
 		update_user_meta( $user_id, '_telegram_username', $telegram['username'] );
@@ -249,18 +255,41 @@ final class TMC_Login {
 		if ( email_exists( $email ) ) {
 			return new WP_Error( 'tmc_customer_conflict', __( 'A customer account could not be created.', 'telegram-customer-login' ), array( 'status' => 409 ) );
 		}
-		$user_id = wp_insert_user(
+		$customer_data = array(
+			'user_login'   => $login,
+			'user_pass'    => wp_generate_password( 40, true, true ),
+			'user_email'   => $email,
+			'first_name'   => $telegram['first_name'],
+			'last_name'    => $telegram['last_name'],
+			'display_name' => trim( $telegram['first_name'] . ' ' . $telegram['last_name'] ) ?: $login,
+			'role'         => 'customer',
+		);
+		$user_id = wp_insert_user( $customer_data );
+		if ( is_wp_error( $user_id ) ) {
+			return new WP_Error( 'tmc_customer_error', __( 'A customer account could not be created.', 'telegram-customer-login' ), array( 'status' => 500 ) );
+		}
+
+		$user = get_user_by( 'id', $user_id );
+		self::sync_customizer_profile( $user );
+		return $user;
+	}
+
+	/** Bridge Telegram-created accounts into the installed Xootix profile hooks. */
+	private static function sync_customizer_profile( $user ) {
+		if ( ! $user || ! function_exists( 'xoo_el' ) || get_user_meta( $user->ID, '_tmc_xoo_profile_synced', true ) ) {
+			return;
+		}
+		do_action(
+			'xoo_el_created_customer',
+			(int) $user->ID,
 			array(
-				'user_login'   => $login,
-				'user_pass'    => wp_generate_password( 40, true, true ),
-				'user_email'   => $email,
-				'first_name'   => $telegram['first_name'],
-				'last_name'    => $telegram['last_name'],
-				'display_name' => trim( $telegram['first_name'] . ' ' . $telegram['last_name'] ) ?: $login,
-				'role'         => 'customer',
+				'user_login' => $user->user_login,
+				'user_email' => $user->user_email,
+				'first_name' => $user->first_name,
+				'last_name'  => $user->last_name,
 			)
 		);
-		return is_wp_error( $user_id ) ? new WP_Error( 'tmc_customer_error', __( 'A customer account could not be created.', 'telegram-customer-login' ), array( 'status' => 500 ) ) : get_user_by( 'id', $user_id );
+		update_user_meta( $user->ID, '_tmc_xoo_profile_synced', 1 );
 	}
 
 	public static function admin_menu() {

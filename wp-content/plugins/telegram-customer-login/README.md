@@ -53,6 +53,10 @@ Then recreate/restart that service so PHP-FPM receives the variable. Verify stat
 - The plugin clears that placeholder from the classic WooCommerce checkout email field and makes the email field required. WooCommerce's normal billing phone and shipping address fields remain available according to store checkout settings.
 - Normal WordPress login remains available outside Telegram. The plugin does not add login restrictions to regular visitors.
 
+### Login & Register Customizer compatibility
+
+When Login & Register Customizer is active, newly created Telegram customers trigger its `xoo_el_created_customer` integration hook. Its configured first/last-name merge can then populate WooCommerce billing and shipping name fields. The profile form reads these names from the standard WordPress user profile, which Telegram account creation fills. Telegram does not provide email, phone number, or shipping address, so customers must enter those through the profile or checkout forms.
+
 ## Tests
 
 Tests use the WordPress PHPUnit test suite; integration tests require WooCommerce active. Install the standard WordPress test library and PHPUnit in a disposable test database/environment, then run:
@@ -69,3 +73,37 @@ The suite covers valid/tampered HMAC, expired and future `auth_date`, duplicate 
 - The endpoint is public by design; Telegram HMAC validation, timestamp checks, and unique one-time-use records provide authentication and replay protection.
 - Replay records are retained for at least 30 days; schedule periodic deletion of rows older than 30 days if the store has sustained Mini App traffic: `DELETE FROM wp_tmc_init_data_uses WHERE used_at < UTC_TIMESTAMP() - INTERVAL 30 DAY` (replace `wp_` with the site's table prefix).
 - Never automatically associate a Telegram identity with an existing account by an email from Telegram.
+
+## Telegram phone sharing at checkout
+
+Enable the normal WooCommerce billing phone field in ThemeHigh Checkout Field Editor. On Classic Checkout the button appears next to that field. On Block Checkout it uses the WooCommerce address store and appears next to the billing phone (or the shipping phone when the addresses are shared). It is available to Telegram-linked customers inside the Mini App on supported Telegram clients. Manual entry remains available.
+
+The phone number is requested through Telegram's native contact consent prompt. The bot receives a private contact message. WordPress accepts it only with a valid Telegram webhook secret, matching sender, private chat and contact user IDs, and a recent pending request belonging to the mapped customer. The plugin saves the phone using the WooCommerce customer API.
+
+### Webhook setup
+
+* The WordPress PHP container must have `TELEGRAM_BOT_TOKEN`. The plugin derives a site-specific secret using that token and the WordPress auth salt. Optionally pass a separate `TELEGRAM_WEBHOOK_SECRET` in the container environment (1–256 ASCII letters, numbers, underscores or hyphens). Keep it private and stable. If using a separate secret, inject it via the Docker Compose environment as for the bot token.
+* Ensure Telegram can reach the site's HTTPS REST URL through Cloudflare Tunnel. From the server, after installing the plugin, run the following command (adjust the container name).
+
+```sh
+docker exec wordpress-app php -r 'require "/var/www/html/wp-load.php"; echo TMC_Phone::setup_webhook(), PHP_EOL;'
+```
+
+This registers the contact endpoint only when the bot has no webhook. If it already uses another webhook, the existing integration must forward contact updates to the WordPress REST endpoint `/wp-json/telegram-customer-login/v1/contact-webhook` with the correct `X-Telegram-Bot-Api-Secret-Token` header. Configure a shared, separate environment secret in that case. Do not switch a bot that uses getUpdates polling to a webhook without coordinating with its handler. If you change the secret or rotate the token, coordinate updating the Telegram webhook secret as well.
+
+### Testing
+
+Run the security and frontend contract tests from the plugin directory.
+
+```sh
+php tests/phone-contract.php
+node tests/phone-browser.cjs
+```
+
+For an isolated WordPress/MariaDB integration test using local Docker images, pass the absolute plugin and WooCommerce directories. The script creates a private test network and database and removes them when finished.
+
+```sh
+sh tests/run-wordpress-isolated.sh /path/to/telegram-customer-login /path/to/woocommerce
+```
+
+Then in a Telegram test Mini App, open checkout, click **Share Telegram Phone Number**, approve the native dialog and confirm that the billing phone is populated and persists in the customer profile. Test declining and manual entry, a different Telegram user's contact, a contact sent without a pending request, and both Classic and Block Checkout.
