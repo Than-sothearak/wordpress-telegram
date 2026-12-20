@@ -50,7 +50,7 @@ final class TMC_Cambodia {
 	}
 
 	public static function locale( $locale ) {
-		$locale['KH']['state'] = array_merge( $locale['KH']['state'] ?? array(), array( 'label' => 'Province / Capital', 'required' => true, 'hidden' => false ) );
+		$locale['KH']['state'] = array_merge( $locale['KH']['state'] ?? array(), array( 'label' => 'Province / Capital' ) );
 		return $locale;
 	}
 
@@ -63,28 +63,19 @@ final class TMC_Cambodia {
 	}
 
 	private static function address_fields( $fields, $country, $prefix ) {
-		if ( 'KH' !== $country || ! isset( $fields[ $prefix . 'city' ] ) ) {
+		$key = $prefix . 'state';
+		if ( 'KH' !== $country || ! isset( $fields[ $key ] ) ) {
 			return $fields;
 		}
-		$key = $prefix . 'state';
-		// Restore the province field after ThemeHigh's disabled field filter.
-		$fields[ $key ] = array_merge( $fields[ $key ] ?? array(), array(
-			'type' => 'state',
-			'label' => 'Province / Capital',
-			'required' => true,
-			'hidden' => false,
-			'class' => array( 'form-row-wide', 'address-field', 'validate-required' ),
-			'validate' => array( 'state' ),
-			'country' => 'KH',
-			'country_field' => $prefix . 'country',
-			'priority' => max( 1, (int) ( $fields[ $prefix . 'city' ]['priority'] ?? 70 ) - 1 ),
-			'autocomplete' => 'address-level1',
-		) );
+		// Honour ThemeHigh's enabled, required, label and priority settings.
+		$fields[ $key ]['type'] = 'state';
+		$fields[ $key ]['country'] = 'KH';
+		$fields[ $key ]['country_field'] = $prefix . 'country';
 		return $fields;
 	}
 
 	public static function enqueue() {
-		if ( ! function_exists( 'is_checkout' ) || ! ( is_checkout() || is_wc_endpoint_url( 'edit-address' ) ) || is_order_received_page() ) {
+		if ( ! TMC_Checkout_Settings::enabled( 'cities' ) || ! function_exists( 'is_checkout' ) || ! ( is_checkout() || is_wc_endpoint_url( 'edit-address' ) ) || is_order_received_page() ) {
 			return;
 		}
 		$cities = array();

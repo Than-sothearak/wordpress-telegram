@@ -4,6 +4,7 @@ if ( PHP_SAPI !== 'cli' ) {
 	exit;
 }
 define( 'ABSPATH', __DIR__ );
+final class TMC_Checkout_Settings { public static function enabled( $feature ) { return true; } }
 final class TMC_Login { const USER_META_ID = '_telegram_user_id'; }
 class WP_REST_Request {
 	private $body;

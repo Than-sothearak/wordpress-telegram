@@ -68,7 +68,7 @@ final class TMC_Phone {
 	}
 
 	public static function start() {
-		if ( ! self::secret() ) {
+		if ( ! TMC_Checkout_Settings::enabled( 'phone' ) || ! self::secret() ) {
 			return new WP_Error( 'tmc_phone_unavailable', 'Phone sharing is unavailable.', array( 'status' => 503 ) );
 		}
 		$state = array( 'id' => wp_generate_uuid4(), 'started' => time(), 'status' => 'pending' );
@@ -125,6 +125,9 @@ final class TMC_Phone {
 	}
 
 	public static function webhook( WP_REST_Request $request ) {
+		if ( ! TMC_Checkout_Settings::enabled( 'phone' ) ) {
+			return self::response( array( 'ok' => true ) );
+		}
 		$contact = self::contact( $request->get_json_params() ?: array(), time() );
 		if ( ! $contact ) {
 			return self::response( array( 'ok' => true ) );
@@ -160,7 +163,7 @@ final class TMC_Phone {
 	}
 
 	public static function enqueue() {
-		if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || is_order_received_page() || ! self::customer_permission() ) {
+		if ( ! TMC_Checkout_Settings::enabled( 'phone' ) || ! function_exists( 'is_checkout' ) || ! is_checkout() || is_order_received_page() || ! self::customer_permission() ) {
 			return;
 		}
 		wp_enqueue_script( 'tmc-phone', plugins_url( 'assets/js/telegram-phone.js', TMC_LOGIN_FILE ), array( 'telegram-web-app', 'wp-data' ), TMC_LOGIN_VERSION, true );

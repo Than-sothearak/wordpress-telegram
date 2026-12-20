@@ -271,7 +271,7 @@ final class TMC_Login {
 			if ( '' === get_user_meta( $user_id, $field, true ) ) {
 				update_user_meta( $user_id, $field, $name );
 			}
-			foreach ( array( 'billing_', 'shipping_' ) as $prefix ) {
+			foreach ( TMC_Checkout_Settings::enabled( 'names' ) ? array( 'billing_', 'shipping_' ) : array() as $prefix ) {
 				if ( '' === get_user_meta( $user_id, $prefix . $field, true ) ) {
 					update_user_meta( $user_id, $prefix . $field, $name );
 				}
@@ -288,7 +288,7 @@ final class TMC_Login {
 	}
 
 	public static function telegram_avatar( $url, $id_or_email, $args ) {
-		if ( ! empty( $args['force_default'] ) ) {
+		if ( ! TMC_Checkout_Settings::enabled( 'avatar' ) || ! empty( $args['force_default'] ) ) {
 			return $url;
 		}
 		$user = false;
@@ -340,7 +340,7 @@ final class TMC_Login {
 
 	/** Bridge Telegram-created accounts into the installed Xootix profile hooks. */
 	private static function sync_customizer_profile( $user ) {
-		if ( ! $user || ! function_exists( 'xoo_el' ) || get_user_meta( $user->ID, '_tmc_xoo_profile_synced', true ) ) {
+		if ( ! TMC_Checkout_Settings::enabled( 'names' ) || ! $user || ! function_exists( 'xoo_el' ) || get_user_meta( $user->ID, '_tmc_xoo_profile_synced', true ) ) {
 			return;
 		}
 		do_action(

@@ -22,7 +22,7 @@ check( '' === get_user_meta( $user->ID, '_telegram_photo_url', true ), 'Missing 
 check( 25 === count( WC()->countries->get_states( 'KH' ) ) && 'Phnom Penh' === WC()->countries->get_states( 'KH' )['KH-12'], 'All Cambodia province codes registered' );
 add_filter( 'woocommerce_billing_fields', function( $fields ) { unset( $fields['billing_state'] ); return $fields; }, 1000 );
 $fields = WC()->countries->get_address_fields( 'KH', 'billing_' );
-check( 'state' === $fields['billing_state']['type'] && 'KH' === $fields['billing_state']['country'] && $fields['billing_state']['required'], 'Cambodia province restored after checkout field editor' );
+check( ! isset( $fields['billing_state'] ), 'Disabled Cambodia province respects checkout field editor' );
 
 wp_set_current_user( $user->ID );
 function route( $path, $body = array(), $secret = '' ) {
@@ -61,3 +61,8 @@ check( is_wp_error( $replay ) && 'tmc_replayed_init_data' === $replay->get_error
 $replacement = $method->invoke( null, $telegram, hash( 'sha256', 'isolated-test-new-launch' ) );
 check( $replacement instanceof WP_User && $replacement->ID !== $old_id, 'Fresh Telegram login recreates deleted customer' );
 check( (int) $wpdb->get_var( $wpdb->prepare( "SELECT user_id FROM {$mapping} WHERE telegram_user_id=%s", '123456789' ) ) === $replacement->ID, 'Orphaned mapping repaired' );
+
+update_option( TMC_Checkout_Settings::OPTION, array( 'phone' => 0, 'names' => 0, 'cities' => 0, 'avatar' => 0 ) );
+check( ! TMC_Checkout_Settings::enabled( 'phone' ) && ! TMC_Checkout_Settings::enabled( 'cities' ), 'Saved feature switches disable phone and city controls' );
+wp_set_current_user( $replacement->ID );
+check( 503 === route( 'phone/start' )->get_status(), 'Disabled phone sharing rejects new requests' );
