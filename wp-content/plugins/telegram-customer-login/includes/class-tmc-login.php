@@ -92,6 +92,21 @@ final class TMC_Login {
 		}
 		wp_enqueue_script( 'telegram-web-app', 'https://telegram.org/js/telegram-web-app.js', array(), null, true );
 		wp_enqueue_script(
+			'tmc-navigation',
+			plugins_url( '../assets/js/telegram-navigation.js', __FILE__ ),
+			array( 'telegram-web-app' ),
+			TMC_LOGIN_VERSION,
+			true
+		);
+		wp_localize_script(
+			'tmc-navigation',
+			'TMCNavigation',
+			array(
+				'homeUrl' => esc_url_raw( home_url( '/' ) ),
+				'isHome'  => is_front_page() ? '1' : '0',
+			)
+		);
+		wp_enqueue_script(
 			'tmc-login',
 			plugins_url( '../assets/js/telegram-login.js', __FILE__ ),
 			array( 'telegram-web-app' ),
