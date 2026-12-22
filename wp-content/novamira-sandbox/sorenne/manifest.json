@@ -1,0 +1,75 @@
+{
+    "source": "SORENNE.html",
+    "site": "https://wordpress.sothearak.online/",
+    "title": "SORENNE",
+    "slug": "sorenne",
+    "ids": {
+        "page": 987,
+        "header": 988,
+        "footer": 989
+    },
+    "images": {
+        "01-hero-black-coat.webp": {
+            "id": 967,
+            "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/01-hero-black-coat-1.webp"
+        },
+        "02-sculpted-blazer.webp": {
+            "id": 968,
+            "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/02-sculpted-blazer-1.webp"
+        },
+        "03-tailored-trousers.webp": {
+            "id": 969,
+            "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/03-tailored-trousers-1.webp"
+        },
+        "04-modern-trench.webp": {
+            "id": 970,
+            "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/04-modern-trench-1.webp"
+        },
+        "05-structured-leather-bag.webp": {
+            "id": 971,
+            "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/05-structured-leather-bag-1.webp"
+        },
+        "06-editorial-form-follows-feeling.webp": {
+            "id": 972,
+            "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/06-editorial-form-follows-feeling-1.webp"
+        },
+        "07-category-tailoring.webp": {
+            "id": 973,
+            "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/07-category-tailoring-1.webp"
+        },
+        "08-category-accessories.webp": {
+            "id": 974,
+            "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/08-category-accessories-1.webp"
+        },
+        "09-category-everyday.webp": {
+            "id": 975,
+            "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/09-category-everyday-1.webp"
+        }
+    },
+    "menus": [
+        "sorenne-primary",
+        "sorenne-footer-shop",
+        "sorenne-footer-collections",
+        "sorenne-footer-journal",
+        "sorenne-footer-about"
+    ],
+    "elementor_version": "4.4.4",
+    "breakpoints": {
+        "tablet": 1024,
+        "mobile": 767
+    },
+    "generated_images": true,
+    "form": "Solace Form, newsletter signup requests forwarded to the WordPress admin email",
+    "notes": [
+        "Source uses preview bag and no connected checkout.",
+        "Unmatched archive, lookbook, Our World, The House, Sustainability and Contact destinations omitted."
+    ],
+    "assets": [
+        "customizer.css",
+        "sorenne-interactions.js",
+        "sorenne-site.php",
+        "header.json",
+        "footer.json",
+        "page.json"
+    ]
+}

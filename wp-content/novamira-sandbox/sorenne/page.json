@@ -1,0 +1,3178 @@
+[
+    {
+        "id": "b39eb02",
+        "elType": "container",
+        "settings": {
+            "container_type": "flex",
+            "content_width": "full",
+            "width": {
+                "unit": "%",
+                "size": 100,
+                "sizes": []
+            },
+            "width_tablet": {
+                "unit": "%",
+                "size": 100,
+                "sizes": []
+            },
+            "width_mobile": {
+                "unit": "%",
+                "size": 100,
+                "sizes": []
+            },
+            "flex_direction": "column",
+            "flex_direction_tablet": "column",
+            "flex_direction_mobile": "column",
+            "flex_gap": {
+                "unit": "px",
+                "column": "0",
+                "row": "0",
+                "isLinked": true
+            },
+            "flex_gap_tablet": {
+                "unit": "px",
+                "column": "0",
+                "row": "0",
+                "isLinked": true
+            },
+            "flex_gap_mobile": {
+                "unit": "px",
+                "column": "0",
+                "row": "0",
+                "isLinked": true
+            },
+            "padding": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": false
+            },
+            "padding_tablet": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": false
+            },
+            "padding_mobile": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": false
+            },
+            "background_background": "classic",
+            "background_color": "#f4f1eb",
+            "css_classes": "sorenne-page"
+        },
+        "elements": [
+            {
+                "id": "c2da564",
+                "elType": "container",
+                "settings": {
+                    "container_type": "flex",
+                    "content_width": "full",
+                    "width": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_tablet": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_mobile": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "flex_direction": "row",
+                    "flex_direction_tablet": "row",
+                    "flex_direction_mobile": "column",
+                    "flex_gap": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "flex_gap_tablet": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "flex_gap_mobile": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "padding": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "0",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "padding_tablet": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "0",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "padding_mobile": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "0",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "flex_align_items": "center",
+                    "flex_wrap": "nowrap",
+                    "flex_wrap_tablet": "nowrap",
+                    "flex_wrap_mobile": "nowrap",
+                    "css_classes": "sorenne-hero"
+                },
+                "elements": [
+                    {
+                        "id": "d582fb0",
+                        "elType": "container",
+                        "settings": {
+                            "container_type": "flex",
+                            "content_width": "full",
+                            "width": {
+                                "unit": "%",
+                                "size": 30.8,
+                                "sizes": []
+                            },
+                            "width_tablet": {
+                                "unit": "%",
+                                "size": 34,
+                                "sizes": []
+                            },
+                            "width_mobile": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "flex_direction": "column",
+                            "flex_direction_tablet": "column",
+                            "flex_direction_mobile": "column",
+                            "flex_gap": {
+                                "unit": "px",
+                                "column": "24",
+                                "row": "24",
+                                "isLinked": true
+                            },
+                            "flex_gap_tablet": {
+                                "unit": "px",
+                                "column": "20",
+                                "row": "20",
+                                "isLinked": true
+                            },
+                            "flex_gap_mobile": {
+                                "unit": "px",
+                                "column": "17",
+                                "row": "17",
+                                "isLinked": true
+                            },
+                            "padding": {
+                                "unit": "%",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "4.2",
+                                "isLinked": false
+                            },
+                            "padding_tablet": {
+                                "unit": "%",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "4.2",
+                                "isLinked": false
+                            },
+                            "padding_mobile": {
+                                "unit": "px",
+                                "top": "25",
+                                "right": "0",
+                                "bottom": "24",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "z_index": 1,
+                            "css_classes": "sorenne-hero-copy"
+                        },
+                        "elements": [
+                            {
+                                "id": "f12cb28",
+                                "elType": "widget",
+                                "widgetType": "heading",
+                                "settings": {
+                                    "title": "Quietly<br>remarkable.",
+                                    "header_size": "h1",
+                                    "title_color": "#11110f",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Bodoni Moda",
+                                    "typography_font_weight": "400",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 109,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 78,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 55,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 0.91,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": -7.5,
+                                        "sizes": []
+                                    },
+                                    "_css_classes": "sorenne-hero-title"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            },
+                            {
+                                "id": "37c3f40",
+                                "elType": "widget",
+                                "widgetType": "text-editor",
+                                "settings": {
+                                    "editor": "<p>Architectural silhouettes, considered materials, and enduring pieces for a modern wardrobe.</p>",
+                                    "text_color": "#11110f",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Inter",
+                                    "typography_font_weight": "400",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 16,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 14,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 13,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 1.5,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": 0,
+                                        "sizes": []
+                                    },
+                                    "_css_classes": "sorenne-hero-description"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            },
+                            {
+                                "id": "7df985d",
+                                "elType": "widget",
+                                "widgetType": "button",
+                                "settings": {
+                                    "text": "Explore the collection →",
+                                    "link": {
+                                        "url": "/#shop",
+                                        "is_external": "",
+                                        "nofollow": "",
+                                        "custom_attributes": ""
+                                    },
+                                    "button_text_color": "#11110f",
+                                    "background_color": "#f4f1eb",
+                                    "_element_width": "auto",
+                                    "_element_width_tablet": "auto",
+                                    "_element_width_mobile": "auto",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Inter",
+                                    "typography_font_weight": "700",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 11,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 10,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 10,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 1.4,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": 1.4,
+                                        "sizes": []
+                                    },
+                                    "border_border": "solid",
+                                    "border_width": {
+                                        "unit": "px",
+                                        "top": "1",
+                                        "right": "1",
+                                        "bottom": "1",
+                                        "left": "1",
+                                        "isLinked": false
+                                    },
+                                    "border_color": "#11110f",
+                                    "_css_classes": "sorenne-outline-link"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            }
+                        ],
+                        "isInner": false
+                    },
+                    {
+                        "id": "4d58c60",
+                        "elType": "container",
+                        "settings": {
+                            "container_type": "flex",
+                            "content_width": "full",
+                            "width": {
+                                "unit": "%",
+                                "size": 69.2,
+                                "sizes": []
+                            },
+                            "width_tablet": {
+                                "unit": "%",
+                                "size": 66,
+                                "sizes": []
+                            },
+                            "width_mobile": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "flex_direction": "column",
+                            "flex_direction_tablet": "column",
+                            "flex_direction_mobile": "column",
+                            "flex_gap": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "flex_gap_tablet": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "flex_gap_mobile": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "padding": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_tablet": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_mobile": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "css_classes": "sorenne-hero-image"
+                        },
+                        "elements": [
+                            {
+                                "id": "50a36c8",
+                                "elType": "widget",
+                                "widgetType": "image",
+                                "settings": {
+                                    "image": {
+                                        "id": 967,
+                                        "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/01-hero-black-coat-1.webp",
+                                        "size": ""
+                                    },
+                                    "image_size": "full",
+                                    "width": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "width_tablet": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "width_mobile": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "link_to": "none",
+                                    "_css_classes": "sorenne-hero-photo"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            }
+                        ],
+                        "isInner": false
+                    }
+                ],
+                "isInner": false
+            },
+            {
+                "id": "5b6d0d5",
+                "elType": "widget",
+                "widgetType": "heading",
+                "settings": {
+                    "title": "A study in modern restraint.",
+                    "header_size": "div",
+                    "title_color": "#11110f",
+                    "typography_typography": "custom",
+                    "typography_font_family": "Bodoni Moda",
+                    "typography_font_weight": "400",
+                    "typography_font_size": {
+                        "unit": "px",
+                        "size": 30,
+                        "sizes": []
+                    },
+                    "typography_font_size_tablet": {
+                        "unit": "px",
+                        "size": 25,
+                        "sizes": []
+                    },
+                    "typography_font_size_mobile": {
+                        "unit": "px",
+                        "size": 22,
+                        "sizes": []
+                    },
+                    "typography_line_height": {
+                        "unit": "em",
+                        "size": 1.15,
+                        "sizes": []
+                    },
+                    "typography_letter_spacing": {
+                        "unit": "px",
+                        "size": 0,
+                        "sizes": []
+                    },
+                    "typography_font_style": "italic",
+                    "align": "center",
+                    "_padding": {
+                        "unit": "px",
+                        "top": "20",
+                        "right": "0",
+                        "bottom": "32",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "_padding_tablet": {
+                        "unit": "px",
+                        "top": "18",
+                        "right": "0",
+                        "bottom": "28",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "_padding_mobile": {
+                        "unit": "px",
+                        "top": "20",
+                        "right": "0",
+                        "bottom": "28",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "_css_classes": "sorenne-tagline"
+                },
+                "elements": [],
+                "isInner": false
+            },
+            {
+                "id": "a020cb0",
+                "elType": "container",
+                "settings": {
+                    "container_type": "flex",
+                    "content_width": "full",
+                    "width": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_tablet": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_mobile": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "flex_direction": "column",
+                    "flex_direction_tablet": "column",
+                    "flex_direction_mobile": "column",
+                    "flex_gap": {
+                        "unit": "px",
+                        "column": "16",
+                        "row": "16",
+                        "isLinked": true
+                    },
+                    "flex_gap_tablet": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "flex_gap_mobile": {
+                        "unit": "px",
+                        "column": "16",
+                        "row": "16",
+                        "isLinked": true
+                    },
+                    "padding": {
+                        "unit": "%",
+                        "top": "0",
+                        "right": "3.4",
+                        "bottom": "2.65",
+                        "left": "3.4",
+                        "isLinked": false
+                    },
+                    "padding_tablet": {
+                        "unit": "%",
+                        "top": "0",
+                        "right": "3.4",
+                        "bottom": "3",
+                        "left": "3.4",
+                        "isLinked": false
+                    },
+                    "padding_mobile": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "30",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "html_tag": "section",
+                    "css_classes": "sorenne-products",
+                    "_element_id": "shop"
+                },
+                "elements": [
+                    {
+                        "id": "765ae63",
+                        "elType": "container",
+                        "settings": {
+                            "container_type": "flex",
+                            "content_width": "full",
+                            "width": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "width_tablet": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "width_mobile": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "flex_direction": "row",
+                            "flex_direction_tablet": "row",
+                            "flex_direction_mobile": "row",
+                            "flex_gap": {
+                                "unit": "px",
+                                "column": "16",
+                                "row": "16",
+                                "isLinked": true
+                            },
+                            "flex_gap_tablet": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "flex_gap_mobile": {
+                                "unit": "px",
+                                "column": "8",
+                                "row": "8",
+                                "isLinked": true
+                            },
+                            "padding": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_tablet": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_mobile": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "flex_align_items": "flex-end",
+                            "flex_wrap": "nowrap",
+                            "flex_wrap_tablet": "nowrap",
+                            "flex_wrap_mobile": "nowrap",
+                            "flex_justify_content": "space-between",
+                            "css_classes": "sorenne-section-head"
+                        },
+                        "elements": [
+                            {
+                                "id": "5e7484f",
+                                "elType": "widget",
+                                "widgetType": "heading",
+                                "settings": {
+                                    "title": "The new essentials",
+                                    "header_size": "h2",
+                                    "title_color": "#11110f",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Bodoni Moda",
+                                    "typography_font_weight": "400",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 58,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 44,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 28,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 1.1,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": -3.5,
+                                        "sizes": []
+                                    },
+                                    "_css_classes": "sorenne-shop-title"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            },
+                            {
+                                "id": "5205ed7",
+                                "elType": "widget",
+                                "widgetType": "button",
+                                "settings": {
+                                    "text": "View all pieces →",
+                                    "link": {
+                                        "url": "/#shop",
+                                        "is_external": "",
+                                        "nofollow": "",
+                                        "custom_attributes": ""
+                                    },
+                                    "button_text_color": "#11110f",
+                                    "background_color": "#f4f1eb",
+                                    "_element_width": "auto",
+                                    "_element_width_tablet": "auto",
+                                    "_element_width_mobile": "auto",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Inter",
+                                    "typography_font_weight": "700",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 11,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 10,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 10,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 1.4,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": 1.4,
+                                        "sizes": []
+                                    },
+                                    "_css_classes": "sorenne-text-link sorenne-view-all"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            }
+                        ],
+                        "isInner": false
+                    },
+                    {
+                        "id": "53aea4a",
+                        "elType": "container",
+                        "settings": {
+                            "container_type": "flex",
+                            "content_width": "full",
+                            "width": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "width_tablet": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "width_mobile": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "flex_direction": "row",
+                            "flex_direction_tablet": "row",
+                            "flex_direction_mobile": "row",
+                            "flex_gap": {
+                                "unit": "px",
+                                "column": "16",
+                                "row": "16",
+                                "isLinked": true
+                            },
+                            "flex_gap_tablet": {
+                                "unit": "px",
+                                "column": "12",
+                                "row": "20",
+                                "isLinked": false
+                            },
+                            "flex_gap_mobile": {
+                                "unit": "px",
+                                "column": "12",
+                                "row": "20",
+                                "isLinked": false
+                            },
+                            "padding": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_tablet": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_mobile": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "flex_align_items": "flex-start",
+                            "flex_wrap": "nowrap",
+                            "flex_wrap_tablet": "wrap",
+                            "flex_wrap_mobile": "wrap",
+                            "css_classes": "sorenne-product-grid"
+                        },
+                        "elements": [
+                            {
+                                "id": "8c8de13",
+                                "elType": "container",
+                                "settings": {
+                                    "container_type": "flex",
+                                    "content_width": "full",
+                                    "width": {
+                                        "unit": "%",
+                                        "size": 25,
+                                        "sizes": []
+                                    },
+                                    "width_tablet": {
+                                        "unit": "%",
+                                        "size": 50,
+                                        "sizes": []
+                                    },
+                                    "width_mobile": {
+                                        "unit": "%",
+                                        "size": 50,
+                                        "sizes": []
+                                    },
+                                    "flex_direction": "column",
+                                    "flex_direction_tablet": "column",
+                                    "flex_direction_mobile": "column",
+                                    "flex_gap": {
+                                        "unit": "px",
+                                        "column": "5",
+                                        "row": "5",
+                                        "isLinked": true
+                                    },
+                                    "flex_gap_tablet": {
+                                        "unit": "px",
+                                        "column": "5",
+                                        "row": "5",
+                                        "isLinked": true
+                                    },
+                                    "flex_gap_mobile": {
+                                        "unit": "px",
+                                        "column": "5",
+                                        "row": "5",
+                                        "isLinked": true
+                                    },
+                                    "padding": {
+                                        "unit": "px",
+                                        "top": "0",
+                                        "right": "0",
+                                        "bottom": "0",
+                                        "left": "0",
+                                        "isLinked": false
+                                    },
+                                    "padding_tablet": {
+                                        "unit": "px",
+                                        "top": "0",
+                                        "right": "0",
+                                        "bottom": "0",
+                                        "left": "0",
+                                        "isLinked": false
+                                    },
+                                    "padding_mobile": {
+                                        "unit": "px",
+                                        "top": "0",
+                                        "right": "0",
+                                        "bottom": "0",
+                                        "left": "0",
+                                        "isLinked": false
+                                    },
+                                    "css_classes": "sorenne-product sorenne-category-tailoring",
+                                    "_element_id": "product-blazer"
+                                },
+                                "elements": [
+                                    {
+                                        "id": "7320b90",
+                                        "elType": "widget",
+                                        "widgetType": "image",
+                                        "settings": {
+                                            "image": {
+                                                "id": 968,
+                                                "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/02-sculpted-blazer-1.webp",
+                                                "size": ""
+                                            },
+                                            "image_size": "full",
+                                            "width": {
+                                                "unit": "%",
+                                                "size": 100,
+                                                "sizes": []
+                                            },
+                                            "width_tablet": {
+                                                "unit": "%",
+                                                "size": 100,
+                                                "sizes": []
+                                            },
+                                            "width_mobile": {
+                                                "unit": "%",
+                                                "size": 100,
+                                                "sizes": []
+                                            },
+                                            "link_to": "custom",
+                                            "link": {
+                                                "url": "/#product-blazer",
+                                                "is_external": "",
+                                                "nofollow": "",
+                                                "custom_attributes": ""
+                                            },
+                                            "_css_classes": "sorenne-product-image"
+                                        },
+                                        "elements": [],
+                                        "isInner": false
+                                    },
+                                    {
+                                        "id": "ed653de",
+                                        "elType": "widget",
+                                        "widgetType": "heading",
+                                        "settings": {
+                                            "title": "Sculpted Blazer",
+                                            "header_size": "h3",
+                                            "title_color": "#11110f",
+                                            "typography_typography": "custom",
+                                            "typography_font_family": "Inter",
+                                            "typography_font_weight": "700",
+                                            "typography_font_size": {
+                                                "unit": "px",
+                                                "size": 13,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_tablet": {
+                                                "unit": "px",
+                                                "size": 11,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_mobile": {
+                                                "unit": "px",
+                                                "size": 10,
+                                                "sizes": []
+                                            },
+                                            "typography_line_height": {
+                                                "unit": "em",
+                                                "size": 1.3,
+                                                "sizes": []
+                                            },
+                                            "typography_letter_spacing": {
+                                                "unit": "px",
+                                                "size": 1.3,
+                                                "sizes": []
+                                            },
+                                            "link": {
+                                                "url": "/#product-blazer",
+                                                "is_external": "",
+                                                "nofollow": "",
+                                                "custom_attributes": ""
+                                            },
+                                            "_css_classes": "sorenne-product-name"
+                                        },
+                                        "elements": [],
+                                        "isInner": false
+                                    },
+                                    {
+                                        "id": "857633d",
+                                        "elType": "widget",
+                                        "widgetType": "text-editor",
+                                        "settings": {
+                                            "editor": "<p>€690</p>",
+                                            "text_color": "#11110f",
+                                            "typography_typography": "custom",
+                                            "typography_font_family": "Inter",
+                                            "typography_font_weight": "400",
+                                            "typography_font_size": {
+                                                "unit": "px",
+                                                "size": 15,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_tablet": {
+                                                "unit": "px",
+                                                "size": 13,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_mobile": {
+                                                "unit": "px",
+                                                "size": 12,
+                                                "sizes": []
+                                            },
+                                            "typography_line_height": {
+                                                "unit": "em",
+                                                "size": 1.5,
+                                                "sizes": []
+                                            },
+                                            "typography_letter_spacing": {
+                                                "unit": "px",
+                                                "size": 0,
+                                                "sizes": []
+                                            },
+                                            "_css_classes": "sorenne-product-price"
+                                        },
+                                        "elements": [],
+                                        "isInner": false
+                                    }
+                                ],
+                                "isInner": false
+                            },
+                            {
+                                "id": "7406f15",
+                                "elType": "container",
+                                "settings": {
+                                    "container_type": "flex",
+                                    "content_width": "full",
+                                    "width": {
+                                        "unit": "%",
+                                        "size": 25,
+                                        "sizes": []
+                                    },
+                                    "width_tablet": {
+                                        "unit": "%",
+                                        "size": 50,
+                                        "sizes": []
+                                    },
+                                    "width_mobile": {
+                                        "unit": "%",
+                                        "size": 50,
+                                        "sizes": []
+                                    },
+                                    "flex_direction": "column",
+                                    "flex_direction_tablet": "column",
+                                    "flex_direction_mobile": "column",
+                                    "flex_gap": {
+                                        "unit": "px",
+                                        "column": "5",
+                                        "row": "5",
+                                        "isLinked": true
+                                    },
+                                    "flex_gap_tablet": {
+                                        "unit": "px",
+                                        "column": "5",
+                                        "row": "5",
+                                        "isLinked": true
+                                    },
+                                    "flex_gap_mobile": {
+                                        "unit": "px",
+                                        "column": "5",
+                                        "row": "5",
+                                        "isLinked": true
+                                    },
+                                    "padding": {
+                                        "unit": "px",
+                                        "top": "0",
+                                        "right": "0",
+                                        "bottom": "0",
+                                        "left": "0",
+                                        "isLinked": false
+                                    },
+                                    "padding_tablet": {
+                                        "unit": "px",
+                                        "top": "0",
+                                        "right": "0",
+                                        "bottom": "0",
+                                        "left": "0",
+                                        "isLinked": false
+                                    },
+                                    "padding_mobile": {
+                                        "unit": "px",
+                                        "top": "0",
+                                        "right": "0",
+                                        "bottom": "0",
+                                        "left": "0",
+                                        "isLinked": false
+                                    },
+                                    "css_classes": "sorenne-product sorenne-category-tailoring sorenne-category-everyday",
+                                    "_element_id": "product-trousers"
+                                },
+                                "elements": [
+                                    {
+                                        "id": "ccbc66d",
+                                        "elType": "widget",
+                                        "widgetType": "image",
+                                        "settings": {
+                                            "image": {
+                                                "id": 969,
+                                                "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/03-tailored-trousers-1.webp",
+                                                "size": ""
+                                            },
+                                            "image_size": "full",
+                                            "width": {
+                                                "unit": "%",
+                                                "size": 100,
+                                                "sizes": []
+                                            },
+                                            "width_tablet": {
+                                                "unit": "%",
+                                                "size": 100,
+                                                "sizes": []
+                                            },
+                                            "width_mobile": {
+                                                "unit": "%",
+                                                "size": 100,
+                                                "sizes": []
+                                            },
+                                            "link_to": "custom",
+                                            "link": {
+                                                "url": "/#product-trousers",
+                                                "is_external": "",
+                                                "nofollow": "",
+                                                "custom_attributes": ""
+                                            },
+                                            "_css_classes": "sorenne-product-image"
+                                        },
+                                        "elements": [],
+                                        "isInner": false
+                                    },
+                                    {
+                                        "id": "3a81d7f",
+                                        "elType": "widget",
+                                        "widgetType": "heading",
+                                        "settings": {
+                                            "title": "Tailored Trousers",
+                                            "header_size": "h3",
+                                            "title_color": "#11110f",
+                                            "typography_typography": "custom",
+                                            "typography_font_family": "Inter",
+                                            "typography_font_weight": "700",
+                                            "typography_font_size": {
+                                                "unit": "px",
+                                                "size": 13,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_tablet": {
+                                                "unit": "px",
+                                                "size": 11,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_mobile": {
+                                                "unit": "px",
+                                                "size": 10,
+                                                "sizes": []
+                                            },
+                                            "typography_line_height": {
+                                                "unit": "em",
+                                                "size": 1.3,
+                                                "sizes": []
+                                            },
+                                            "typography_letter_spacing": {
+                                                "unit": "px",
+                                                "size": 1.3,
+                                                "sizes": []
+                                            },
+                                            "link": {
+                                                "url": "/#product-trousers",
+                                                "is_external": "",
+                                                "nofollow": "",
+                                                "custom_attributes": ""
+                                            },
+                                            "_css_classes": "sorenne-product-name"
+                                        },
+                                        "elements": [],
+                                        "isInner": false
+                                    },
+                                    {
+                                        "id": "27f8221",
+                                        "elType": "widget",
+                                        "widgetType": "text-editor",
+                                        "settings": {
+                                            "editor": "<p>€420</p>",
+                                            "text_color": "#11110f",
+                                            "typography_typography": "custom",
+                                            "typography_font_family": "Inter",
+                                            "typography_font_weight": "400",
+                                            "typography_font_size": {
+                                                "unit": "px",
+                                                "size": 15,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_tablet": {
+                                                "unit": "px",
+                                                "size": 13,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_mobile": {
+                                                "unit": "px",
+                                                "size": 12,
+                                                "sizes": []
+                                            },
+                                            "typography_line_height": {
+                                                "unit": "em",
+                                                "size": 1.5,
+                                                "sizes": []
+                                            },
+                                            "typography_letter_spacing": {
+                                                "unit": "px",
+                                                "size": 0,
+                                                "sizes": []
+                                            },
+                                            "_css_classes": "sorenne-product-price"
+                                        },
+                                        "elements": [],
+                                        "isInner": false
+                                    }
+                                ],
+                                "isInner": false
+                            },
+                            {
+                                "id": "28934fa",
+                                "elType": "container",
+                                "settings": {
+                                    "container_type": "flex",
+                                    "content_width": "full",
+                                    "width": {
+                                        "unit": "%",
+                                        "size": 25,
+                                        "sizes": []
+                                    },
+                                    "width_tablet": {
+                                        "unit": "%",
+                                        "size": 50,
+                                        "sizes": []
+                                    },
+                                    "width_mobile": {
+                                        "unit": "%",
+                                        "size": 50,
+                                        "sizes": []
+                                    },
+                                    "flex_direction": "column",
+                                    "flex_direction_tablet": "column",
+                                    "flex_direction_mobile": "column",
+                                    "flex_gap": {
+                                        "unit": "px",
+                                        "column": "5",
+                                        "row": "5",
+                                        "isLinked": true
+                                    },
+                                    "flex_gap_tablet": {
+                                        "unit": "px",
+                                        "column": "5",
+                                        "row": "5",
+                                        "isLinked": true
+                                    },
+                                    "flex_gap_mobile": {
+                                        "unit": "px",
+                                        "column": "5",
+                                        "row": "5",
+                                        "isLinked": true
+                                    },
+                                    "padding": {
+                                        "unit": "px",
+                                        "top": "0",
+                                        "right": "0",
+                                        "bottom": "0",
+                                        "left": "0",
+                                        "isLinked": false
+                                    },
+                                    "padding_tablet": {
+                                        "unit": "px",
+                                        "top": "0",
+                                        "right": "0",
+                                        "bottom": "0",
+                                        "left": "0",
+                                        "isLinked": false
+                                    },
+                                    "padding_mobile": {
+                                        "unit": "px",
+                                        "top": "0",
+                                        "right": "0",
+                                        "bottom": "0",
+                                        "left": "0",
+                                        "isLinked": false
+                                    },
+                                    "css_classes": "sorenne-product sorenne-category-tailoring sorenne-category-everyday",
+                                    "_element_id": "product-trench"
+                                },
+                                "elements": [
+                                    {
+                                        "id": "01f726d",
+                                        "elType": "widget",
+                                        "widgetType": "image",
+                                        "settings": {
+                                            "image": {
+                                                "id": 970,
+                                                "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/04-modern-trench-1.webp",
+                                                "size": ""
+                                            },
+                                            "image_size": "full",
+                                            "width": {
+                                                "unit": "%",
+                                                "size": 100,
+                                                "sizes": []
+                                            },
+                                            "width_tablet": {
+                                                "unit": "%",
+                                                "size": 100,
+                                                "sizes": []
+                                            },
+                                            "width_mobile": {
+                                                "unit": "%",
+                                                "size": 100,
+                                                "sizes": []
+                                            },
+                                            "link_to": "custom",
+                                            "link": {
+                                                "url": "/#product-trench",
+                                                "is_external": "",
+                                                "nofollow": "",
+                                                "custom_attributes": ""
+                                            },
+                                            "_css_classes": "sorenne-product-image"
+                                        },
+                                        "elements": [],
+                                        "isInner": false
+                                    },
+                                    {
+                                        "id": "dce543c",
+                                        "elType": "widget",
+                                        "widgetType": "heading",
+                                        "settings": {
+                                            "title": "Modern Trench",
+                                            "header_size": "h3",
+                                            "title_color": "#11110f",
+                                            "typography_typography": "custom",
+                                            "typography_font_family": "Inter",
+                                            "typography_font_weight": "700",
+                                            "typography_font_size": {
+                                                "unit": "px",
+                                                "size": 13,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_tablet": {
+                                                "unit": "px",
+                                                "size": 11,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_mobile": {
+                                                "unit": "px",
+                                                "size": 10,
+                                                "sizes": []
+                                            },
+                                            "typography_line_height": {
+                                                "unit": "em",
+                                                "size": 1.3,
+                                                "sizes": []
+                                            },
+                                            "typography_letter_spacing": {
+                                                "unit": "px",
+                                                "size": 1.3,
+                                                "sizes": []
+                                            },
+                                            "link": {
+                                                "url": "/#product-trench",
+                                                "is_external": "",
+                                                "nofollow": "",
+                                                "custom_attributes": ""
+                                            },
+                                            "_css_classes": "sorenne-product-name"
+                                        },
+                                        "elements": [],
+                                        "isInner": false
+                                    },
+                                    {
+                                        "id": "36c87e8",
+                                        "elType": "widget",
+                                        "widgetType": "text-editor",
+                                        "settings": {
+                                            "editor": "<p>€890</p>",
+                                            "text_color": "#11110f",
+                                            "typography_typography": "custom",
+                                            "typography_font_family": "Inter",
+                                            "typography_font_weight": "400",
+                                            "typography_font_size": {
+                                                "unit": "px",
+                                                "size": 15,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_tablet": {
+                                                "unit": "px",
+                                                "size": 13,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_mobile": {
+                                                "unit": "px",
+                                                "size": 12,
+                                                "sizes": []
+                                            },
+                                            "typography_line_height": {
+                                                "unit": "em",
+                                                "size": 1.5,
+                                                "sizes": []
+                                            },
+                                            "typography_letter_spacing": {
+                                                "unit": "px",
+                                                "size": 0,
+                                                "sizes": []
+                                            },
+                                            "_css_classes": "sorenne-product-price"
+                                        },
+                                        "elements": [],
+                                        "isInner": false
+                                    }
+                                ],
+                                "isInner": false
+                            },
+                            {
+                                "id": "be246df",
+                                "elType": "container",
+                                "settings": {
+                                    "container_type": "flex",
+                                    "content_width": "full",
+                                    "width": {
+                                        "unit": "%",
+                                        "size": 25,
+                                        "sizes": []
+                                    },
+                                    "width_tablet": {
+                                        "unit": "%",
+                                        "size": 50,
+                                        "sizes": []
+                                    },
+                                    "width_mobile": {
+                                        "unit": "%",
+                                        "size": 50,
+                                        "sizes": []
+                                    },
+                                    "flex_direction": "column",
+                                    "flex_direction_tablet": "column",
+                                    "flex_direction_mobile": "column",
+                                    "flex_gap": {
+                                        "unit": "px",
+                                        "column": "5",
+                                        "row": "5",
+                                        "isLinked": true
+                                    },
+                                    "flex_gap_tablet": {
+                                        "unit": "px",
+                                        "column": "5",
+                                        "row": "5",
+                                        "isLinked": true
+                                    },
+                                    "flex_gap_mobile": {
+                                        "unit": "px",
+                                        "column": "5",
+                                        "row": "5",
+                                        "isLinked": true
+                                    },
+                                    "padding": {
+                                        "unit": "px",
+                                        "top": "0",
+                                        "right": "0",
+                                        "bottom": "0",
+                                        "left": "0",
+                                        "isLinked": false
+                                    },
+                                    "padding_tablet": {
+                                        "unit": "px",
+                                        "top": "0",
+                                        "right": "0",
+                                        "bottom": "0",
+                                        "left": "0",
+                                        "isLinked": false
+                                    },
+                                    "padding_mobile": {
+                                        "unit": "px",
+                                        "top": "0",
+                                        "right": "0",
+                                        "bottom": "0",
+                                        "left": "0",
+                                        "isLinked": false
+                                    },
+                                    "css_classes": "sorenne-product sorenne-category-accessories",
+                                    "_element_id": "product-bag"
+                                },
+                                "elements": [
+                                    {
+                                        "id": "95bc293",
+                                        "elType": "widget",
+                                        "widgetType": "image",
+                                        "settings": {
+                                            "image": {
+                                                "id": 971,
+                                                "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/05-structured-leather-bag-1.webp",
+                                                "size": ""
+                                            },
+                                            "image_size": "full",
+                                            "width": {
+                                                "unit": "%",
+                                                "size": 100,
+                                                "sizes": []
+                                            },
+                                            "width_tablet": {
+                                                "unit": "%",
+                                                "size": 100,
+                                                "sizes": []
+                                            },
+                                            "width_mobile": {
+                                                "unit": "%",
+                                                "size": 100,
+                                                "sizes": []
+                                            },
+                                            "link_to": "custom",
+                                            "link": {
+                                                "url": "/#product-bag",
+                                                "is_external": "",
+                                                "nofollow": "",
+                                                "custom_attributes": ""
+                                            },
+                                            "_css_classes": "sorenne-product-image"
+                                        },
+                                        "elements": [],
+                                        "isInner": false
+                                    },
+                                    {
+                                        "id": "40c243d",
+                                        "elType": "widget",
+                                        "widgetType": "heading",
+                                        "settings": {
+                                            "title": "Structured Leather Bag",
+                                            "header_size": "h3",
+                                            "title_color": "#11110f",
+                                            "typography_typography": "custom",
+                                            "typography_font_family": "Inter",
+                                            "typography_font_weight": "700",
+                                            "typography_font_size": {
+                                                "unit": "px",
+                                                "size": 13,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_tablet": {
+                                                "unit": "px",
+                                                "size": 11,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_mobile": {
+                                                "unit": "px",
+                                                "size": 10,
+                                                "sizes": []
+                                            },
+                                            "typography_line_height": {
+                                                "unit": "em",
+                                                "size": 1.3,
+                                                "sizes": []
+                                            },
+                                            "typography_letter_spacing": {
+                                                "unit": "px",
+                                                "size": 1.3,
+                                                "sizes": []
+                                            },
+                                            "link": {
+                                                "url": "/#product-bag",
+                                                "is_external": "",
+                                                "nofollow": "",
+                                                "custom_attributes": ""
+                                            },
+                                            "_css_classes": "sorenne-product-name"
+                                        },
+                                        "elements": [],
+                                        "isInner": false
+                                    },
+                                    {
+                                        "id": "f3979b8",
+                                        "elType": "widget",
+                                        "widgetType": "text-editor",
+                                        "settings": {
+                                            "editor": "<p>€780</p>",
+                                            "text_color": "#11110f",
+                                            "typography_typography": "custom",
+                                            "typography_font_family": "Inter",
+                                            "typography_font_weight": "400",
+                                            "typography_font_size": {
+                                                "unit": "px",
+                                                "size": 15,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_tablet": {
+                                                "unit": "px",
+                                                "size": 13,
+                                                "sizes": []
+                                            },
+                                            "typography_font_size_mobile": {
+                                                "unit": "px",
+                                                "size": 12,
+                                                "sizes": []
+                                            },
+                                            "typography_line_height": {
+                                                "unit": "em",
+                                                "size": 1.5,
+                                                "sizes": []
+                                            },
+                                            "typography_letter_spacing": {
+                                                "unit": "px",
+                                                "size": 0,
+                                                "sizes": []
+                                            },
+                                            "_css_classes": "sorenne-product-price"
+                                        },
+                                        "elements": [],
+                                        "isInner": false
+                                    }
+                                ],
+                                "isInner": false
+                            }
+                        ],
+                        "isInner": false
+                    }
+                ],
+                "isInner": false
+            },
+            {
+                "id": "e59dca1",
+                "elType": "container",
+                "settings": {
+                    "container_type": "flex",
+                    "content_width": "full",
+                    "width": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_tablet": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_mobile": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "flex_direction": "row",
+                    "flex_direction_tablet": "row",
+                    "flex_direction_mobile": "column",
+                    "flex_gap": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "flex_gap_tablet": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "flex_gap_mobile": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "padding": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "0",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "padding_tablet": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "0",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "padding_mobile": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "0",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "flex_align_items": "center",
+                    "flex_wrap": "nowrap",
+                    "flex_wrap_tablet": "nowrap",
+                    "flex_wrap_mobile": "nowrap",
+                    "html_tag": "section",
+                    "css_classes": "sorenne-editorial",
+                    "_element_id": "journal"
+                },
+                "elements": [
+                    {
+                        "id": "f8e3581",
+                        "elType": "container",
+                        "settings": {
+                            "container_type": "flex",
+                            "content_width": "full",
+                            "width": {
+                                "unit": "%",
+                                "size": 58.85,
+                                "sizes": []
+                            },
+                            "width_tablet": {
+                                "unit": "%",
+                                "size": 58.85,
+                                "sizes": []
+                            },
+                            "width_mobile": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "flex_direction": "column",
+                            "flex_direction_tablet": "column",
+                            "flex_direction_mobile": "column",
+                            "flex_gap": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "flex_gap_tablet": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "flex_gap_mobile": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "padding": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_tablet": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_mobile": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "css_classes": "sorenne-editorial-image"
+                        },
+                        "elements": [
+                            {
+                                "id": "13aa163",
+                                "elType": "widget",
+                                "widgetType": "image",
+                                "settings": {
+                                    "image": {
+                                        "id": 972,
+                                        "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/06-editorial-form-follows-feeling-1.webp",
+                                        "size": ""
+                                    },
+                                    "image_size": "full",
+                                    "width": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "width_tablet": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "width_mobile": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "link_to": "none",
+                                    "_css_classes": "sorenne-editorial-photo"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            }
+                        ],
+                        "isInner": false
+                    },
+                    {
+                        "id": "bb95a33",
+                        "elType": "container",
+                        "settings": {
+                            "container_type": "flex",
+                            "content_width": "full",
+                            "width": {
+                                "unit": "%",
+                                "size": 41.15,
+                                "sizes": []
+                            },
+                            "width_tablet": {
+                                "unit": "%",
+                                "size": 41.15,
+                                "sizes": []
+                            },
+                            "width_mobile": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "flex_direction": "column",
+                            "flex_direction_tablet": "column",
+                            "flex_direction_mobile": "column",
+                            "flex_gap": {
+                                "unit": "px",
+                                "column": "23",
+                                "row": "23",
+                                "isLinked": true
+                            },
+                            "flex_gap_tablet": {
+                                "unit": "px",
+                                "column": "17",
+                                "row": "17",
+                                "isLinked": true
+                            },
+                            "flex_gap_mobile": {
+                                "unit": "px",
+                                "column": "16",
+                                "row": "16",
+                                "isLinked": true
+                            },
+                            "padding": {
+                                "unit": "%",
+                                "top": "2.5",
+                                "right": "4.15",
+                                "bottom": "2.5",
+                                "left": "4.15",
+                                "isLinked": false
+                            },
+                            "padding_tablet": {
+                                "unit": "%",
+                                "top": "2.5",
+                                "right": "4.15",
+                                "bottom": "2.5",
+                                "left": "4.15",
+                                "isLinked": false
+                            },
+                            "padding_mobile": {
+                                "unit": "px",
+                                "top": "26",
+                                "right": "0",
+                                "bottom": "33",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "css_classes": "sorenne-editorial-copy"
+                        },
+                        "elements": [
+                            {
+                                "id": "43323d9",
+                                "elType": "widget",
+                                "widgetType": "heading",
+                                "settings": {
+                                    "title": "Form follows<br>feeling.",
+                                    "header_size": "h2",
+                                    "title_color": "#11110f",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Bodoni Moda",
+                                    "typography_font_weight": "400",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 76,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 55,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 44,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 0.93,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": -4.5,
+                                        "sizes": []
+                                    },
+                                    "_css_classes": "sorenne-editorial-title"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            },
+                            {
+                                "id": "30fad42",
+                                "elType": "widget",
+                                "widgetType": "text-editor",
+                                "settings": {
+                                    "editor": "<p>A closer look at the ideas, inspirations and craft behind the collection.</p>",
+                                    "text_color": "#11110f",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Inter",
+                                    "typography_font_weight": "400",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 16,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 14,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 13,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 1.5,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": 0,
+                                        "sizes": []
+                                    },
+                                    "_css_classes": "sorenne-editorial-description"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            },
+                            {
+                                "id": "2cbb31b",
+                                "elType": "widget",
+                                "widgetType": "button",
+                                "settings": {
+                                    "text": "Discover the story →",
+                                    "link": {
+                                        "url": "/#story",
+                                        "is_external": "",
+                                        "nofollow": "",
+                                        "custom_attributes": ""
+                                    },
+                                    "button_text_color": "#11110f",
+                                    "background_color": "#f4f1eb",
+                                    "_element_width": "auto",
+                                    "_element_width_tablet": "auto",
+                                    "_element_width_mobile": "auto",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Inter",
+                                    "typography_font_weight": "700",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 11,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 10,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 10,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 1.4,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": 1.4,
+                                        "sizes": []
+                                    },
+                                    "_css_classes": "sorenne-text-link sorenne-story-open"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            }
+                        ],
+                        "isInner": false
+                    }
+                ],
+                "isInner": false
+            },
+            {
+                "id": "dc8263d",
+                "elType": "container",
+                "settings": {
+                    "container_type": "flex",
+                    "content_width": "full",
+                    "width": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_tablet": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_mobile": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "flex_direction": "row",
+                    "flex_direction_tablet": "row",
+                    "flex_direction_mobile": "row",
+                    "flex_gap": {
+                        "unit": "px",
+                        "column": "16",
+                        "row": "16",
+                        "isLinked": true
+                    },
+                    "flex_gap_tablet": {
+                        "unit": "px",
+                        "column": "12",
+                        "row": "12",
+                        "isLinked": true
+                    },
+                    "flex_gap_mobile": {
+                        "unit": "px",
+                        "column": "10",
+                        "row": "18",
+                        "isLinked": false
+                    },
+                    "padding": {
+                        "unit": "%",
+                        "top": "1.45",
+                        "right": "3.4",
+                        "bottom": "2",
+                        "left": "3.4",
+                        "isLinked": false
+                    },
+                    "padding_tablet": {
+                        "unit": "%",
+                        "top": "2",
+                        "right": "3.4",
+                        "bottom": "2",
+                        "left": "3.4",
+                        "isLinked": false
+                    },
+                    "padding_mobile": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "28",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "flex_align_items": "flex-start",
+                    "flex_wrap": "nowrap",
+                    "flex_wrap_tablet": "nowrap",
+                    "flex_wrap_mobile": "wrap",
+                    "html_tag": "section",
+                    "css_classes": "sorenne-categories",
+                    "_element_id": "collections"
+                },
+                "elements": [
+                    {
+                        "id": "5bb85ef",
+                        "elType": "container",
+                        "settings": {
+                            "container_type": "flex",
+                            "content_width": "full",
+                            "width": {
+                                "unit": "%",
+                                "size": 33.333,
+                                "sizes": []
+                            },
+                            "width_tablet": {
+                                "unit": "%",
+                                "size": 33.333,
+                                "sizes": []
+                            },
+                            "width_mobile": {
+                                "unit": "%",
+                                "size": 50,
+                                "sizes": []
+                            },
+                            "flex_direction": "column",
+                            "flex_direction_tablet": "column",
+                            "flex_direction_mobile": "column",
+                            "flex_gap": {
+                                "unit": "px",
+                                "column": "8",
+                                "row": "8",
+                                "isLinked": true
+                            },
+                            "flex_gap_tablet": {
+                                "unit": "px",
+                                "column": "8",
+                                "row": "8",
+                                "isLinked": true
+                            },
+                            "flex_gap_mobile": {
+                                "unit": "px",
+                                "column": "8",
+                                "row": "8",
+                                "isLinked": true
+                            },
+                            "padding": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_tablet": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_mobile": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "css_classes": "sorenne-category-card",
+                            "_element_id": "tailoring"
+                        },
+                        "elements": [
+                            {
+                                "id": "328df02",
+                                "elType": "widget",
+                                "widgetType": "image",
+                                "settings": {
+                                    "image": {
+                                        "id": 973,
+                                        "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/07-category-tailoring-1.webp",
+                                        "size": ""
+                                    },
+                                    "image_size": "full",
+                                    "width": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "width_tablet": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "width_mobile": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "link_to": "custom",
+                                    "link": {
+                                        "url": "/#tailoring",
+                                        "is_external": "",
+                                        "nofollow": "",
+                                        "custom_attributes": ""
+                                    },
+                                    "_css_classes": "sorenne-category-photo"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            },
+                            {
+                                "id": "972aad7",
+                                "elType": "widget",
+                                "widgetType": "heading",
+                                "settings": {
+                                    "title": "Tailoring →",
+                                    "header_size": "h3",
+                                    "title_color": "#11110f",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Inter",
+                                    "typography_font_weight": "700",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 13,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 11,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 10,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 1.3,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": 1.3,
+                                        "sizes": []
+                                    },
+                                    "link": {
+                                        "url": "/#tailoring",
+                                        "is_external": "",
+                                        "nofollow": "",
+                                        "custom_attributes": ""
+                                    },
+                                    "_css_classes": "sorenne-category-label"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            }
+                        ],
+                        "isInner": false
+                    },
+                    {
+                        "id": "8205361",
+                        "elType": "container",
+                        "settings": {
+                            "container_type": "flex",
+                            "content_width": "full",
+                            "width": {
+                                "unit": "%",
+                                "size": 33.333,
+                                "sizes": []
+                            },
+                            "width_tablet": {
+                                "unit": "%",
+                                "size": 33.333,
+                                "sizes": []
+                            },
+                            "width_mobile": {
+                                "unit": "%",
+                                "size": 50,
+                                "sizes": []
+                            },
+                            "flex_direction": "column",
+                            "flex_direction_tablet": "column",
+                            "flex_direction_mobile": "column",
+                            "flex_gap": {
+                                "unit": "px",
+                                "column": "8",
+                                "row": "8",
+                                "isLinked": true
+                            },
+                            "flex_gap_tablet": {
+                                "unit": "px",
+                                "column": "8",
+                                "row": "8",
+                                "isLinked": true
+                            },
+                            "flex_gap_mobile": {
+                                "unit": "px",
+                                "column": "8",
+                                "row": "8",
+                                "isLinked": true
+                            },
+                            "padding": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_tablet": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_mobile": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "css_classes": "sorenne-category-card",
+                            "_element_id": "accessories"
+                        },
+                        "elements": [
+                            {
+                                "id": "b85d394",
+                                "elType": "widget",
+                                "widgetType": "image",
+                                "settings": {
+                                    "image": {
+                                        "id": 974,
+                                        "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/08-category-accessories-1.webp",
+                                        "size": ""
+                                    },
+                                    "image_size": "full",
+                                    "width": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "width_tablet": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "width_mobile": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "link_to": "custom",
+                                    "link": {
+                                        "url": "/#accessories",
+                                        "is_external": "",
+                                        "nofollow": "",
+                                        "custom_attributes": ""
+                                    },
+                                    "_css_classes": "sorenne-category-photo"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            },
+                            {
+                                "id": "b0eea95",
+                                "elType": "widget",
+                                "widgetType": "heading",
+                                "settings": {
+                                    "title": "Accessories →",
+                                    "header_size": "h3",
+                                    "title_color": "#11110f",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Inter",
+                                    "typography_font_weight": "700",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 13,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 11,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 10,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 1.3,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": 1.3,
+                                        "sizes": []
+                                    },
+                                    "link": {
+                                        "url": "/#accessories",
+                                        "is_external": "",
+                                        "nofollow": "",
+                                        "custom_attributes": ""
+                                    },
+                                    "_css_classes": "sorenne-category-label"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            }
+                        ],
+                        "isInner": false
+                    },
+                    {
+                        "id": "1833688",
+                        "elType": "container",
+                        "settings": {
+                            "container_type": "flex",
+                            "content_width": "full",
+                            "width": {
+                                "unit": "%",
+                                "size": 33.333,
+                                "sizes": []
+                            },
+                            "width_tablet": {
+                                "unit": "%",
+                                "size": 33.333,
+                                "sizes": []
+                            },
+                            "width_mobile": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "flex_direction": "column",
+                            "flex_direction_tablet": "column",
+                            "flex_direction_mobile": "column",
+                            "flex_gap": {
+                                "unit": "px",
+                                "column": "8",
+                                "row": "8",
+                                "isLinked": true
+                            },
+                            "flex_gap_tablet": {
+                                "unit": "px",
+                                "column": "8",
+                                "row": "8",
+                                "isLinked": true
+                            },
+                            "flex_gap_mobile": {
+                                "unit": "px",
+                                "column": "8",
+                                "row": "8",
+                                "isLinked": true
+                            },
+                            "padding": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_tablet": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_mobile": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "css_classes": "sorenne-category-card",
+                            "_element_id": "everyday"
+                        },
+                        "elements": [
+                            {
+                                "id": "a299886",
+                                "elType": "widget",
+                                "widgetType": "image",
+                                "settings": {
+                                    "image": {
+                                        "id": 975,
+                                        "url": "https://wordpress.sothearak.online/wp-content/uploads/2026/12/09-category-everyday-1.webp",
+                                        "size": ""
+                                    },
+                                    "image_size": "full",
+                                    "width": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "width_tablet": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "width_mobile": {
+                                        "unit": "%",
+                                        "size": 100,
+                                        "sizes": []
+                                    },
+                                    "link_to": "custom",
+                                    "link": {
+                                        "url": "/#everyday",
+                                        "is_external": "",
+                                        "nofollow": "",
+                                        "custom_attributes": ""
+                                    },
+                                    "_css_classes": "sorenne-category-photo"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            },
+                            {
+                                "id": "65daf4e",
+                                "elType": "widget",
+                                "widgetType": "heading",
+                                "settings": {
+                                    "title": "Everyday →",
+                                    "header_size": "h3",
+                                    "title_color": "#11110f",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Inter",
+                                    "typography_font_weight": "700",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 13,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 11,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 10,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 1.3,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": 1.3,
+                                        "sizes": []
+                                    },
+                                    "link": {
+                                        "url": "/#everyday",
+                                        "is_external": "",
+                                        "nofollow": "",
+                                        "custom_attributes": ""
+                                    },
+                                    "_css_classes": "sorenne-category-label"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            }
+                        ],
+                        "isInner": false
+                    }
+                ],
+                "isInner": false
+            },
+            {
+                "id": "9c40ec2",
+                "elType": "container",
+                "settings": {
+                    "container_type": "flex",
+                    "content_width": "full",
+                    "width": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_tablet": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_mobile": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "flex_direction": "row",
+                    "flex_direction_tablet": "row",
+                    "flex_direction_mobile": "column",
+                    "flex_gap": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "flex_gap_tablet": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "flex_gap_mobile": {
+                        "unit": "px",
+                        "column": "12",
+                        "row": "12",
+                        "isLinked": true
+                    },
+                    "padding": {
+                        "unit": "px",
+                        "top": "14",
+                        "right": "0",
+                        "bottom": "14",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "padding_tablet": {
+                        "unit": "px",
+                        "top": "14",
+                        "right": "0",
+                        "bottom": "14",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "padding_mobile": {
+                        "unit": "px",
+                        "top": "18",
+                        "right": "0",
+                        "bottom": "18",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "flex_align_items": "center",
+                    "flex_wrap": "nowrap",
+                    "flex_wrap_tablet": "nowrap",
+                    "flex_wrap_mobile": "nowrap",
+                    "border_border": "solid",
+                    "border_width": {
+                        "unit": "px",
+                        "top": "1",
+                        "right": "0",
+                        "bottom": "1",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "border_color": "#96918a",
+                    "html_tag": "section",
+                    "css_classes": "sorenne-newsletter",
+                    "_element_id": "newsletter"
+                },
+                "elements": [
+                    {
+                        "id": "844d48b",
+                        "elType": "container",
+                        "settings": {
+                            "container_type": "flex",
+                            "content_width": "full",
+                            "width": {
+                                "unit": "%",
+                                "size": 33.4,
+                                "sizes": []
+                            },
+                            "width_tablet": {
+                                "unit": "%",
+                                "size": 33.4,
+                                "sizes": []
+                            },
+                            "width_mobile": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "flex_direction": "column",
+                            "flex_direction_tablet": "column",
+                            "flex_direction_mobile": "column",
+                            "flex_gap": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "flex_gap_tablet": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "flex_gap_mobile": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "padding": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_tablet": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_mobile": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "css_classes": "sorenne-newsletter-heading"
+                        },
+                        "elements": [
+                            {
+                                "id": "c5b9320",
+                                "elType": "widget",
+                                "widgetType": "heading",
+                                "settings": {
+                                    "title": "Stay in touch.",
+                                    "header_size": "h2",
+                                    "title_color": "#11110f",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Bodoni Moda",
+                                    "typography_font_weight": "400",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 44,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 38,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 36,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 1,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": -2.4,
+                                        "sizes": []
+                                    },
+                                    "_css_classes": "sorenne-newsletter-title"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            }
+                        ],
+                        "isInner": false
+                    },
+                    {
+                        "id": "798b9e1",
+                        "elType": "container",
+                        "settings": {
+                            "container_type": "flex",
+                            "content_width": "full",
+                            "width": {
+                                "unit": "%",
+                                "size": 38,
+                                "sizes": []
+                            },
+                            "width_tablet": {
+                                "unit": "%",
+                                "size": 38,
+                                "sizes": []
+                            },
+                            "width_mobile": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "flex_direction": "column",
+                            "flex_direction_tablet": "column",
+                            "flex_direction_mobile": "column",
+                            "flex_gap": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "flex_gap_tablet": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "flex_gap_mobile": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "padding": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_tablet": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_mobile": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "css_classes": "sorenne-newsletter-copy"
+                        },
+                        "elements": [
+                            {
+                                "id": "95307a2",
+                                "elType": "widget",
+                                "widgetType": "text-editor",
+                                "settings": {
+                                    "editor": "<p>Be the first to hear about new collections, editorial stories and exclusive previews.</p>",
+                                    "text_color": "#11110f",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Inter",
+                                    "typography_font_weight": "400",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 13,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 12,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 12,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 1.5,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": 0,
+                                        "sizes": []
+                                    },
+                                    "_css_classes": "sorenne-newsletter-description"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            }
+                        ],
+                        "isInner": false
+                    },
+                    {
+                        "id": "ddefffe",
+                        "elType": "container",
+                        "settings": {
+                            "container_type": "flex",
+                            "content_width": "full",
+                            "width": {
+                                "unit": "%",
+                                "size": 28.6,
+                                "sizes": []
+                            },
+                            "width_tablet": {
+                                "unit": "%",
+                                "size": 28.6,
+                                "sizes": []
+                            },
+                            "width_mobile": {
+                                "unit": "%",
+                                "size": 100,
+                                "sizes": []
+                            },
+                            "flex_direction": "column",
+                            "flex_direction_tablet": "column",
+                            "flex_direction_mobile": "column",
+                            "flex_gap": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "flex_gap_tablet": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "flex_gap_mobile": {
+                                "unit": "px",
+                                "column": "0",
+                                "row": "0",
+                                "isLinked": true
+                            },
+                            "padding": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_tablet": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_mobile": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "css_classes": "sorenne-form-column"
+                        },
+                        "elements": [
+                            {
+                                "id": "b660b22",
+                                "elType": "widget",
+                                "widgetType": "solaceform",
+                                "settings": {
+                                    "fields": [
+                                        {
+                                            "_id": "sor9911",
+                                            "field_type": "Email",
+                                            "field_name": "email",
+                                            "field_label": "Your email",
+                                            "field_placeholder": "Your email",
+                                            "field_required": "yes",
+                                            "field_id": "sorenne-email",
+                                            "field_default_value": "",
+                                            "field_acceptance": "",
+                                            "field_checked_by_default": "",
+                                            "field_options": "",
+                                            "field_inline_list": "",
+                                            "file_types": "",
+                                            "multiple_files": "",
+                                            "field_html": "",
+                                            "field_class": "",
+                                            "rows": 4
+                                        }
+                                    ],
+                                    "show_label": "yes",
+                                    "show_required_mark": "",
+                                    "button_text": "→",
+                                    "button_icon": {
+                                        "value": "",
+                                        "library": ""
+                                    },
+                                    "button_position": "none",
+                                    "email_to": "thearak643@gmail.com",
+                                    "email_subject": "SORENNE newsletter signup request",
+                                    "email_name": "SORENNE",
+                                    "success_message": "Thank you. Your signup request has been received.",
+                                    "error_message": "Your signup could not be sent. Please try again.",
+                                    "button_text_color": "#11110f",
+                                    "background_color": "#f4f1eb",
+                                    "field_padding": {
+                                        "unit": "px",
+                                        "top": "10",
+                                        "right": "12",
+                                        "bottom": "10",
+                                        "left": "12",
+                                        "isLinked": false
+                                    },
+                                    "_css_classes": "sorenne-newsletter-form"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            }
+                        ],
+                        "isInner": false
+                    }
+                ],
+                "isInner": false
+            },
+            {
+                "id": "5717087",
+                "elType": "container",
+                "settings": {
+                    "container_type": "flex",
+                    "content_width": "full",
+                    "width": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_tablet": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_mobile": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "flex_direction": "column",
+                    "flex_direction_tablet": "column",
+                    "flex_direction_mobile": "column",
+                    "flex_gap": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "flex_gap_tablet": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "flex_gap_mobile": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "padding": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "0",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "padding_tablet": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "0",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "padding_mobile": {
+                        "unit": "px",
+                        "top": "0",
+                        "right": "0",
+                        "bottom": "0",
+                        "left": "0",
+                        "isLinked": false
+                    },
+                    "html_tag": "section",
+                    "css_classes": "sorenne-story",
+                    "_element_id": "story"
+                },
+                "elements": [
+                    {
+                        "id": "946a96b",
+                        "elType": "widget",
+                        "widgetType": "heading",
+                        "settings": {
+                            "title": "Form follows feeling.",
+                            "header_size": "h2",
+                            "title_color": "#11110f",
+                            "typography_typography": "custom",
+                            "typography_font_family": "Bodoni Moda",
+                            "typography_font_weight": "400",
+                            "typography_font_size": {
+                                "unit": "px",
+                                "size": 38,
+                                "sizes": []
+                            },
+                            "typography_font_size_tablet": {
+                                "unit": "px",
+                                "size": 35,
+                                "sizes": []
+                            },
+                            "typography_font_size_mobile": {
+                                "unit": "px",
+                                "size": 32,
+                                "sizes": []
+                            },
+                            "typography_line_height": {
+                                "unit": "em",
+                                "size": 1.05,
+                                "sizes": []
+                            },
+                            "typography_letter_spacing": {
+                                "unit": "px",
+                                "size": -1,
+                                "sizes": []
+                            },
+                            "_css_classes": "sorenne-story-title"
+                        },
+                        "elements": [],
+                        "isInner": false
+                    },
+                    {
+                        "id": "c2d14d9",
+                        "elType": "widget",
+                        "widgetType": "text-editor",
+                        "settings": {
+                            "editor": "<p>Inspired by architectural silhouettes and the quiet beauty of enduring materials, SORENNE explores the relationship between movement, proportion and restraint.</p>",
+                            "text_color": "#11110f",
+                            "typography_typography": "custom",
+                            "typography_font_family": "Inter",
+                            "typography_font_weight": "400",
+                            "typography_font_size": {
+                                "unit": "px",
+                                "size": 16,
+                                "sizes": []
+                            },
+                            "typography_font_size_tablet": {
+                                "unit": "px",
+                                "size": 14,
+                                "sizes": []
+                            },
+                            "typography_font_size_mobile": {
+                                "unit": "px",
+                                "size": 14,
+                                "sizes": []
+                            },
+                            "typography_line_height": {
+                                "unit": "em",
+                                "size": 1.5,
+                                "sizes": []
+                            },
+                            "typography_letter_spacing": {
+                                "unit": "px",
+                                "size": 0,
+                                "sizes": []
+                            },
+                            "_css_classes": "sorenne-story-copy"
+                        },
+                        "elements": [],
+                        "isInner": false
+                    }
+                ],
+                "isInner": false
+            }
+        ],
+        "isInner": false
+    }
+]

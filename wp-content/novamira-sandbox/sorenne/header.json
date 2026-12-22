@@ -1,0 +1,529 @@
+[
+    {
+        "id": "f0a1034",
+        "elType": "container",
+        "settings": {
+            "container_type": "flex",
+            "content_width": "full",
+            "width": {
+                "unit": "%",
+                "size": 100,
+                "sizes": []
+            },
+            "width_tablet": {
+                "unit": "%",
+                "size": 100,
+                "sizes": []
+            },
+            "width_mobile": {
+                "unit": "%",
+                "size": 100,
+                "sizes": []
+            },
+            "flex_direction": "column",
+            "flex_direction_tablet": "column",
+            "flex_direction_mobile": "column",
+            "flex_gap": {
+                "unit": "px",
+                "column": "0",
+                "row": "0",
+                "isLinked": true
+            },
+            "flex_gap_tablet": {
+                "unit": "px",
+                "column": "0",
+                "row": "0",
+                "isLinked": true
+            },
+            "flex_gap_mobile": {
+                "unit": "px",
+                "column": "0",
+                "row": "0",
+                "isLinked": true
+            },
+            "padding": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": false
+            },
+            "padding_tablet": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": false
+            },
+            "padding_mobile": {
+                "unit": "px",
+                "top": "0",
+                "right": "0",
+                "bottom": "0",
+                "left": "0",
+                "isLinked": false
+            },
+            "background_background": "classic",
+            "background_color": "#f4f1eb",
+            "z_index": 99,
+            "html_tag": "header",
+            "css_classes": "sorenne-header",
+            "_element_id": "top"
+        },
+        "elements": [
+            {
+                "id": "422f6db",
+                "elType": "container",
+                "settings": {
+                    "container_type": "flex",
+                    "content_width": "full",
+                    "width": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_tablet": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "width_mobile": {
+                        "unit": "%",
+                        "size": 100,
+                        "sizes": []
+                    },
+                    "flex_direction": "row",
+                    "flex_direction_tablet": "row",
+                    "flex_direction_mobile": "row",
+                    "flex_gap": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "flex_gap_tablet": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "flex_gap_mobile": {
+                        "unit": "px",
+                        "column": "0",
+                        "row": "0",
+                        "isLinked": true
+                    },
+                    "padding": {
+                        "unit": "%",
+                        "top": "0",
+                        "right": "4",
+                        "bottom": "0",
+                        "left": "4",
+                        "isLinked": false
+                    },
+                    "padding_tablet": {
+                        "unit": "%",
+                        "top": "0",
+                        "right": "4",
+                        "bottom": "0",
+                        "left": "4",
+                        "isLinked": false
+                    },
+                    "padding_mobile": {
+                        "unit": "%",
+                        "top": "0",
+                        "right": "5",
+                        "bottom": "0",
+                        "left": "5",
+                        "isLinked": false
+                    },
+                    "flex_align_items": "center",
+                    "flex_wrap": "nowrap",
+                    "flex_wrap_tablet": "nowrap",
+                    "flex_wrap_mobile": "nowrap",
+                    "flex_justify_content": "space-between",
+                    "min_height": {
+                        "unit": "px",
+                        "size": 58,
+                        "sizes": []
+                    },
+                    "min_height_tablet": {
+                        "unit": "px",
+                        "size": 58,
+                        "sizes": []
+                    },
+                    "min_height_mobile": {
+                        "unit": "px",
+                        "size": 62,
+                        "sizes": []
+                    },
+                    "css_classes": "sorenne-header-inner"
+                },
+                "elements": [
+                    {
+                        "id": "9b1593a",
+                        "elType": "widget",
+                        "widgetType": "heading",
+                        "settings": {
+                            "title": "SORENNE",
+                            "header_size": "div",
+                            "title_color": "#11110f",
+                            "typography_typography": "custom",
+                            "typography_font_family": "Bodoni Moda",
+                            "typography_font_weight": "400",
+                            "typography_font_size": {
+                                "unit": "px",
+                                "size": 35,
+                                "sizes": []
+                            },
+                            "typography_font_size_tablet": {
+                                "unit": "px",
+                                "size": 30,
+                                "sizes": []
+                            },
+                            "typography_font_size_mobile": {
+                                "unit": "px",
+                                "size": 26,
+                                "sizes": []
+                            },
+                            "typography_line_height": {
+                                "unit": "em",
+                                "size": 1,
+                                "sizes": []
+                            },
+                            "typography_letter_spacing": {
+                                "unit": "px",
+                                "size": -2,
+                                "sizes": []
+                            },
+                            "link": {
+                                "url": "/",
+                                "is_external": "",
+                                "nofollow": "",
+                                "custom_attributes": ""
+                            },
+                            "_element_width": "initial",
+                            "_element_custom_width": {
+                                "unit": "px",
+                                "size": 175,
+                                "sizes": []
+                            },
+                            "_element_custom_width_tablet": {
+                                "unit": "px",
+                                "size": 150,
+                                "sizes": []
+                            },
+                            "_element_custom_width_mobile": {
+                                "unit": "px",
+                                "size": 118,
+                                "sizes": []
+                            },
+                            "_css_classes": "sorenne-header-logo"
+                        },
+                        "elements": [],
+                        "isInner": false
+                    },
+                    {
+                        "id": "4d652fd",
+                        "elType": "widget",
+                        "widgetType": "solace-extra-nav-menu",
+                        "settings": {
+                            "menu": "sorenne-primary",
+                            "menu_name": "Main navigation",
+                            "layout": "horizontal",
+                            "align_items": "center",
+                            "pointer": "none",
+                            "dropdown": "tablet",
+                            "toggle": "burger",
+                            "toggle_align": "right",
+                            "full_width": "yes",
+                            "color_menu_item": "#11110f",
+                            "color_menu_item_hover": "#11110f",
+                            "color_dropdown_item": "#11110f",
+                            "background_color_dropdown_item": "#f4f1eb",
+                            "toggle_color": "#11110f",
+                            "toggle_size": {
+                                "unit": "px",
+                                "size": 22,
+                                "sizes": []
+                            },
+                            "toggle_size_mobile": {
+                                "unit": "px",
+                                "size": 22,
+                                "sizes": []
+                            },
+                            "padding_vertical_dropdown_item": {
+                                "unit": "px",
+                                "size": 14,
+                                "sizes": []
+                            },
+                            "padding_horizontal_dropdown_item": {
+                                "unit": "px",
+                                "size": 16,
+                                "sizes": []
+                            },
+                            "padding_vertical_menu_item": {
+                                "unit": "px",
+                                "size": 8,
+                                "sizes": []
+                            },
+                            "padding_horizontal_menu_item": {
+                                "unit": "px",
+                                "size": 12,
+                                "sizes": []
+                            },
+                            "menu_space_between": {
+                                "unit": "px",
+                                "size": 22,
+                                "sizes": []
+                            },
+                            "menu_space_between_tablet": {
+                                "unit": "px",
+                                "size": 7,
+                                "sizes": []
+                            },
+                            "_element_width": "auto",
+                            "_element_width_tablet": "auto",
+                            "_element_width_mobile": "auto",
+                            "menu_typography_typography": "custom",
+                            "menu_typography_font_family": "Inter",
+                            "menu_typography_font_weight": "700",
+                            "menu_typography_font_size": {
+                                "unit": "px",
+                                "size": 11,
+                                "sizes": []
+                            },
+                            "menu_typography_font_size_tablet": {
+                                "unit": "px",
+                                "size": 10,
+                                "sizes": []
+                            },
+                            "menu_typography_font_size_mobile": {
+                                "unit": "px",
+                                "size": 11,
+                                "sizes": []
+                            },
+                            "menu_typography_line_height": {
+                                "unit": "em",
+                                "size": 1.5,
+                                "sizes": []
+                            },
+                            "menu_typography_letter_spacing": {
+                                "unit": "px",
+                                "size": 1.4,
+                                "sizes": []
+                            },
+                            "dropdown_typography_typography": "custom",
+                            "dropdown_typography_font_family": "Inter",
+                            "dropdown_typography_font_weight": "700",
+                            "dropdown_typography_font_size": {
+                                "unit": "px",
+                                "size": 12,
+                                "sizes": []
+                            },
+                            "dropdown_typography_font_size_tablet": {
+                                "unit": "px",
+                                "size": 12,
+                                "sizes": []
+                            },
+                            "dropdown_typography_font_size_mobile": {
+                                "unit": "px",
+                                "size": 12,
+                                "sizes": []
+                            },
+                            "dropdown_typography_letter_spacing": {
+                                "unit": "px",
+                                "size": 1.2,
+                                "sizes": []
+                            },
+                            "_css_classes": "sorenne-main-nav"
+                        },
+                        "elements": [],
+                        "isInner": false
+                    },
+                    {
+                        "id": "84bb2c8",
+                        "elType": "container",
+                        "settings": {
+                            "container_type": "flex",
+                            "content_width": "full",
+                            "width": {
+                                "unit": "px",
+                                "size": 175,
+                                "sizes": []
+                            },
+                            "width_tablet": {
+                                "unit": "px",
+                                "size": 140,
+                                "sizes": []
+                            },
+                            "width_mobile": {
+                                "unit": "px",
+                                "size": 116,
+                                "sizes": []
+                            },
+                            "flex_direction": "row",
+                            "flex_direction_tablet": "row",
+                            "flex_direction_mobile": "row",
+                            "flex_gap": {
+                                "unit": "px",
+                                "column": "24",
+                                "row": "24",
+                                "isLinked": true
+                            },
+                            "flex_gap_tablet": {
+                                "unit": "px",
+                                "column": "14",
+                                "row": "14",
+                                "isLinked": true
+                            },
+                            "flex_gap_mobile": {
+                                "unit": "px",
+                                "column": "12",
+                                "row": "12",
+                                "isLinked": true
+                            },
+                            "padding": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_tablet": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "padding_mobile": {
+                                "unit": "px",
+                                "top": "0",
+                                "right": "0",
+                                "bottom": "0",
+                                "left": "0",
+                                "isLinked": false
+                            },
+                            "flex_align_items": "center",
+                            "flex_wrap": "nowrap",
+                            "flex_wrap_tablet": "nowrap",
+                            "flex_wrap_mobile": "nowrap",
+                            "flex_justify_content": "flex-end",
+                            "css_classes": "sorenne-header-actions"
+                        },
+                        "elements": [
+                            {
+                                "id": "efc8c00",
+                                "elType": "widget",
+                                "widgetType": "button",
+                                "settings": {
+                                    "text": "Search",
+                                    "link": {
+                                        "url": "/#shop",
+                                        "is_external": "",
+                                        "nofollow": "",
+                                        "custom_attributes": ""
+                                    },
+                                    "button_text_color": "#11110f",
+                                    "background_color": "#f4f1eb",
+                                    "_element_width": "auto",
+                                    "_element_width_tablet": "auto",
+                                    "_element_width_mobile": "auto",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Inter",
+                                    "typography_font_weight": "700",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 11,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 10,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 10,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 1.4,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": 1.4,
+                                        "sizes": []
+                                    },
+                                    "_css_classes": "sorenne-search"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            },
+                            {
+                                "id": "96d9042",
+                                "elType": "widget",
+                                "widgetType": "button",
+                                "settings": {
+                                    "text": "Bag (0)",
+                                    "link": {
+                                        "url": "/#shop",
+                                        "is_external": "",
+                                        "nofollow": "",
+                                        "custom_attributes": ""
+                                    },
+                                    "button_text_color": "#11110f",
+                                    "background_color": "#f4f1eb",
+                                    "_element_width": "auto",
+                                    "_element_width_tablet": "auto",
+                                    "_element_width_mobile": "auto",
+                                    "typography_typography": "custom",
+                                    "typography_font_family": "Inter",
+                                    "typography_font_weight": "700",
+                                    "typography_font_size": {
+                                        "unit": "px",
+                                        "size": 11,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_tablet": {
+                                        "unit": "px",
+                                        "size": 10,
+                                        "sizes": []
+                                    },
+                                    "typography_font_size_mobile": {
+                                        "unit": "px",
+                                        "size": 10,
+                                        "sizes": []
+                                    },
+                                    "typography_line_height": {
+                                        "unit": "em",
+                                        "size": 1.4,
+                                        "sizes": []
+                                    },
+                                    "typography_letter_spacing": {
+                                        "unit": "px",
+                                        "size": 1.4,
+                                        "sizes": []
+                                    },
+                                    "_css_classes": "sorenne-bag"
+                                },
+                                "elements": [],
+                                "isInner": false
+                            }
+                        ],
+                        "isInner": false
+                    }
+                ],
+                "isInner": false
+            }
+        ],
+        "isInner": false
+    }
+]
