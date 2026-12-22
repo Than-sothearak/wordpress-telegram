@@ -1,0 +1,5271 @@
+@use "sass:meta";
+@use "./body.scss";
+@use "./mixins" as *;
+@use "./variables" as *;
+// Toasts portal to <body>, so their rules cannot live inside this file's
+// app-root scope — see _toast.scss.
+@use "./toast.scss";
+
+@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import "leaflet/dist/leaflet.css";
+
+// Everything below applies ONLY while WPML is the active multilingual plugin.
+// `MultilingualService::addAdminBodyClass()` puts `rox-multilingual-wpml` on
+// <body> in exactly that case, so with no multilingual plugin — or with
+// Polylang, which ships no interfering stylesheet — not one of these rules
+// matches and the admin UI is what it always was. The class sits on <body>
+// because antd portals modals, drawers, dropdowns and tooltips there.
+.rox-multilingual-wpml {
+  // ---------------------------------------------------------------------------
+  // WPML compatibility guard
+  //
+  // WPML builds its admin UI with Ant Design, the same library this plugin uses,
+  // and ships `sitepress-multilingual-cms/res/css/style.css` — 257 unscoped
+  // `.ant-*` selectors — on EVERY wp-admin page, ours included. It wins because
+  // antd v5 emits its own rules through CSS-in-JS wrapped in `:where(...)`
+  // (specificity 0,1,0, the same as WPML's plain classes) and inserts them at the
+  // top of <head>; WPML's file loads later, so it takes every tie.
+  //
+  // SHAPE OF THIS BLOCK — three deliberate decisions:
+  //
+  // 1. NOT scoped to `#rox-appointment-booking-app-root`. antd portals Modal,
+  //    Drawer, Select dropdowns, Tooltips and Message to <body>, outside that
+  //    root, so an id-scoped guard never reached them and WPML's colours survived
+  //    inside every modal. This stylesheet is only ever enqueued on our own admin
+  //    screen, so leaving these unscoped cannot touch any other page.
+  //
+  // 2. Class doubled (`.ant-btn.ant-btn`) to reach specificity 0,2,0. That beats
+  //    WPML's 0,1,0, while every rule this plugin writes inside
+  //    `#rox-appointment-booking-app-root` is 1,x,0 and still wins — so nothing
+  //    here can override a decision made elsewhere in this file.
+  //
+  // 3. PLACED FIRST, so that even at equal specificity our own later rules win.
+  //
+  // ONLY WHAT WPML ACTUALLY SETS. Add a property here after seeing WPML set it,
+  // not before: an earlier version restated `justify-content` on every button on
+  // the assumption that WPML broke button layout, and that is what collapsed
+  // `.open-slot-picker-button`'s `space-between` and pushed its label and arrow
+  // together. Main-axis alignment is each button's own business.
+  //
+  // Two broader fixes were tried and reverted; do not reach for them again
+  // without new information. `StyleProvider hashPriority="high"` lifted antd to
+  // 0,2,0 and beat WPML everywhere, but changed the specificity contract this
+  // whole stylesheet is written against. Dequeuing WPML's sheet in PHP fixed all
+  // 257 at once and touched no CSS, but caused its own problems in practice.
+  //
+  // KNOWN LIMIT: covers button, tag and checkbox — what has actually been seen to
+  // break. Select (73 rules), modal (65), alert (54), popover, notification,
+  // radio, picker, input, upload, tooltip, form and spin are still WPML's here.
+  // They get fixed one at a time, as they are spotted.
+  // ---------------------------------------------------------------------------
+
+  // --- Buttons ---------------------------------------------------------------
+  // Counters `.ant-btn { border-radius: 3px }` and restores the flex layout antd
+  // would have applied. Without `display`, the block-level label these buttons
+  // render drops below the icon: "+" above "Add Category", arrow under "Check
+  // Availability".
+  .ant-btn.ant-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 5px;
+  }
+
+  // Counters `.ant-btn { color: #2f7d92; border-color: #2f7d92 }`.
+  //
+  // Danger variants are excluded from every colour rule here: antd paints them
+  // red through `.ant-btn-dangerous` / `.ant-btn-color-dangerous`, and without
+  // the exclusion this would drain the red out of the "Cancel booking" and
+  // "Disconnect" buttons, with or without WPML installed.
+  .ant-btn.ant-btn:not(.ant-btn-dangerous):not(.ant-btn-color-dangerous) {
+    color: #151720;
+    border-color: #dfdfe4;
+  }
+
+  // Counters `.ant-btn-primary { color: #fff; background-color: #2f7d92 }`.
+  // Values mirror the antd theme tokens in App.jsx (`colorPrimary: #3560fb`).
+  .ant-btn-primary.ant-btn-primary:not(.ant-btn-dangerous):not(.ant-btn-color-dangerous) {
+    background-color: #3560fb;
+    border-color: #3560fb;
+    color: #fff;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background-color: rgb(81, 117, 248);
+      border-color: rgb(81, 117, 248);
+      color: #fff;
+    }
+  }
+
+  // Counters `.ant-btn-link { color: #2f7d92 }`.
+  .ant-btn-link.ant-btn-link:not(.ant-btn-dangerous):not(.ant-btn-color-dangerous) {
+    color: #3560fb;
+
+    &:hover,
+    &:focus {
+      color: rgb(81, 117, 248);
+    }
+  }
+
+  // --- Tags ------------------------------------------------------------------
+  // Counters `.ant-tag { display: flex }`, which turns each status pill into a
+  // block-level flex box stretching across its whole table column.
+  .ant-tag.ant-tag {
+    display: inline-block;
+  }
+
+  // Counters `.ant-tag { background-color: #ebf3f5; color: #2f7d92 }`, but only
+  // for colourless tags: antd adds a colour class (`ant-tag-green`, …) when
+  // `color` is set, and repainting every tag from here would flatten the green
+  // "Active" pill too.
+  .ant-tag.ant-tag:not([class*="ant-tag-"]) {
+    background-color: rgba(0, 0, 0, 0.02);
+    color: rgba(0, 0, 0, 0.88);
+  }
+
+  // --- Checkboxes ------------------------------------------------------------
+  // Counters WPML leaving a ticked box white with a teal outline:
+  //   .ant-checkbox-checked .ant-checkbox-inner { background-color: #fff;
+  //                                               border-color: rgba(47,125,146,.5) }
+  // antd fills a checked box with `colorPrimary` and draws the tick in white, so
+  // under WPML a ticked Location or Service reads as unticked at a glance.
+  .ant-checkbox-checked .ant-checkbox-inner.ant-checkbox-inner {
+    background-color: #3560fb;
+    border-color: #3560fb;
+  }
+
+  // The tick itself is a rotated pseudo-element drawn with a border.
+  .ant-checkbox-checked .ant-checkbox-inner.ant-checkbox-inner::after {
+    border-color: #fff;
+  }
+
+  .ant-checkbox-indeterminate .ant-checkbox-inner.ant-checkbox-inner::after {
+    background-color: #3560fb;
+  }
+
+  .ant-checkbox-input + .ant-checkbox-inner.ant-checkbox-inner {
+    border-color: rgb(219, 221, 225);
+  }
+
+  .ant-checkbox:hover .ant-checkbox-inner.ant-checkbox-inner,
+  .ant-checkbox-wrapper:hover .ant-checkbox-inner.ant-checkbox-inner {
+    border-color: #3560fb;
+  }
+
+
+}
+
+#rox-appointment-booking-app-root,
+#rox-appointment-booking-onboarding {
+  font-family: "Heebo", sans-serif;
+
+  .ant-btn {
+    box-shadow: none;
+
+  }
+
+  .ant-input,
+  .ant-input-number,
+  .ant-select-selector,
+  .custom-phone-input,
+  .ant-picker {
+    border-radius: 5px;
+    height: 40px;
+    padding-left: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+
+    &-disabled {
+      background-color: #f3f4f9;
+    }
+  }
+
+  .ant-select {
+    .ant-select-arrow {
+      transition: opacity 0.2s ease;
+    }
+
+    // Only hide arrow on hover if clear button exists
+    &:has(.ant-select-clear):hover {
+      .ant-select-arrow {
+        opacity: 0;
+      }
+    }
+
+    &-disabled {
+      .ant-select-selector {
+        background: #f3f4f9;
+      }
+    }
+
+    .ant-select-selection-search-input {
+      box-shadow: none;
+    }
+
+    .ant-select-clear {
+      // AntD sizes/centers this box for its own 12px fontSizeIcon token
+      // (top: 50%; margin-top: -6px). Our Greycross icon renders at 16px,
+      // so it overflows that assumption and drifts off-center — resize the
+      // box to match and recenter for the larger icon.
+      width: 16px;
+      height: 16px;
+      margin-top: -8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      svg path:first-child {
+        transition: fill 0.2s ease;
+      }
+
+      &:hover svg path:first-child {
+        fill: #75777d;
+      }
+    }
+  }
+
+  .ant-select-multiple .ant-select-selector,
+  .ant-select {
+    border-radius: 5px;
+    height: auto;
+    width: 100%;
+
+    .ant-select-selection-wrap {
+      width: 100% !important;
+    }
+  }
+
+  // Keep multi-select fields a fixed single-line 40px row, matching the
+  // other inputs. maxTagCount="responsive" decides how many tags fit, but
+  // its own width measurement can be off by one tag right at the collapse
+  // threshold (e.g. exactly 2 selected) — clip rather than let that edge
+  // case wrap the field onto a second line.
+  .ant-select-multiple .ant-select-selector {
+    height: 40px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    // Overrides the 14px padding-left every other input/select gets (see the
+    // shared `.ant-select-selector` rule above) — 4px before the first tag,
+    // 8px after the last one.
+    padding-left: 4px;
+    padding-right: 8px;
+
+    // Centering the selector itself isn't enough — AntD's own stylesheet
+    // pins .ant-select-selection-wrap to `align-self: flex-start` (by
+    // design, so a wrapped multi-line tag list anchors to the top instead
+    // of centering awkwardly). That explicit align-self wins over the
+    // parent's align-items regardless of what we set here, so it has to be
+    // overridden directly for our forced single-line layout.
+    .ant-select-selection-wrap {
+      align-self: center;
+      display: flex;
+      align-items: center;
+    }
+
+    .ant-select-selection-overflow {
+      display: flex;
+      align-items: center;
+    }
+
+    .ant-select-selection-item {
+      background: #F3F4F9;
+      border: none;
+      //padding: 4px 4px 4px 8px;
+
+      .ant-select-selection-item-content {
+        font-size: 14px;
+        font-weight: 500;
+        margin-inline-end: 6px;
+      }
+
+      // AntD already swaps the remove icon's color on hover, but with no
+      // transition it's an instant snap — smooth that out too.
+      .ant-select-selection-item-remove {
+        transition: color 0.2s ease;
+      }
+    }
+  }
+
+  .ant-input-number-input-wrap,
+  .ant-input-number-input {
+    height: 100%;
+    padding-left: 0px;
+  }
+
+  .filter-bar-select .ant-select-selector {
+    height: 34px;
+  }
+
+  .ant-select-auto-complete {
+    height: 40px;
+
+    input {
+      box-shadow: none;
+    }
+
+    .ant-select-selection-placeholder {
+      color: #97999e;
+    }
+  }
+
+  .ant-input-password {
+    padding-left: 0px;
+  }
+
+  .ant-checkbox-indeterminate .ant-checkbox-inner {
+    border-color: #3560fb;
+  }
+
+  // Location table's TOTAL AGENT avatar stack, and the Services table's
+  // AGENTS column (same treatment) — antd's default overlap (~10%) and
+  // border are both too subtle against the design.
+  .location-agent-avatars .ant-avatar,
+  .service-agent-avatars .ant-avatar {
+    border: 3px solid #fff;
+
+    // -16px was calibrated for the old 32px avatars (~50% overlap); now
+    // they're 40px, so the same value only overlaps ~40% — bumped up to
+    // restore it.
+    &:not(:first-child) {
+      margin-inline-start: -19px;
+    }
+  }
+
+  // Location form's Services / Phone row (side by side).
+  .location-service-field .ant-select-selection-placeholder,
+  .location-phone-field input::placeholder {
+    color: #97999E;
+  }
+
+  .ant-input:hover,
+  .ant-input-number:hover,
+  .ant-select-selector:hover,
+  .ant-picker:hover {
+    border-color: rgb(219, 221, 225);
+  }
+
+  .ant-input:focus,
+  .ant-input-focused,
+  .ant-input-number:focus,
+  .ant-input-number-focused,
+  .ant-select-focused .ant-select-selector,
+  .ant-picker-focused {
+    border-color: #3560fb;
+    box-shadow:
+      0 0 0 1px #3560fb,
+      0 0 0 4px rgba(37, 92, 231, 0.12);
+
+    &:hover {
+      border-color: #3560fb;
+      box-shadow:
+        0 0 0 1px #3560fb,
+        0 0 0 4px rgba(37, 92, 231, 0.12);
+    }
+  }
+
+  .ant-input-password {
+    &.ant-input-outlined:focus-within {
+      box-shadow: 0 0 0 1px #3560fb, 0 0 0 4px rgba(37, 92, 231, 0.12);
+    }
+  }
+
+  .ant-select-dropdown {
+    border-radius: 5px;
+    border: 1px solid #ecedef;
+    background: #fff;
+    box-shadow: 0 10px 30px -10px rgba(10, 11, 15, 0.14);
+
+    .rc-virtual-list-holder-inner {
+      gap: 2px;
+    }
+
+    .ant-select-item-option {
+      border-radius: 5px;
+      // AntD derives the dropdown option's min-height from the same
+      // controlHeight token we set to 40 (to fix the closed field's
+      // height) — see antd/es/select/style/token.js `optionHeight:
+      // controlHeight`. That min-height floors the row at 40px no matter
+      // how much the padding below is reduced, so it has to be overridden
+      // directly here.
+      min-height: 32px !important;
+      // AntD's default option padding (~12px inline-end) leaves too much
+      // space after our flush-right checkbox; the content itself already
+      // has padding-inline-end: 0, so this is the only remaining gap.
+      padding-inline-end: 8px !important;
+      padding-block: 8px !important;
+
+      // AntD adds its own `-active` class on hover/keyboard-focus, which
+      // carries a taller default padding — override it explicitly so the
+      // row doesn't grow on hover.
+      &:hover,
+      &.ant-select-item-option-active {
+        padding-block: 8px !important;
+      }
+
+      .ant-select-item-option-content {
+        //display:flex;
+        justify-content: center;
+        align-items: center;
+        color: #151720;
+        font-family: "Heebo", sans-serif;
+        font-size: 14px;
+        font-weight: 400 !important;
+        padding-inline-end: 0;
+        line-height: 20px;
+      }
+
+      // Our own checkbox (rendered inside optionRender) replaces AntD's
+      // built-in selected-check icon; drop its reserved space so the
+      // checkbox sits flush against the option's right edge.
+      .ant-select-item-option-state {
+        display: none;
+      }
+
+      &.ant-select-item-option-selected {
+        background: #f5f7ff;
+      }
+
+      // Placed after the selected rule (equal specificity) so hover always
+      // wins, even on an already-selected option.
+      &:hover {
+        background: #f3f4f9;
+      }
+    }
+  }
+
+  // Select / DetailsSelect popups run with `virtual: false` so the list
+  // scrolls natively via `.rc-virtual-list-holder`. That element sits inside
+  // the dropdown's own right padding (antd's default paddingXXS), so its
+  // native scrollbar renders inset from the dropdown's edge — move that
+  // padding onto the inner content instead so the scrollbar sits flush.
+  .select-fixed-list-dropdown {
+    padding-inline-end: 0 !important;
+
+    .rc-virtual-list-holder-inner {
+      padding-inline-end: 4px;
+    }
+  }
+
+  textarea {
+    min-height: 80px;
+  }
+
+  .ant-form-item-label {
+    line-height: 1;
+  }
+
+
+  .scheduler-wrapper {
+    .day-schedule {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding-top: 12px;
+
+      &:has(+ .breaks-container .break-item) {
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e2e4ea;
+      }
+
+      &:not(:has(+ .breaks-container)) {
+        margin-bottom: 0;
+        padding-bottom: 12px;
+      }
+
+      .day-switch {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+
+        .day-label {
+          color: #151720;
+          font-family: "Heebo", sans-serif;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 500;
+        }
+
+        .ant-switch {
+          min-width: 34px;
+          height: 18px;
+          line-height: 18px;
+
+          .ant-switch-handle {
+            width: 14px;
+            height: 14px;
+            top: 2px;
+            inset-inline-start: 2px;
+          }
+
+          &.ant-switch-checked .ant-switch-handle {
+            inset-inline-start: calc(100% - 16px);
+          }
+
+          &:not(.ant-switch-checked) {
+            background: #d1d3da;
+          }
+        }
+      }
+    }
+
+    border-bottom: 1px solid #e4e4e4;
+
+    &:first-child {
+      margin-top: 0;
+      border-top: 1px solid #e2e4ea;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    // Covers both the day row's time-range picker and each break's own —
+    // both live under `.scheduler-wrapper`, overriding the shared 40px
+    // `.ant-picker` height set globally for the app root.
+    .ant-picker {
+      height: 34px;
+      // Smooths the disabled/enabled look toggling when the day switch is
+      // clicked (the switch's own thumb-slide animation is separate/already
+      // smooth) — without this, the background/text color snap instantly.
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+
+      .ant-picker-input input {
+        transition: color 0.2s ease;
+      }
+    }
+
+    // Day-off state keeps the time picker visible (disabled) rather than
+    // hiding it — override antd's default grey disabled look so the times
+    // still read as legible dark text on a plain field. The "→" separator
+    // is left at antd's default disabled grey, same as the other off days.
+    .ant-picker-disabled {
+      background: transparent;
+
+      .ant-picker-input input[disabled] {
+        color: #151720;
+      }
+    }
+  }
+
+  .breaks-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .break-item {
+      &:first-child {
+        margin-top: 4px;
+      }
+
+      &+.break-item {
+        padding-top: 12px;
+        border-top: 1px solid #e2e4ea;
+      }
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .break-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #151720;
+        font-family: "Heebo", sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .break-time-range {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .ant-form-item {
+          margin-bottom: 0px;
+        }
+
+        .break-delete-btn.ant-btn {
+          width: 34px;
+          height: 34px;
+          padding: 10px;
+          border: none;
+          border-radius: 5px;
+          background: #dddfed;
+          color: #151720;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.3s ease;
+          box-shadow: none;
+
+          // The icon no longer hardcodes a `color` prop, so it renders with
+          // `currentColor` — letting this `color` change actually reach it.
+          &:hover {
+            background: rgba(248, 20, 20, 0.1);
+            color: #F81414;
+          }
+        }
+      }
+    }
+  }
+
+  .add-break-button {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    margin-top: 4px;
+    margin-bottom: 10px;
+
+    .ant-btn {
+      height: 28px;
+      padding: 0 10px 0 7px;
+      border-radius: 6px;
+      border-color: #dbdde1;
+      color: #151720;
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      box-shadow: none;
+      gap: 4px;
+
+      &:hover {
+        background: #f0f1f6;
+        border-color: transparent;
+      }
+    }
+
+    .ant-btn-icon {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  .ant-message {
+    z-index: 999999 !important;
+  }
+
+  .ant-modal-close {
+    line-height: 0.5;
+    transition: background-color 0.3s ease;
+    border-radius: 50%;
+    cursor: pointer;
+
+
+
+    &:hover {
+      background-color: #f0f1f6;
+
+      path {
+        fill: #151720;
+      }
+    }
+
+  }
+
+  /* Override Ant Design disabled styles — only when PRO locked */
+  .select-pro-locked .ant-select-disabled .ant-select-selector {
+    background-color: #ffffff !important;
+    color: #494a4c !important;
+    cursor: default !important;
+    border-color: #d5d7db !important;
+    box-shadow: none !important;
+  }
+
+  /* Keep placeholder looking normal (not grayed out) */
+  .select-pro-locked .ant-select-disabled .ant-select-selection-placeholder {
+    color: #97999e !important;
+  }
+
+  /* Keep the arrow looking normal */
+  .select-pro-locked .ant-select-disabled .ant-select-arrow {
+    color: #494a4c !important;
+  }
+
+  /* Block all pointer events on the select itself — badge handles click */
+  .select-pro-locked .ant-select-disabled {
+    pointer-events: none;
+  }
+
+  /* But re-enable pointer events on the wrapper so badge is clickable */
+  .select-pro-locked {
+    pointer-events: auto;
+  }
+}
+
+.filter-bar-reset-btn {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 12px 14px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: #F3F4F9;
+  }
+}
+
+
+#rox-appointment-booking-app-root {
+
+  // A string left untranslated stays Latin while the admin runs right-to-left,
+  // and the bidi algorithm then throws its trailing "." / "?" / ":" to the
+  // far end of the line (".booking panel and receipts", "Hour (AM/PM)-12").
+  // `plaintext` makes each text holder take its direction from its own first
+  // strong character, so a Latin sentence reads left-to-right and an Arabic
+  // one right-to-left. (`isolate` is not enough: it separates an element from
+  // its siblings but still lays the text out in the parent's direction.)
+  // Alignment still follows the locale, and on an LTR site this is inert.
+  p, li, td, th,
+  h1, h2, h3, h4, h5, h6,
+  [class*="__desc"], [class*="-desc"],
+  [class*="-title"], [class*="-text"], [class*="-label"],
+  .ant-select-selection-item, .ant-select-item-option-content,
+  .ant-form-item-label > label {
+    unicode-bidi: plaintext;
+    // `plaintext` alone also ALIGNS the run by its own direction, which pushes
+    // every untranslated Latin label to the left of an RTL panel. Alignment
+    // must keep following the locale, so it is restored here; rtlcss turns
+    // this into `text-align: right` in the RTL sheet.
+    text-align: left;
+  }
+
+  // The red `*` ending a required field's label holds no strong character, so
+  // `plaintext` would read the paragraph direction and drift it away from the
+  // word. The label above is one run; its inner spans stay out of it.
+  .ant-form-item-label > label span {
+    unicode-bidi: normal;
+  }
+
+  // Ensure theme config styles are not overridden
+  // These should match your themeConfig in App.jsx
+
+
+  .filter-elements-wrapper {
+    border-radius: 6px 6px 0px 0px;
+    background: #fff;
+    box-shadow: 0px 1px 0px 0px #dbdde1;
+    border-bottom: 1px solid #e7eaf1;
+
+    .filter-bar-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      height: 64px;
+    }
+
+    // Pushed to the far end of the row, opposite the search field.
+    .filter-bar-extra {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+    }
+
+    .filter-toggle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid #dbdde1;
+      background: #f3f4f9;
+      color: #494a4c;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        background: #D1D9FF;
+        border-color: transparent;
+        color: #151720;
+      }
+
+      &.is-active {
+        background: #D1D9FF;
+        border-color: transparent;
+        color: #151720;
+      }
+    }
+
+    .filter-elements-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 6px;
+      padding: 0px 14px 14px;
+
+      .filter-chip {
+        width: 180px;
+        flex-shrink: 0;
+      }
+
+      .filter-add-group {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .filter-add-btn {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: 30px;
+        padding: 7px 14px 7px 10px;
+        border: 1px solid #dbdde1;
+        border-right: none;
+        border-radius: 6px 0 0 6px;
+        background: #fff;
+        color: #151720;
+        font-family: "Heebo", sans-serif;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+
+        &:hover,
+        &.is-active {
+          background: #D1D9FF;
+          border-color: transparent;
+        }
+      }
+
+      .filter-reset-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 30px;
+        border: 1px solid #dbdde1;
+        border-radius: 0 6px 6px 0;
+        background: #fff;
+        color: #494A4C;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease;
+
+        &:hover {
+          background: #F3F4F9;
+          color: #151720;
+        }
+      }
+
+      .filter-apply-btn {
+        height: 30px;
+        border-radius: 6px;
+        background: #f3f4f9;
+        border: 1px solid #dbdde1;
+        color: #151720;
+        font-family: "Heebo", sans-serif;
+        font-weight: 500;
+        box-shadow: none;
+
+        &:hover {
+          background: #D1D9FF;
+          color: #151720;
+          border-color: transparent;
+        }
+      }
+
+      .ant-select-selector,
+      .ant-picker,
+      .filter-chip {
+        height: 30px !important;
+      }
+    }
+
+    .input-field {
+      color: #151720;
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      border: 1px solid #dbdde1;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+      &:hover,
+      &:active {
+        border-color: #3560fb;
+        box-shadow: 0 0 0 1px #3560fb;
+      }
+
+      &::placeholder {
+        color: #97999e;
+      }
+    }
+
+    .date-range-field {
+      border: 1px solid #dbdde1;
+      border-radius: 5px;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+      &:hover,
+      &:active {
+        border-color: #3560fb;
+        box-shadow: 0 0 0 1px #3560fb;
+      }
+
+      .ant-picker-input input {
+        color: #151720;
+        font-family: "Heebo", sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+
+        &::placeholder {
+          color: #4c4949;
+        }
+      }
+    }
+
+    .select-field {
+      border-radius: 5px;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+      &:hover,
+      &:active {
+        border-color: #3560fb;
+        box-shadow: 0 0 0 1px #3560fb;
+      }
+
+      .ant-select-selection-placeholder {
+        color: #494a4c;
+        font-family: "Heebo", sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+      }
+
+      .ant-select-selection-item {
+        color: #151720;
+        font-family: "Heebo", sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+      }
+    }
+
+    .search-field {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      width: 218px;
+      height: 36px;
+      // `box-shadow` alongside the border: the focus ring below is a shadow,
+      // and left out of this list it snapped on while the border faded in.
+      transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+      outline: none !important;
+
+      .ant-input-prefix {
+        margin-left: 12px;
+      }
+
+      .ant-input {
+        padding-left: 1px;
+        outline: none !important;
+      }
+
+      &:focus-within {
+        border-color: #3560fb;
+        box-shadow:
+          0 0 0 1px #3560fb,
+          0 0 0 4px rgba(37, 92, 231, 0.12);
+      }
+    }
+
+    .ant-input,
+    .ant-input-number,
+    .ant-select-selector,
+    .select-field,
+    .input-field,
+    .ant-select-single .custom-phone-input,
+    .ant-picker {
+      border-radius: 6px;
+      height: 36px !important;
+    }
+  }
+
+  .clear-filters-popconfirm {
+    width: 250px !important;
+
+    .ant-popover-inner {
+      //width: 250px !important;
+      max-height: 76px;
+      padding: 9px 10px 10px;
+    }
+
+    .ant-popconfirm-message {
+      align-items: center;
+      gap: 8px;
+      //margin-bottom: 14px;
+    }
+
+    .ant-popconfirm-message-icon {
+      margin-inline-end: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .ant-popconfirm-title {
+      color: #151720;
+      font-family: "Heebo", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .ant-popconfirm-description {
+      margin-bottom: 14px;
+    }
+
+    .ant-popconfirm-buttons {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+
+      .ant-btn {
+        height: 24px;
+        margin-inline-start: 0;
+        padding: 7px 10px;
+        border-radius: 4px;
+        font-family: "Heebo", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        box-shadow: none;
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+      }
+
+      // Yes
+      .ant-btn-primary:hover {
+        background: #5175F8 !important;
+      }
+
+      // No — same "border goes transparent on hover" treatment as .filter-apply-btn
+      .ant-btn-default:hover {
+        background: #D1D9FF;
+        border-color: transparent;
+        color: #151720;
+      }
+    }
+  }
+
+  .filter-add-menu {
+    min-width: 125px;
+    padding: 2px 2px 0 2px;
+    background: #fff;
+    border: 1px solid #ecedef;
+    border-radius: 6px;
+    box-shadow: 0px 10px 30px -10px rgba(10, 11, 15, 0.2);
+
+    .filter-add-menu-search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      margin-bottom: 2px;
+      padding: 0 12px;
+      background: #f3f4f9;
+      border: 1px solid #e4e6ed;
+      border-radius: 5px;
+      transition: background-color 0.2s ease;
+
+      &:focus-within {
+        background: #fff;
+      }
+
+      input {
+        width: 100%;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #151720;
+        font-family: "Heebo", sans-serif;
+        font-size: 14px;
+
+        &::placeholder {
+          color: #97999e;
+        }
+      }
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 5px;
+      color: #151720;
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 2px;
+
+      &:hover {
+        background: #f3f4f9;
+      }
+
+      &.empty {
+        justify-content: center;
+        color: #97999e;
+        cursor: default;
+
+        &:hover {
+          background: transparent;
+        }
+      }
+    }
+  }
+
+  // responsive design  for filter.  horizontal scroll on tab views.
+  @media (max-width: 768px) {
+    .filter-elements-wrapper {
+
+      .filter-bar-top,
+      .filter-elements-row {
+        overflow-x: auto;
+        overflow-y: hidden;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .filter-bar-top>*,
+      .filter-elements-row>* {
+        flex: 0 0 auto;
+      }
+    }
+  }
+
+  .auto-complete-dropdown-search {
+    .ant-select-dropdown {
+      .ant-select-item-option {
+        min-height: 52px;
+        padding: 11px 12px;
+
+        .auto-complete-dropdown {
+          .name {
+            color: #151720;
+            font-family: "Heebo", sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+          }
+
+          .email {
+            color: #494a4c;
+            font-family: "Heebo", sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+          }
+        }
+      }
+
+      .ant-select-item-option-active {
+        background: #f3f4f9;
+      }
+    }
+  }
+
+  .select-options-with-icon,
+  .select-label-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    div {
+      line-height: 1;
+    }
+
+    &.has-checkbox {
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .select-options-with-icon-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  .payment-method-select-dropdown {
+    .ant-select-item-option {
+      padding-block: 6px !important;
+      padding-inline-start: 10px !important;
+
+      &:hover,
+      &.ant-select-item-option-active {
+        padding-block: 6px !important;
+      }
+    }
+  }
+
+  // Filter bar's select chips (Service, Category, Location, Status, …):
+  // 32px option rows with a 2px gap between them (`.rc-virtual-list-holder-inner`
+  // gap already comes from the base `.ant-select-dropdown` rule above). Row
+  // count is capped at 6 visible via `listHeight` on the Select itself
+  // (6 * 32px rows + 5 * 2px gaps = 202px) — the rest scrolls.
+  .filter-select-dropdown {
+    padding-inline-end: 0;
+
+    .ant-select-item-option {
+      min-height: 32px !important;
+      padding-block: 6px !important;
+
+      &:hover,
+      &.ant-select-item-option-active {
+        padding-block: 6px !important;
+      }
+    }
+
+    // Inset on the container (not a margin on each 100%-wide item, which
+    // overflowed the row by 4px and only looked right by coincidence when
+    // the scrollbar's own width happened to absorb it) — this keeps a
+    // constant 4px gap on the right whether or not the list is scrolling.
+    .rc-virtual-list-holder-inner {
+      padding-inline-end: 4px;
+    }
+
+    // The Select is rendered with `virtual={false}`, so rc-virtual-list skips
+    // its own translucent overlay scrollbar (which sat on top of the hover
+    // highlight) and scrolls `.rc-virtual-list-holder` natively instead —
+    // styled here to match the notification panel's scrollbar.
+    .rc-virtual-list-holder {
+      @include custom-scrollbar($width: 4px,
+        $height: 4px,
+        $track-color: #f1f1f1,
+        $thumb-color: #888,
+        $thumb-hover-color: #555);
+    }
+  }
+
+  .select-option-checkbox {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 2px solid #CFD1D9;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      border-color: #3560fb;
+    }
+
+    &.checked {
+      background: #3560fb;
+      border-color: #3560fb;
+    }
+  }
+
+  // "Recreate Password" in the Agent / Customer edit forms. Closed it is a
+  // dashed trigger matching .field-repeater-trigger below (the Social Profiles
+  // row), so it reads as one more optional section rather than a live field.
+  // Open it becomes a bordered panel holding the password input and the
+  // send-by-email checkbox.
+  .recreate-password-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 40px;
+    // Neither this nor the panel sits in a Form.Item, so match antd's default
+    // 24px item spacing by hand or the next field crowds straight up against it.
+    margin-bottom: 24px;
+    padding: 10px 14px 10px 16px;
+    background: #fff;
+    border: 1px dashed #c1c3c8;
+    border-radius: 6px;
+    color: #494a4c;
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      border-color: #151720;
+      border-style: solid;
+      color: #151720;
+    }
+  }
+
+  .recreate-password-panel {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    // Not a Form.Item, so antd's 24px item spacing has to be added by hand.
+    margin-bottom: 24px;
+    padding: 0 0 20px;
+    gap: 20px;
+    background: #f7f8fc;
+    border-radius: 6px;
+
+    .recreate-password-panel__header {
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      align-self: stretch;
+      height: 40px;
+      padding: 13px 14px 13px 16px;
+      border-bottom: 1px solid #e7eaf1;
+    }
+
+    .recreate-password-panel__title {
+      color: #151720;
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 21px;
+    }
+
+    .recreate-password-panel__close {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2px;
+      padding: 0 2px 2px;
+      background: transparent;
+      border: 0;
+      color: #97999e;
+      cursor: pointer;
+      transition: color 0.2s ease;
+
+      span {
+        font-family: "Heebo", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 19px;
+      }
+
+      &:hover {
+        color: #151720;
+      }
+    }
+
+    .recreate-password-panel__body {
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      align-self: stretch;
+      padding: 0 20px;
+      gap: 24px;
+    }
+
+    .recreate-password-panel__fields {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      align-self: stretch;
+      gap: 16px;
+
+      // Rows are spaced by the flex gap above, so antd's own item margin would
+      // stack on top of it.
+      .ant-form-item {
+        width: 100%;
+        margin-bottom: 0;
+      }
+
+      .ant-form-item-label {
+        padding-bottom: 10px;
+
+        >label {
+          height: auto;
+          color: #151720;
+          font-family: "Heebo", sans-serif;
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 21px;
+        }
+      }
+
+      .ant-input-affix-wrapper {
+        height: 40px;
+        padding: 10px 12px 10px 16px;
+        background: #fff;
+        border: 1px solid #d5d7db;
+        border-radius: 6px;
+
+        .ant-input {
+          font-family: "Heebo", sans-serif;
+          font-size: 14px;
+
+          &::placeholder {
+            color: #97999e;
+          }
+        }
+
+        .ant-input-suffix {
+          color: #97999e;
+          font-size: 20px;
+        }
+      }
+
+      // The global Checkbox theme sizes the box at 20px; this design wants 16px
+      // with a 4px radius and a 10px gap to the label.
+      .ant-checkbox-wrapper {
+        align-items: center;
+        margin: 0;
+
+        .ant-checkbox-inner {
+          width: 16px;
+          height: 16px;
+          border: 1.5px solid #bbbec7;
+          border-radius: 4px;
+        }
+
+        .ant-checkbox+span {
+          padding-inline-start: 10px;
+          color: #494a4c;
+          font-family: "Heebo", sans-serif;
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 21px;
+        }
+      }
+    }
+
+    .recreate-password-panel__notice {
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      align-self: stretch;
+      padding: 10px 14px 14px;
+      gap: 6px;
+      background: #fff;
+      border-radius: 6px;
+
+      svg {
+        flex: none;
+      }
+
+      p {
+        // The design nudges the copy down 3px so its cap height lines up with
+        // the info icon.
+        margin: 0;
+        padding-top: 3px;
+        color: #494a4c;
+        font-family: "Heebo", sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 18px;
+      }
+    }
+  }
+
+  .field-repeater {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+
+    .field-repeater-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 16px;
+      width: 100%;
+
+      .field-repeater-field {
+        min-width: 0;
+        width: calc(50% - 8px);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        animation: field-repeater-field-enter 0.25s ease;
+        // A field's own width is a real, transitionable property (unlike a
+        // grid-column span), so repacking between half/full width glides
+        // instead of snapping.
+        transition: width 0.25s ease;
+
+        &.full {
+          width: 100%;
+        }
+
+        &.leaving {
+          overflow: hidden;
+          pointer-events: none;
+          max-height: 120px;
+          opacity: 1;
+          margin-bottom: 0;
+          // Kept still (full size) until `.collapsing` is added, so the
+          // dropdown's own close animation finishes before this starts.
+          transition: max-height 0.22s ease, opacity 0.22s ease, margin-bottom 0.22s ease;
+
+          &.collapsing {
+            max-height: 0;
+            opacity: 0;
+            // Cancels this row's share of the grid gap so the trigger below
+            // moves up smoothly instead of snapping once the row is removed.
+            margin-bottom: -16px;
+          }
+        }
+
+        label {
+          color: #151720;
+          font-family: "Heebo", sans-serif;
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 1;
+        }
+      }
+    }
+
+    .field-repeater-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 40px;
+      padding: 10px 14px 10px 16px;
+      background: #fff;
+      border: 1px dashed #c1c3c8;
+      border-radius: 6px;
+      color: #494a4c;
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        border-color: #151720;
+        border-style: solid;
+        color: #151720;
+      }
+
+      &.disabled {
+        background: #f3f4f9;
+        border-color: #d5d7db;
+        color: #97999e;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .field-repeater-menu {
+    padding: 4px;
+    background: #fff;
+    border: 1px solid #ecedef;
+    border-radius: 6px;
+    box-shadow: 0px 10px 30px -10px rgba(10, 11, 15, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .field-repeater-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+      height: 36px;
+      padding: 8px 8px 8px 12px;
+      border-radius: 5px;
+      color: #151720;
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+
+      &:hover {
+        background: #f3f4f9;
+      }
+
+      &.checked {
+        background: #f5f7ff;
+      }
+    }
+
+    .field-repeater-menu-apply {
+      align-items: center;
+      background: #f3f4f9;
+      border: none;
+      border-radius: 5px;
+      color: #494a4c;
+      cursor: pointer;
+      display: flex;
+      font-family: Heebo, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      height: 30px;
+      justify-content: center;
+      transition: all .2s ease;
+      width: 100%;
+
+      &:hover {
+        background: #E9EEFF;
+      }
+    }
+  }
+
+  @keyframes field-repeater-field-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .view-wrapper {
+    border-radius: 10px;
+    background: #f1f2f7;
+    padding: 18px 18px;
+    min-height: calc(100vh - 82px);
+  }
+
+  @media (max-width: 1040px) {
+    .view-wrapper {
+      overflow-x: auto;
+    }
+  }
+
+  .open-slot-picker-button {
+    height: 40px;
+    width: 100%;
+    justify-content: space-between;
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: none;
+    transition: border 0.3s ease-in-out;
+
+    .title {
+      color: #3560fb;
+      font-family: "Heebo", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    &:hover {
+      border: 1px solid #3560fb;
+    }
+
+    &:disabled:hover {
+      // border: none !important;
+      border: 1px dashed #c1c3c8 !important;
+    }
+  }
+
+  .dropdown-content-wrapper {
+    .ant-dropdown-menu-item {
+      padding: 5px 0px !important;
+    }
+
+    .ant-dropdown-menu-title-content span {
+      padding: 10px;
+    }
+  }
+
+  // Bespoke real-component forms (pages/<entity>/<Entity>Form.jsx) render inside
+  // `#mutable-form-container`, not the legacy `.mutable-form-card` card, so the
+  // tab styling below is duplicated here scoped to the bespoke container. Keep in
+  // sync with `.mutable-form-card .mutable-form-card-container` until the config
+  // engine is deleted (Phase 12), after which the legacy copy goes away.
+  #mutable-form-container {
+    .tab-content {
+      padding-top: 20px;
+    }
+
+    // The Agent form's Work Schedule sub-tabs (Working Hours / Special Days /
+    // Holidays) use the Settings page's `.settings-tabs` strip, which sits
+    // flush on its content there. Here each pane gets the same 20px below its
+    // tab strip that the outer tabs give theirs.
+    .agent-schedule-tabs .ant-tabs-content-holder {
+      padding-top: 20px;
+    }
+
+    // Tighter than the Settings strip: no space above the names, 6px (not
+    // 10px) between them and the underline.
+    .agent-schedule-tabs .ant-tabs-tab {
+      padding: 0 0 6px;
+    }
+
+    .form-tab-radio-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+
+      .ant-radio-button-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        color: #151720;
+        font-size: 14px;
+        font-weight: 400;
+        padding: 12px;
+        border-color: #d5d7db;
+
+        .ant-radio-button-label {
+          text-wrap: nowrap;
+        }
+
+        &:first-child {
+          border-radius: 6px 0 0 6px;
+        }
+
+        &:last-child {
+          border-radius: 0 6px 6px 0;
+        }
+      }
+
+      .ant-radio-button-wrapper-checked {
+        border-color: #3560fb;
+        background: rgba(53, 96, 251, 0.06);
+        color: #3560fb;
+      }
+    }
+
+    .special-days-wrapper {
+      .special-day-item {
+        border-bottom: 1px solid #e2e4ea;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+
+      .special-day-date-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background: #f3f4f9;
+        border-radius: 6px;
+        padding: 8px;
+        margin-bottom: 0;
+      }
+
+      .special-day-date-picker {
+        width: 200px;
+        flex-shrink: 0;
+
+        .ant-picker {
+          border-radius: 6px;
+        }
+      }
+
+      .special-day-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 60px;
+        padding: 3px 0;
+
+        &+.special-day-row {
+          border-top: 1px solid #e2e4ea;
+        }
+      }
+
+      .special-day-row-label {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        gap: 10px;
+        color: #151720;
+        font-family: "Heebo", sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        white-space: nowrap;
+
+        &.special-day-row-label--primary {
+          font-weight: 500;
+        }
+      }
+
+      .special-day-row-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .special-day-time-picker {
+        width: 220px;
+        flex-shrink: 0;
+        height: 34px;
+      }
+
+      .special-day-delete-btn.ant-btn {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: none;
+        border-radius: 5px;
+        background: #dddfed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: none;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: rgba(248, 20, 20, 0.1);
+
+          svg {
+            color: #f81414;
+          }
+        }
+      }
+
+      .special-day-add-break {
+        display: flex;
+        justify-content: flex-end;
+
+        .ant-btn {
+          height: 28px;
+          padding: 0 10px 0 7px;
+          border-radius: 6px;
+          border-color: #dbdde1;
+          color: #151720;
+          font-family: "Heebo", sans-serif;
+          font-size: 14px;
+          font-weight: 400;
+          box-shadow: none;
+          gap: 4px;
+
+          &:hover {
+            background: #f0f1f6;
+            border-color: transparent;
+          }
+        }
+
+        .ant-btn-icon {
+          display: flex;
+          align-items: center;
+        }
+      }
+
+      .special-days-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        height: 220px;
+        width: 100%;
+      }
+
+      .special-days-empty-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        text-align: center;
+      }
+
+      .special-days-empty-title {
+        font-family: "Inter", sans-serif;
+        font-size: 18px;
+        font-weight: 500;
+        color: #151720;
+        line-height: 24px;
+        margin: 0;
+      }
+
+      .special-days-empty-description {
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        color: #494a4c;
+        line-height: 20px;
+        margin: 0;
+        max-width: 340px;
+      }
+
+      .dashed-btn {
+        text-align: center;
+        margin-top: 24px;
+
+        .ant-btn {
+          border-radius: 5px;
+          border-color: #c1c3c8;
+          color: #3560fb;
+          font-family: "Heebo", sans-serif;
+          font-size: 14px;
+          font-weight: 400;
+          box-shadow: none;
+        }
+
+        &:hover {
+          .ant-btn {
+            border-style: solid;
+            border-color: #3560FB;
+          }
+        }
+      }
+    }
+  }
+
+  .mutable-form-card {
+    border: none;
+    box-shadow: none;
+
+    .mutable-form-card-container {
+      padding: 0px;
+
+      .tab-content {
+        padding-top: 32px;
+      }
+
+      .form-tab-radio-group {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+
+        .ant-radio-button-wrapper {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          color: #151720;
+          font-size: 14px;
+          font-weight: 400;
+          padding: 12px;
+          border-color: #d5d7db;
+
+          .ant-radio-button-label {
+            text-wrap: nowrap;
+          }
+
+          &:first-child {
+            border-radius: 6px 0 0 6px;
+          }
+
+          &:last-child {
+            border-radius: 0 6px 6px 0;
+          }
+
+          &:hover {
+            color: #151720 !important;
+          }
+        }
+
+        .ant-radio-button-wrapper-checked {
+          border-color: #3560fb;
+          background: rgba(53, 96, 251, 0.06);
+          color: #3560fb;
+        }
+      }
+
+    }
+
+    .header-title {
+      color: #344054;
+    }
+
+    .form-tab-wrapper {
+      .ant-tabs-nav-wrap {
+        background-color: #f9fafb;
+
+        .ant-tabs-tab {
+          margin-left: 20px;
+        }
+      }
+    }
+
+    .ant-input-password {
+      padding: 0px 11px;
+    }
+  }
+
+  #mutable-form-container {
+    position: relative;
+    z-index: 1000;
+    padding: 6px;
+    padding-bottom: 70px;
+  }
+
+  .ant-form-item {
+    label {
+      width: 100%;
+      color: #151720;
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+
+      .field-label-link {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+
+        .field-link a {
+          text-decoration: underline;
+          color: #3560fb;
+          font-family: "Heebo", sans-serif;
+          font-size: 13px;
+          font-weight: 500;
+
+          &:focus {
+            box-shadow: none;
+            outline: none;
+            border: none;
+          }
+        }
+      }
+    }
+  }
+
+  // Pro-locked checkbox (e.g. Service "Enable Deposit") — looks muted/off
+  // without antd's native .ant-checkbox-disabled treatment (which renders a
+  // distracting nested-box look); interaction is blocked separately via
+  // pointer-events on the element itself.
+  .deposit-checkbox-locked {
+    .ant-checkbox-inner {
+      background-color: #eff1f6;
+      border-color: #d9d9d9;
+    }
+
+    span:not(.ant-checkbox) {
+      color: rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  .details-select-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    .details-select-card-wrapper {
+      overflow: hidden;
+      transition:
+        max-height 0.3s ease-in-out,
+        opacity 0.3s ease-in-out,
+        margin 0.3s ease-in-out;
+
+      &.show {
+        max-height: 200px;
+        opacity: 1;
+        margin-bottom: 0;
+      }
+
+      &.hide {
+        max-height: 0;
+        opacity: 0;
+        margin-bottom: 0;
+      }
+    }
+
+    .dashed-create-new-btn {
+      margin-top: 14px;
+      border: 1px dashed #c1c3c8;
+      padding: 6px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      a {
+        color: #3560fb;
+        font-family: "Heebo", sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+
+        &:focus {
+          box-shadow: none;
+        }
+      }
+    }
+  }
+
+  .details-select-card {
+    margin-bottom: 24px;
+    border-radius: 5px;
+    background: #f3f4f9;
+    font-family: "Heebo", sans-serif;
+    border: none;
+
+    .details-select-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      line-height: 1;
+
+      .ant-typography {
+        margin: 0;
+      }
+
+      .details-content {
+        gap: 4px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .label {
+        color: #151720;
+        font-family: "Heebo", sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 1;
+      }
+
+      .email {
+        color: #494a4c;
+        font-family: "Heebo", sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1;
+      }
+
+      .details-action-items {
+        column-gap: 4px;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: "Heebo", sans-serif;
+
+        .edit-btn {
+          line-height: 1;
+          padding: 10px;
+          border-radius: 5px;
+          border: 1px solid #dbdde1;
+          background: #f3f4f9;
+          color: #494a4c;
+          box-shadow: none;
+          transition: all 0.3s ease;
+
+          &:hover {
+            background: #d1d9ff;
+            color: #151720;
+            border: 1px solid transparent;
+          }
+        }
+
+        .delete-btn {
+          line-height: 1;
+          width: 30px;
+          height: 30px;
+          border-radius: 5px;
+          background: #dddfed;
+          transition: all 0.3s ease;
+
+          svg {
+            transition: color 0.3s ease;
+          }
+
+          &:hover {
+            background: rgba(248, 20, 20, 0.1);
+
+            svg {
+              color: #f81414;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .custom-time-picker {
+    .time-label {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .time-input-group {
+      display: flex;
+      width: 100%;
+      border: 1px solid #d9d9d9;
+      border-radius: 6px;
+      overflow: hidden;
+
+      .time-input {
+        flex-grow: 1;
+        border: none;
+
+        &:focus {
+          outline: none;
+          box-shadow: none;
+        }
+
+        input {
+          text-align: center;
+        }
+      }
+
+      .am-pm-toggle {
+        display: flex;
+        height: 32px;
+
+        .ant-btn {
+          border: none;
+          border-radius: 0;
+          border-left: 1px solid #d9d9d9;
+          box-shadow: none;
+          height: 100%;
+
+          &.active {
+            background-color: #1890ff;
+            color: white;
+          }
+        }
+      }
+    }
+  }
+
+  .switch-card-wrapper {
+    border-radius: 6px;
+    background: #f3f4f9;
+    padding: 7px 9px;
+    display: flex;
+    align-items: center;
+
+    .switch-card-inner {
+
+      display: inline-flex;
+      width: -webkit-fit-content;
+      width: fit-content;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      line-height: 1;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      // The switch keeps its colour under the pointer. antd darkens an OFF
+      // switch on hover (its `colorTextTertiary`, rgba(0, 0, 0, 0.45)); this
+      // holds it at its resting grey (`colorTextQuaternary`). An ON switch
+      // needs nothing — the admin theme already gives it a hover colour equal
+      // to its blue (App.jsx, `Switch.colorPrimaryHover`).
+      .ant-switch:not(.ant-switch-checked):hover:not(.ant-switch-disabled) {
+        background: rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    .card-title-container {
+      color: #151720;
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .switch-card-title-fade {
+      display: inline-block;
+      animation: switchCardTitleFade 0.2s ease;
+    }
+
+    .toggler-pro-badge svg path {
+      stroke: #B26CFF;
+    }
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border-radius: 6px;
+    background: #f7f8fc;
+    height: 40px;
+
+    &__control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    &__label {
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #151720;
+      cursor: pointer;
+    }
+
+    &__info {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+
+      // Grey until hovered, then black. CSS fill outranks the icon's fill attribute.
+      svg path {
+        transition: fill 0.2s ease;
+      }
+
+      &:hover svg path {
+        fill: #151720;
+      }
+    }
+
+    &--attached {
+      border-radius: 6px 6px 0 0;
+    }
+  }
+
+  // Service drawer: an OFF switch keeps its resting grey (App.jsx `Switch.colorTextQuaternary`)
+  // under the pointer, as on the Pricing Rules page. antd would darken it to `colorTextTertiary`,
+  // and the switch-card rule above to rgba(0, 0, 0, 0.25). The form's id outranks both.
+  #mutable-form-container .service-form .ant-switch:not(.ant-switch-checked):hover:not(.ant-switch-disabled) {
+    background: rgb(209, 211, 218);
+  }
+
+  .toggle-row-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .toggle-row__expanded {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px;
+    border-radius: 0 0 6px 6px;
+    background: #f7f8fc;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .toggle-row__fields {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+
+    > * {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
+  .buffer-time-expanded {
+    gap: 4px;
+
+    .buffer-slot-toggle .toggle-row {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+  .toggle-row__notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px 14px 14px;
+    background: #fff;
+    border-radius: 6px;
+
+    svg {
+      flex-shrink: 0;
+      // Nudges the icon down so its center lines up with the cap height of
+      // the text's first line instead of the line box's top edge.
+      margin-top: 1px;
+    }
+
+    span {
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      line-height: 18px;
+      color: #494a4c;
+    }
+  }
+
+  .auto-apply-card {
+    background: #f7f8fc;
+    border-radius: 6px;
+    padding: 14px 12px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    &__text {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &__title {
+      margin: 0;
+      color: #151720;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    &__description {
+      margin: 0;
+      color: #494a4c;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+  }
+
+  .code-chip-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: fit-content;
+    // 6/4 rather than an even 5/5: Heebo reserves more room under the baseline
+    // than over the caps, and a code is all capitals and digits with nothing
+    // below the line, so an even split left it riding high. Same total height.
+    padding: 6px 10px 4px;
+    border: 1px dashed #bbbec9;
+    border-radius: 6px;
+    color: #151720;
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  .scheduler-main-wrapper {
+    .scheduler-header-box {
+      border-radius: 6px;
+      background: #f3f4f9;
+      padding: 7px 8px;
+      display: flex;
+    }
+
+    .schedular-switch-wrapper {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      line-height: 1;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      .panel-text {
+        color: #151720;
+        font-family: "Heebo", sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .ant-switch {
+        &:hover:not(.ant-switch-checked) {
+          background: rgba(0, 0, 0, 0.25);
+        }
+      }
+    }
+
+    .scheduler-content-box {
+      margin-top: 12px;
+      padding: 12px;
+    }
+  }
+
+
+
+  .no-label {
+    .ant-form-item-label {
+      display: none;
+    }
+  }
+
+  .fullcalendar-view {
+    .fc-day {
+      position: relative;
+    }
+
+    .fc-daygrid-day-number {
+      position: relative;
+      z-index: 5;
+    }
+
+    .fc-plus-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 32px;
+      color: #1890ff;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 1;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .fc-day:hover {
+      cursor: pointer;
+      background-color: #f4f3ff;
+
+      .fc-plus-icon {
+        opacity: 1 !important;
+      }
+    }
+  }
+
+  .ant-drawer {
+    .ant-drawer-content-wrapper .ant-drawer-content {
+      position: relative;
+
+      .ant-drawer-header {
+        padding-top: 14px;
+        padding-left: 30px;
+        padding-right: 18px;
+        padding-bottom: 14px;
+
+        .drawer-title-container {
+          color: #151720;
+          font-family: "Heebo", sans-serif;
+          font-size: 24px;
+          font-weight: 600;
+          align-items: center;
+
+          .drawer-title {
+            .drawer-title-wrapper {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            }
+          }
+
+          .drawer-close-button {
+            line-height: 0.5;
+            transition: background-color 0.3s ease;
+
+            svg {
+              cursor: pointer;
+              border-radius: 50%;
+              padding: 13px;
+
+              &:hover {
+                background-color: #fff;
+
+                path {
+                  stroke: #151720;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .floating-action-items {
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        position: fixed;
+        // Pinned to the drawer, which antd keeps against the viewport's right
+        // edge on an RTL locale too. Written as the `inset` shorthand because
+        // rtlcss rewrites `right`/`left` but leaves `inset` alone, and without
+        // that the bar detaches from the drawer and sits in the opposite
+        // corner. (An `/*rtl:ignore*/` directive cannot be used — the
+        // production build strips comments before rtlcss runs.) `bottom` is
+        // repeated AFTER the shorthand: `inset` sets all four sides, so a
+        // `bottom` declared above it would be reset to `auto` and the bar
+        // would ride up over the form.
+        inset: auto 0 auto auto;
+        bottom: 0;
+        width: 520px;
+        height: 70px;
+        background: #fff;
+        box-shadow:
+          0px -1px 0px 0px #e7eaf1,
+          4px -2px 10px -4px rgba(10, 11, 15, 0.14);
+
+        .ant-btn {
+          border-radius: 6px;
+          width: 100%;
+          height: calc(100% - 24px);
+          margin-left: 14px;
+          margin-right: 14px;
+          font-family: "Heebo", sans-serif;
+          font-size: 16px;
+          font-weight: 500;
+          box-shadow: none;
+        }
+
+        // .ant-btn:last-child {
+        //   margin-right: 14px;
+        // }
+      }
+    }
+
+    /* View Mode Drawer Styles */
+    &.view-mode-drawer {
+      .ant-drawer-content-wrapper .ant-drawer-content {
+        background: #fafbfc;
+
+        .floating-action-items {
+          display: none !important;
+        }
+
+
+      }
+    }
+
+
+    .custom-drawer {
+      .ant-drawer-header {
+        border-bottom: none;
+      }
+
+      .ant-drawer-body {
+
+        #mutable-form-container,
+        .calendar-container {
+          border-radius: 8px;
+          background: #fff;
+          padding: 24px 20px;
+        }
+
+        // No 24px gap under the LAST field of a drawer form — every other field
+        // keeps its spacing. Without this the card's own 24px bottom padding
+        // sat under another 24px of field margin. "Last" is worked out from the
+        // form's structure, so it holds for every drawer:
+        //  - a form laid out in a <Row> (directly under the form, or under a
+        //    tab pane): the last column of its last Row, and the column beside
+        //    it when the last two fields share a line. `> :last-child` rather
+        //    than `.ant-form-item` because some forms end in a card that wraps
+        //    a margin-less field (Coupon's "Apply Automatically").
+        //  - fields placed with no Row (the reschedule drawer, some Service
+        //    tabs, and each of the Agent form's Work Schedule sub-tabs): the
+        //    last one.
+        #mutable-form-container .main-section {
+          > .ant-row:not(:has(~ .ant-row)),
+          .tab-content > .ant-row:not(:has(~ .ant-row)) {
+            > .ant-col:last-child > :last-child,
+            > .ant-col-12:nth-last-child(2):has(+ .ant-col-12:last-child) > :last-child {
+              margin-bottom: 0;
+            }
+          }
+
+          > .ant-form-item:not(:has(~ .ant-form-item)),
+          .tab-content > .ant-form-item:not(:has(~ .ant-form-item)),
+          .ant-tabs-tabpane > .ant-form-item:not(:has(~ .ant-form-item)) {
+            margin-bottom: 0;
+          }
+        }
+      }
+
+      &.view-mode-drawer {
+        .ant-drawer-content {
+          background: #fafbfc;
+        }
+
+      }
+    }
+
+  }
+
+
+  .upload-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    max-width: 500px;
+    background-color: #fff;
+
+    .upload-container.middle {
+      font-size: 14px;
+    }
+
+    .upload-preview {
+      width: 42px;
+      height: 42px;
+      background-color: #f3f4f6;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .upload-info {
+      flex-grow: 1;
+    }
+
+    .upload-label {
+      color: #151720;
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .upload-desc {
+      color: #494a4c;
+      font-family: "Heebo", sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .uploader-action-btn {
+      margin-right: 8px;
+    }
+
+    .upload-button {
+      background-color: #151720;
+      color: white;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px;
+      line-height: 1;
+      font-family: "Heebo", sans-serif;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .upload-button:hover {
+      background-color: #49588d;
+    }
+
+    .delete-button {
+      background: #fff;
+      color: #494a4c;
+      border: 1px solid #dbdde1;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .delete-button:hover {
+      background: #d1d9ff;
+      color: #151720;
+      border: 1px solid transparent;
+    }
+  }
+
+  // Current avatar/thumbnail upload design (Figma node 1666-2515) — used by
+  // every Upload instance except Settings > General > Company Logo, which
+  // keeps the `.upload-container` layout above via the `legacy` prop.
+  .upload-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px;
+    border: 1px solid #d5d7db;
+    border-radius: 6px;
+    max-width: 460px;
+    background-color: #fff;
+
+    .upload-control__avatar {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      background-color: #e0e3ec;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-control__avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .upload-control__body {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      line-height: 1;
+    }
+
+    .upload-control__title {
+      color: #151720;
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .upload-control__meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .upload-control__meta-label {
+      color: #494a4c;
+      font-family: "Heebo", sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .upload-control__info-icon {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+
+      svg path {
+        fill: #97999e;
+        transition: fill 0.2s ease;
+      }
+
+      &:hover svg path {
+        fill: #000;
+      }
+
+      // The tooltip renders inside this span. Its two lines are set apart in
+      // Upload.jsx, so the box hugs the longer one instead of wrapping at
+      // antd's 250px cap and leaving a gap on the right.
+      .toggle-row-tooltip {
+        max-width: none;
+
+        .ant-tooltip-inner {
+          width: max-content;
+          padding: 10px;
+          font-weight: 400;
+        }
+      }
+    }
+
+    .upload-control__upload-btn,
+    .upload-control__delete-btn {
+      margin-right: 8px;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: "Heebo", sans-serif;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .upload-control__upload-btn {
+      background-color: #151720;
+      color: white;
+      border: none;
+      padding: 8.5px 8px;
+      line-height: 1;
+    }
+
+    .upload-control__upload-btn:hover {
+      background-color: #49588d;
+    }
+
+    .upload-control__delete-btn {
+      background: #fff;
+      color: #494a4c;
+      border: 1px solid #dbdde1;
+      padding: 8.5px 10.5px;
+    }
+
+    .upload-control__delete-btn:hover {
+      background: #d1d9ff;
+      color: #151720;
+      border: 1px solid transparent;
+    }
+  }
+
+  .ant-layout-sider {
+    background: #fff;
+    box-shadow: 1px 0 0 0 #dbdde1;
+    height: 100vh;
+    overflow: auto;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    .logo-container {
+      border-bottom: 1px solid #dbdde1;
+      padding: 22px 16px 22px 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+    }
+
+    // White Label (Pro), agent dashboard: the business logo sits in exactly
+    // the slot the plugin's own logo uses — the container above is left as
+    // is (64px, same padding) and the logo takes the space inside it, shown
+    // whole (never cropped or stretched): as tall as that space, as wide as
+    // its ratio makes it, up to the full width.
+    .logo-container--brand {
+      .rox-brand-logo {
+        display: block;
+        height: 100%;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+        object-position: left center;
+      }
+
+      // Only when no logo was uploaded (see BrandLogo.jsx).
+      .rox-brand-name {
+        font-size: 17px;
+        font-weight: 700;
+        color: #151720;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .ant-menu {
+
+      .ant-menu-item,
+      .ant-menu-submenu-title {
+        border-radius: 6px;
+        display: flex;
+        gap: 12px;
+        padding-left: 14px !important;
+        height: 36px;
+        // The anchor for the selected item's indicator further down.
+        position: relative;
+        // antd clips these rows so a long label can ellipse, which also clips
+        // the selected row's indicator. The label's own ellipsis lives on
+        // `.ant-menu-title-content` and keeps its overflow, so nothing is given
+        // up by releasing it here.
+        overflow: visible;
+
+        svg {
+          color: #494a4c;
+          transition: color 0.18s ease;
+        }
+
+        .ant-menu-title-content {
+          margin-inline-start: 0px;
+          color: #151720;
+          transition: color 0.18s ease;
+        }
+
+        // The label is already at its resting colour, so only the mark moves
+        // here — the tint is what answers the pointer.
+        &:hover {
+          background: #f2f5ff;
+
+          svg,
+          .ant-menu-title-content {
+            color: #151720;
+          }
+        }
+      }
+
+      .ant-menu-submenu {
+        .ant-menu-sub {
+          position: relative;
+          background: transparent;
+
+          .ant-menu-item {
+            padding-left: 44px !important;
+
+            &::before {
+              content: "•";
+              position: absolute;
+              left: 34px;
+              top: 54%;
+              transform: translateY(-50%);
+              font-size: 18px;
+              color: #344054;
+            }
+          }
+
+          .ant-menu-title-content {
+            color: #344054;
+            font-size: 14px;
+          }
+        }
+      }
+
+      .ant-menu-item-selected {
+        // The same tint hover uses — the accent on the mark, the label and the
+        // tab is what separates "chosen" from "under the pointer", rather than
+        // a second background the two would have to be told apart by.
+        background: #f2f5ff;
+
+        svg,
+        .ant-menu-title-content {
+          color: #3560fb;
+        }
+
+        &:hover {
+          background: #f2f5ff;
+
+          svg,
+          .ant-menu-title-content {
+            color: #3560fb;
+          }
+        }
+
+        // The tab, on the row's own left edge — inside the tint, not out in the
+        // gutter beside it. Its right corners are the rounded pair, so it reads
+        // as attached to that edge rather than as a mark floating near it.
+        //
+        // The row's 6px corner radius does not reach it: the bar is 20px of a
+        // 36px row, so it spans the straight part of that edge with 8px to
+        // spare at either end.
+        //
+        // `::before` rather than `::after`: antd already owns `::after` here
+        // for the border it draws down the right edge, which the rule below
+        // takes away. Submenu rows own `::before` for their bullet, and their
+        // selector is the more specific of the two, so a nested row keeps it.
+        &::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 4px;
+          height: 20px;
+          border-radius: 0 4px 4px 0;
+          background: #3560fb;
+        }
+
+        // antd's own inline indicator, down the RIGHT edge. Ours is on the
+        // left, and both together would box the row in.
+        &::after {
+          display: none;
+        }
+      }
+
+      // A group here carries no children — the items after it are siblings, not
+      // nested — so the element is only ever the heading. All of its spacing is
+      // handed to the rule below, which is what makes the 22px either side of
+      // that rule the whole of the gap rather than a share of it.
+      .ant-menu-item-group {
+        margin: 0;
+      }
+
+      // The empty list antd renders under a childless group. Left alone it
+      // still takes a line's worth of height under the rule.
+      .ant-menu-item-group-list {
+        display: none;
+      }
+
+      // The break between sections, as a dashed rule rather than a heading.
+      //
+      // The name stays in the DOM rather than being deleted from the config: a
+      // screen reader still announces "Resources" before the items it
+      // introduces, which a bare line cannot say. It is collapsed out of the
+      // visual flow instead — zero height with the overflow clipped, and a
+      // font-size of 0 so nothing shows through.
+      .ant-menu-item-group-title {
+        // A real dashed border, not a gradient standing in for one: every other
+        // dashed rule in the admin is `1px dashed`, and the browser's own dash
+        // pattern is finer than anything hand-spaced. Matching the border is
+        // what makes this line look like those rather than merely similar.
+        //
+        // `content-box` so the 1px border is added to the zero height rather
+        // than swallowed by it, whatever `box-sizing` is inherited here.
+        box-sizing: content-box;
+        height: 0;
+        padding: 0;
+        // 22px of clearance above and below, which the zeroed group margin
+        // leaves as the only spacing in play.
+        //
+        // 4px a side, not 12: the Menu already insets every row by 8px (an
+        // inline `padding: 16px 8px` in DynamicSidebar), and this sits inside
+        // that. 8 + 4 is the 12px the rule stands off the sider's own edge —
+        // so if that inline padding ever changes, this has to change with it.
+        //
+        // `!important` because antd sets its own margin on this element.
+        margin: 22px 4px !important;
+        border-top: 1px dashed #bbbec9;
+        // Collapses the label without `overflow: hidden`, which would clip the
+        // rule with it, and leaves the text in the accessibility tree.
+        font-size: 0;
+        line-height: 0;
+        color: transparent;
+      }
+
+      .ant-menu-title-content {
+        font-family: "Inter", sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+      }
+    }
+  }
+
+  // Header customization
+  .ant-layout-header {
+    box-shadow: 0 1px 0 0 #dbdde1;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 63px;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+
+    .version-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #494a4c;
+      font-size: 14px;
+      font-weight: 400;
+      font-family: "Heebo", sans-serif;
+
+      .version-number {
+        height: 22px;
+        padding: 6px;
+        display: flex;
+        align-items: center;
+        border-radius: 4px;
+        background: rgba(24, 26, 38, 0.06);
+        color: #151720;
+        font-weight: 500;
+      }
+    }
+
+    .free-to-pro-btn {
+      border-radius: 6px;
+      // Swapped with the hover fill below — the deeper pink is now the
+      // resting state and the paler one is the hover.
+      background: #B26CFF;
+      display: flex;
+      width: 143px;
+      padding: 10px 12px;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      color: #FFFFFF;
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: none;
+
+      .ant-btn-icon {
+        display: flex;
+      }
+
+      &:hover {
+        background: #F3E9FE;
+        color: #151720;
+      }
+    }
+
+    .breadcrumb-button {
+      border-radius: 18px;
+      border: 1px solid #d7d7d7;
+      background: #fff;
+      color: #151720;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: "Heebo", sans-serif;
+      padding: 7px;
+      height: 36px;
+      min-width: 36px;
+      max-width: 36px;
+      line-height: 1;
+      overflow: hidden;
+      justify-content: flex-start;
+      transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      gap: 0;
+
+      .ant-btn-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        margin-inline-end: 0;
+      }
+
+      .breadcrumb-text {
+        font-size: 14px;
+        font-weight: 500;
+        color: #151720;
+        opacity: 0;
+        max-width: 0;
+        overflow: hidden;
+        display: inline-block;
+        white-space: nowrap;
+        transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), max-width 0.45s cubic-bezier(0.4, 0, 0.2, 1), margin 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      &:hover {
+
+        background: #E7EAFA;
+        max-width: 200px;
+        padding: 7px 14px 7px 7px;
+        border-color: transparent;
+
+        .breadcrumb-text {
+          opacity: 1;
+          max-width: 150px;
+          margin-left: 6px;
+        }
+      }
+    }
+
+    // Documentation / Support share the notification bell's box exactly, so the
+    // three icon buttons in the topbar read as one set. Declared together
+    // rather than duplicated so they cannot drift apart.
+    .notification-button,
+    .topbar-icon-button {
+      border-radius: 6px;
+      border: 1px solid #dbdde1;
+      background: #fff;
+      // The glyphs stroke with currentColor, so this is what paints them.
+      // Pinned here and repeated in the interactive states below because antd
+      // swaps a text button's colour to its primary blue on focus/active,
+      // which the icons would otherwise inherit.
+      color: #151720;
+      // 36px square, overriding antd's 32px `controlHeight` for icon-only
+      // buttons, so all three line up with the 36px avatar beside them.
+      width: 36px;
+      height: 36px;
+      padding: 0;
+
+      // The glyph sat a couple of px high because an inline <svg> aligns its
+      // bottom to the text baseline, and the line box still reserves descender
+      // space underneath — so the wrapper measures taller than the icon and the
+      // icon rides at the top of it. Making the wrapper a flex box and the svg
+      // a block takes the icon out of inline flow entirely, so the wrapper is
+      // exactly the icon's height and centres truly.
+      .ant-btn-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+
+        svg {
+          display: block;
+        }
+      }
+
+      ~.ant-badge-count {
+        height: auto;
+        background: #f82e53;
+
+        .ant-scroll-number-only-unit {
+          color: #fff;
+          font-family: "Heebo", sans-serif;
+          font-size: 12px;
+          font-weight: 600;
+        }
+      }
+
+      // Clicking settles into the hover look rather than picking up a ring.
+      // Two rings had to go: antd's own focus style, and — because an action
+      // with an `href` renders as an <a> — wp-admin's global `a:focus`
+      // box-shadow, which was the blue outline left behind after a click.
+      &:hover,
+      &:focus,
+      &:focus-visible,
+      &:active {
+        background: #E7EAFA;
+        border: 1px solid transparent;
+        outline: none;
+        box-shadow: none;
+        // Held at the resting colour: only the fill reacts, the glyph never
+        // shifts to antd's blue.
+        color: #151720;
+      }
+    }
+
+    // Documentation and Support read as a pair, 8px apart, where every other
+    // action in the row sits 16px apart. The row's own `gap` can't express that
+    // — it is shared with the version block, the Pro CTA, the divider and the
+    // avatar, which all keep 16px — so the second button pulls back the 8px
+    // difference instead.
+    .topbar-icon-button+.topbar-icon-button {
+      margin-left: -8px;
+    }
+
+    .notification-dropdown {
+      width: 360px;
+    }
+
+    .profile-menu-dropdown-wrapper {
+      .ant-dropdown {
+        cursor: default;
+        width: 200px;
+        border-radius: 8px;
+        border: 1px solid #eaecf0;
+        background: #fff;
+        box-shadow:
+          0 12px 16px -4px rgba(16, 24, 40, 0.08),
+          0 4px 6px -2px rgba(16, 24, 40, 0.03);
+
+        .ant-dropdown-menu {
+          padding: 0px;
+
+          .ant-dropdown-menu-item {
+            margin: 4px 4px;
+            padding: 4px 8px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+
+            .ant-dropdown-menu-item-icon {
+              color: #97999E !important;
+              transition: color 0.2s ease;
+            }
+
+            &:hover {
+              background: #F3F4F9;
+
+              .ant-dropdown-menu-item-icon {
+                color: #151720 !important;
+              }
+            }
+
+            .ant-dropdown-menu-title-content {
+              color: #151720;
+              font-family: "Heebo", sans-serif;
+              font-size: 14px;
+              font-weight: 400;
+            }
+          }
+        }
+      }
+    }
+
+    .profile-menu-header {
+      pointer-events: auto;
+      margin: 0 !important;
+      padding: 16px 14px !important;
+      cursor: pointer;
+
+      svg {
+        display: block;
+      }
+
+      .title {
+        color: #151720;
+        font-family: "Heebo", sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1;
+        margin-bottom: 4px;
+        max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .sub-title {
+        color: #494A4C;
+        font-family: "Heebo", sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1;
+      }
+
+      &:hover {
+        cursor: default;
+        background: transparent !important;
+      }
+    }
+
+    .profile-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #DBDDE1;
+      padding: 3px;
+      border-radius: 50%;
+      transition: border-color 0.3s ease;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+
+      &:hover {
+        border-color: #3560fb;
+      }
+    }
+  }
+
+  // Content area
+  .ant-layout-content {
+    background: #f9fafb !important;
+
+    @include custom-scrollbar($width: 4px);
+  }
+
+  .all-icons-container {
+    .icon-search-wrapper {
+      width: 200px;
+      margin-bottom: 20px;
+    }
+
+    .icon-lists-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+
+      .icon-items {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 80px;
+        cursor: pointer;
+        position: relative;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        border: 1px solid #eee;
+        padding: 12px;
+        border-radius: 4px;
+        background-color: #fff;
+
+        .icon {
+          width: 32px;
+          height: 32px;
+        }
+
+        .icon-name {
+          margin-top: 8px;
+          font-size: 12px;
+          color: #555;
+          text-align: center;
+          word-break: break-word;
+        }
+
+        .copied-tooltip {
+          position: absolute;
+          top: 30%;
+          left: 50%;
+          transform: translate(-50%, -120%);
+          background: rgb(48, 87, 228);
+          color: #fff;
+          padding: 2px 8px;
+          border-radius: 4px;
+          font-size: 12px;
+          opacity: 0.95;
+          transition: opacity 0.2s;
+          pointer-events: none;
+          z-index: 1;
+        }
+      }
+    }
+  }
+
+  .ant-table-content {
+    font-family: "Heebo", sans-serif;
+
+    .ant-table-thead {
+      border-radius: 0 0 6px 6px;
+
+      .ant-table-cell {
+        height: 48px !important;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+        line-height: 1;
+        background: #fff;
+        color: #151720;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+
+        .ant-checkbox-input {
+          height: 20px;
+          width: 20px;
+        }
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+
+    .ant-table-tbody {
+      .ant-table-placeholder {
+        background: transparent;
+
+        .ant-table-cell {
+          background-color: rgba(255, 255, 255, 0.5);
+        }
+      }
+
+      .ant-table-row {
+        line-height: 1;
+
+        .ant-table-cell {
+          color: #151720;
+          font-size: 16px;
+          font-weight: 400;
+
+          .main-txt {
+            font-weight: 500;
+          }
+
+          .sub-txt {
+            color: #494a4c;
+            font-size: 14px;
+          }
+        }
+
+        &.ant-table-row-selected {
+          .ant-table-cell {
+            background-color: #fff;
+          }
+        }
+
+        .name-email-wrapper {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+      }
+
+      .group-header {
+        .ant-table-cell {
+          color: #494a4c !important;
+          font-size: 14px;
+          font-weight: 400;
+          height: 44px;
+          padding-top: 12px;
+          padding-bottom: 12px;
+        }
+
+        &.ant-table-row-selected {
+          .ant-table-cell {
+            background-color: transparent;
+          }
+        }
+      }
+
+      .grouped-content {
+        background-color: #fff;
+
+        // Scoped to real data rows only (not .group-header/.group-spacer,
+        // which also carry the base .ant-table-row class antd always adds).
+        // Padding is pinned low enough that the 40px avatar + padding stays
+        // under 68px, so this explicit height remains the binding value
+        // instead of losing to content again.
+        .ant-table-cell {
+          height: 68px !important;
+          padding-top: 10px !important;
+          padding-bottom: 10px !important;
+        }
+
+        // &:hover{
+        //   background-color: rgba(255,255,255,0.7);
+        // }
+        &.ant-table-row-selected {
+          .ant-table-cell {
+            background-color: #fff;
+          }
+        }
+      }
+    }
+  }
+
+  .common-status-tag {
+    border: none;
+    border-radius: 4px;
+    font-family: "Heebo", sans-serif;
+
+    text-align: right;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: capitalize;
+
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+  }
+
+  .status-approved {
+    td:first-child {
+      border-left: 6px solid #b2dfd3 !important;
+    }
+
+    &-tag {
+      background: rgba(9, 156, 116, 0.14);
+      color: #099c74;
+    }
+  }
+
+  .status-pending {
+    td:first-child {
+      border-left: 6px solid #f0d49a !important;
+    }
+
+    &-tag {
+      background: rgba(218, 148, 8, 0.16);
+      color: #da9408;
+    }
+  }
+
+  .status-rescheduled {
+    td:first-child {
+      border-left: 6px solid #c7dfbf !important;
+    }
+
+    &-tag {
+      background: rgba(62, 125, 41, 0.14);
+      color: #3e7d29;
+    }
+  }
+
+  .status-rejected {
+    td:first-child {
+      border-left: 6px solid #f7bcbc !important;
+    }
+
+    &-tag {
+      background: rgba(248, 20, 20, 0.14);
+      color: #f81414;
+    }
+  }
+
+  .status-cancelled,
+  .status-canceled {
+    td:first-child {
+      border-left: 6px solid #dcc2c4 !important;
+    }
+
+    &-tag {
+      background: rgba(170, 57, 69, 0.14);
+      color: #aa3945;
+    }
+  }
+
+  .status-completed {
+    td:first-child {
+      border-left: 6px solid #c1cdff !important;
+    }
+
+    &-tag {
+      background: rgba(53, 96, 251, 0.14);
+      color: #3560fb;
+    }
+  }
+
+  .status-no-show {
+    td:first-child {
+      border-left: 6px solid #e7c5f3 !important;
+    }
+
+    &-tag {
+      background: rgba(180, 35, 229, 0.14);
+      color: #b423e5;
+    }
+  }
+
+  .status-emergency {
+    td:first-child {
+      border-left: 6px solid #f9bdde !important;
+    }
+
+    &-tag {
+      background: rgba(203, 37, 129, 0.14);
+      color: #cb2581;
+    }
+  }
+
+  .status-default {
+    td:first-child {
+      border-left: 6px solid #d9d9d9 !important;
+    }
+
+    &-tag {
+      background: rgba(62, 125, 41, 0.14);
+      color: #3e7d29;
+    }
+  }
+
+  .status-open {
+    td:first-child {
+      border-left: 6px solid #c1cdff !important;
+    }
+
+    &-tag {
+      background: rgba(53, 96, 251, 0.14);
+      color: #3560fb;
+    }
+  }
+
+  .status-assigned {
+    td:first-child {
+      border-left: 6px solid #b5f4e0 !important;
+    }
+
+    &-tag {
+      background: rgba(5, 205, 153, 0.14);
+      color: #05cd99;
+    }
+  }
+
+  .status-active {
+    td:first-child {
+      border-left: 6px solid #b2dfd3 !important;
+    }
+
+    &-tag {
+      background: rgba(9, 156, 116, 0.1);
+      color: #099c74;
+    }
+  }
+
+  .status-inactive {
+    td:first-child {
+      border-left: 6px solid #d9d9d9 !important;
+    }
+
+    &-tag {
+      background: #ebefff;
+      color: #494a4c;
+    }
+  }
+
+  .payment-status {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    gap: 4px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    text-transform: capitalize;
+
+    &.paid-tag {
+      background: rgba(9, 156, 116, 0.14);
+      color: #099c74;
+    }
+
+    &.partial-tag {
+      background: rgba(53, 96, 251, 0.14);
+      color: #3560fb;
+    }
+
+    &.not-paid-tag {
+      background: rgba(73, 74, 76, 0.14);
+      color: #494a4c;
+    }
+
+    &.processing-tag {
+      background: rgba(218, 148, 8, 0.16);
+      color: #da9408;
+    }
+
+    &.cancelled-tag {
+      background: rgba(248, 20, 20, 0.12);
+      color: #f81414;
+    }
+
+    &.refunded-tag {
+      background: rgba(62, 125, 41, 0.12);
+      color: #3e7d29;
+    }
+
+    &.failed-tag {
+      background: rgba(170, 57, 69, 0.12);
+      color: #aa3945;
+    }
+
+    &.others-tag {
+      background: #fff7e6;
+      color: #fa8c16;
+      border: none !important;
+      text-transform: capitalize;
+    }
+  }
+
+  .heading-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    line-height: 1;
+
+    .title {
+      color: #151720;
+      font-family: "Heebo", sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .setting-btns {
+      display: flex;
+      gap: 10px;
+
+      a {
+        text-decoration: none;
+      }
+    }
+  }
+
+  .common-action-btn {
+    display: flex;
+    justify-content: space-between;
+
+    .ant-btn {
+      height: 36px;
+      border-radius: 6px;
+      box-shadow: none;
+    }
+
+    .ant-btn-default {
+      border: 1px solid #dfdfe4;
+      background: #fff;
+      box-shadow: 0 1px 2px -1px rgba(10, 11, 15, 0.14);
+
+      &:hover {
+        border: 1px solid #c2caf2;
+        background: #d1d9ff;
+        box-shadow: 0 1px 2px -1px rgba(10, 11, 15, 0.2);
+
+        .common-action-btn-txt {
+          line-height: 1;
+          color: #151720;
+        }
+      }
+    }
+
+    .ant-btn-primary {
+      &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 5px rgba(53, 96, 251, 0.14);
+      }
+    }
+
+    &-txt {
+      line-height: 1;
+      color: #494a4c;
+      font-family: "Heebo", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    &-txt-primary {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: "Heebo", sans-serif;
+    }
+  }
+
+  .footer-pagination-wrapper {
+    background-color: rgba(255, 255, 255, 0.5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 6px;
+    padding: 10px 10px 10px 18px;
+    margin-top: 1px;
+
+    .bulk-delete {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: #151720;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: "Heebo", sans-serif;
+
+      .ant-btn {
+        border-radius: 5px;
+        background: #fff;
+        font-size: 13px;
+        font-family: "Heebo", sans-serif;
+        font-weight: 500;
+        color: #151720;
+        border: 1px solid #d8d8db;
+        box-shadow: none;
+        transition: all 0.3s ease;
+        height: 28px;
+        padding: 5px 9px !important;
+        gap: 6px;
+
+        &:disabled {
+          border: 1px solid #dfdfe4;
+          color: #a5a6aa;
+        }
+
+        &:hover:not(:disabled) {
+          background: #d1d9ff;
+          border: 1px solid transparent;
+        }
+      }
+
+      .ant-btn-icon {
+        line-height: 1;
+      }
+    }
+
+    .pagination-text-btn {
+      font-family: "Heebo", sans-serif;
+      color: #494a4c;
+      font-size: 14px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .pagination-items {
+
+        // display:flex;
+        // justify-content: center;
+        // align-items: center;
+        //margin-top: 4px;
+        li {
+          height: 28px;
+          width: 28px;
+          min-width: 28px !important;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-radius: 4px;
+          border: 1px solid #d8d8db;
+          background: #fff;
+          padding: 9px 10px;
+          margin-bottom: 0;
+          margin-inline-end: 4px;
+
+          a {
+            color: #494a4c;
+            font-family: "Heebo", sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+          }
+
+          &:hover {
+            border: 1px solid #3560fb;
+
+            a {
+              color: #3560fb;
+            }
+          }
+        }
+
+
+        .ant-pagination-item-active {
+          border-radius: 4px;
+          border: 1px solid #3560fb;
+          background: #3560fb;
+          color: #fff;
+
+          a {
+            color: #fff;
+          }
+
+          &:hover a {
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+
+  // footer responsive design for mobile view (Bulk-action)
+  @media (max-width: 768px) {
+    .footer-pagination-wrapper {
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .footer-pagination-wrapper .bulk-delete>span:first-of-type {
+      display: none;
+    }
+
+    .footer-pagination-wrapper .pagination-text-btn {
+      margin-left: auto;
+    }
+  }
+
+  #tabbed-layout {
+    .tab-header {
+      padding-bottom: 12px;
+      background: transparent;
+      position: relative;
+
+      .tab-navigation {
+        flex: 1;
+
+        .tab-radio-group.ant-tabs {
+          overflow: visible;
+
+          .ant-tabs-nav {
+            margin: 0;
+
+            &::before {
+              border-bottom: 1px solid #dcdde2;
+            }
+          }
+
+          .ant-tabs-nav-list {
+            gap: 26px;
+          }
+
+          .ant-tabs-tab {
+            margin: 0 !important;
+            padding: 10px 0;
+
+            .ant-tabs-tab-btn {
+              font-family: "Heebo", sans-serif;
+              font-size: 15px;
+              font-weight: 500;
+              color: #151720;
+            }
+
+            &:hover .ant-tabs-tab-btn {
+              color: #3560fb;
+            }
+
+            &.ant-tabs-tab-active .ant-tabs-tab-btn {
+              color: #3560fb;
+            }
+          }
+
+          .ant-tabs-ink-bar {
+            background: #3560fb;
+            height: 2px;
+          }
+        }
+      }
+
+      .tab-actions {
+        margin-left: 16px;
+      }
+    }
+
+    .tab-content {
+      background: transparent;
+      padding-top: 12px;
+      padding-right: 18px;
+
+      .services-tab-pane {
+        animation: servicesTabPaneFadeIn 0.25s ease-out;
+      }
+    }
+  }
+
+  @keyframes servicesTabPaneFadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  // responsive design for service nav mobile view
+  @media (max-width: 768px) {
+    .tab-header {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-header .tab-navigation {
+      flex: 0 0 auto;
+    }
+
+    .tab-header .tab-radio-group .ant-tabs-nav-list {
+      flex-wrap: nowrap;
+    }
+
+    .tab-header .ant-tabs-tab {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+  }
+
+
+
+  .slot-picker-drawer {
+    border-right: 1px solid #dbdde1;
+    width: 500px;
+  }
+
+  .ant-modal-root {
+
+    .ant-modal-mask,
+    .ant-modal-wrap {
+      z-index: 500000 !important;
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+  }
+
+  .feature-toggle-wrapper {
+    display: flex;
+    height: 44px;
+    border-radius: 5px;
+    padding-left: 20px;
+    border: 1px solid #d5d7db;
+    line-height: 1;
+  }
+
+  .feature-toggle-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feature-text {
+    font-family: "Heebo", sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+  }
+
+  @keyframes switchCardTitleFade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes conditionalFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .slot-date-picker {
+    input {
+      color: #151720;
+    }
+  }
+
+  .ant-input-affix-wrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  // location search bar  section
+  .search-box {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    border-radius: 8px;
+    width: 320px;
+    padding: 10px;
+    overflow: visible;
+    top: 1px;
+  }
+
+  .search-dropdown {
+    list-style: none;
+    height: 44px;
+    padding: 0;
+    margin: 8px 0 0 0;
+    max-height: 200px;
+    overflow-y: visible;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    margin-bottom: 0 !important;
+  }
+
+  .search-dropdown-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    color: black;
+    background-color: white;
+    margin: 0 !important;
+  }
+
+  .search-dropdown-item:hover {
+    background-color: #f5f5f5;
+  }
+
+  // for cross icon placement
+  .ant-input-suffix {
+    padding-right: 7px;
+  }
+
+  //  multiselect input form (agent-form) cursor issue fixed  but commented for approval
+  // .ant-select-selection-overflow-item-suffix {
+  //   visibility: hidden;
+  //   border: 1px transparent solid !important;
+  // }
+
+  // .ant-select-focused .ant-select-selector,
+  // .ant-select:not(.ant-select-disabled):focus-within .ant-select-selector {
+  //   border: 1px solid #1677ff !important;
+  // }
+
+  // Select component in readable mode
+  .select-readable-mode {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .ant-tag {
+      margin: 0;
+      padding: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: "Heebo", sans-serif;
+      text-transform: uppercase;
+    }
+
+    .select-edit-icon {
+      cursor: pointer;
+      transition: opacity 0.2s;
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+  }
+
+  // delete modal   code
+
+  .custom-delete-modal .ant-modal-content {
+    width: 420px;
+    height: 160px;
+    border-radius: 10px;
+    padding: 20px 20px 10px 20px;
+  }
+
+  // Longer warnings grow the modal instead of clipping it.
+  .custom-delete-modal.custom-delete-modal--auto-height .ant-modal-content {
+    height: auto;
+    padding-right: 20px;
+  }
+
+  .custom-delete-modal.ant-modal-confirm .ant-modal-confirm-title {
+    font-family: "Heebo", sans-serif;
+    font-weight: 600;
+    font-size: 20px !important;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: #1f1f1f;
+  }
+
+  .custom-delete-modal.ant-modal-confirm .ant-modal-confirm-content {
+    font-family: "Heebo", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0;
+    color: #4a4a4a;
+  }
+
+  .custom-delete-modal .ant-modal-body {
+    font-family: "Heebo", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 0;
+    color: #4a4a4a;
+    padding: 0;
+  }
+
+  .custom-delete-modal .ant-modal-confirm-body-wrapper {
+    padding-bottom: 10px;
+  }
+
+  .custom-delete-modal .ant-btn-dangerous {
+    background: transparent;
+    border-radius: 6px;
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 15px;
+    box-shadow: none;
+  }
+
+  .custom-delete-modal button.ant-btn-color-dangerous {
+    border-color: #f52c40 !important;
+    color: #f52c40 !important;
+    transition: background-color 0.3s ease, color 0.3s ease !important;
+
+    &:hover {
+      background: #f52c40 !important;
+      color: #fff !important;
+    }
+  }
+
+  .custom-delete-modal .ant-btn-default {
+    border: 1px solid transparent;
+    border: 1px solid #dbdde1;
+    color: #151720;
+    font-weight: 500;
+    background: transparent;
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    padding: 10px 13px 10px 12px;
+    box-shadow: none;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+      background: #d1d9ff !important;
+      border-color: transparent !important;
+      color: #151720 !important;
+    }
+  }
+
+  .custom-delete-modal .ant-modal-confirm-body .anticon {
+    font-size: 24px;
+    // antd's own spacing here is the icon's margin-inline-end (there is no
+    // flex gap on .ant-modal-confirm-body at all in antd's source) — a
+    // separately-added gap was stacking on top of this margin, giving
+    // 22px instead of 10px. Drive the spacing through this margin alone.
+    margin-inline-end: 10px !important;
+  }
+
+  .custom-delete-modal .ant-modal-confirm-body {
+    display: flex !important;
+  }
+
+  .custom-delete-modal .ant-modal-confirm-paragraph {
+    row-gap: 5px !important;
+  }
+
+  .custom-delete-modal .ant-modal-confirm-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0;
+    margin-top: 20px;
+  }
+
+  /* // notification css  */
+
+  .notification-dropdown .ant-dropdown-menu {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  // fixting width problem
+  .notification-dropdown {
+    width: 340px;
+
+    .ant-dropdown-menu {
+      padding: 0;
+    }
+  }
+
+  // .notification-dropdown .ant-dropdown-menu.ant-dropdown-menu-vertical {
+  //   overflow-y: hidden !important;
+  // }
+
+  .notification-dropdown {
+    .ant-dropdown-menu-item:has(.notification-list-wrapper) {
+      align-items: flex-start;
+      padding: 0;
+      // 6 items (52px each) + item gaps (2px) + list padding (4px top/bottom)
+      // fixed (not max) so the dropdown keeps this height even with 0-5 items
+      height: 332px;
+      @include custom-scrollbar($width: 4px,
+        // Scrollbar width
+        $height: 4px,
+        // Scrollbar height (for horizontal)
+        $track-color: #f1f1f1,
+        // Background color of track
+        $thumb-color: #888,
+        // Color of the scrollbar thumb
+        $thumb-hover-color: #555 // Color on hover
+      );
+    }
+
+    .ant-dropdown-menu-item:has(.see-previous-notifications-btn) {
+      padding: 0 4px 4px;
+    }
+
+    .ant-dropdown-menu-item-disabled {
+      padding: 0;
+      cursor: default;
+    }
+
+    .ant-dropdown-menu-item {
+      &:hover {
+        background-color: transparent !important;
+      }
+    }
+
+    .ant-list {
+      padding: 4px;
+    }
+
+    .ant-list-item {
+      height: 52px;
+      margin-bottom: 2px;
+      border-bottom: none;
+      padding-block: 0;
+      border-radius: 5px;
+
+      &.active {
+        background: #f5f7ff;
+
+        &:hover {
+          background-color: #f5f7ff !important;
+        }
+      }
+
+      &:hover {
+        background-color: #f3f4f9 !important;
+      }
+    }
+
+    .notification-item {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      height: 100%;
+      box-sizing: border-box;
+      padding: 12px 10px 12px 14px;
+      border-radius: 5px;
+    }
+  }
+
+  .notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 19px 18px;
+  }
+
+  .notification-header-text {
+    font-family: "Heebo", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #151720;
+    line-height: 1;
+  }
+
+  .see-previous-notifications-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 30px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 5px;
+    background: #f3f4f9;
+    color: #494a4c;
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: #e9eeff;
+      color: #151720;
+    }
+  }
+
+  .ant-dropdown-menu-item-divider {
+    margin: 0;
+  }
+
+  .notification-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+
+  .notification-dot.success {
+    background: #3560fb;
+  }
+
+  .notification-dot.info {
+    background: #0bb980;
+  }
+
+  .notification-dot.warning {
+    background: #aa3945;
+  }
+
+  .notification-dot.error {
+    background: #ef4345;
+  }
+
+  .notification-text {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .notification-title {
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #151720;
+    line-height: 1;
+  }
+
+  .notification-meta {
+    font-size: 14px;
+    font-weight: 400;
+    color: #67686c;
+    display: flex;
+  }
+
+  .notification-description {
+    width: 190px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #494a4c;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .notification-time {
+    color: #67686c;
+    margin-left: 4px;
+  }
+
+  .ant-tooltip {
+    .ant-tooltip-inner {
+      display: flex;
+      align-items: center;
+      min-height: auto;
+    }
+  }
+
+  .ant-picker-dropdown {
+    .ant-picker-panel-container {
+      .ant-picker-panel {
+        .ant-picker-header {
+          .ant-picker-header-view button {
+            color: #151720;
+
+            &:hover {
+              color: #3560fb;
+            }
+          }
+        }
+
+        .ant-picker-body {
+          .ant-picker-cell {
+            font-size: 14px;
+
+            .ant-picker-cell-inner {
+              border-radius: 20px;
+              width: auto;
+              height: auto;
+              padding: 6px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+
+            &:hover:not(.ant-picker-cell-range-start):not(.ant-picker-cell-range-end):not(.ant-picker-cell-selected) {
+              .ant-picker-cell-inner {
+                background-color: #f3f4f9;
+                color: #151720;
+              }
+            }
+          }
+
+          .ant-picker-cell-today .ant-picker-cell-inner {
+            border: 1px solid #dedfe1;
+            background: #fff;
+            box-shadow: 0 1px 1px 0 rgba(25, 24, 34, 0.04);
+            color: #151720;
+
+            &::before {
+              border: none;
+            }
+
+            &::before {
+              border-radius: 50%;
+            }
+          }
+
+          .ant-picker-cell-selected .ant-picker-cell-inner {
+            background-color: #3560fb;
+            color: #fff;
+            border: none;
+
+            &::before {
+              border: none;
+            }
+          }
+        }
+      }
+
+      .ant-picker-footer {
+        .ant-picker-now {
+          margin-bottom: 0;
+
+          .ant-picker-now-btn {
+            color: #3560fb;
+            font-size: 16px;
+            font-weight: 400;
+          }
+        }
+      }
+    }
+  }
+
+  .select-popup-btn {
+    border-radius: 5px;
+    color: #3560fb;
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    gap: 10px;
+    // Themes style bare `button` elements (background + border); keep the
+    // button flat so it looks the same under any theme.
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+
+    &:hover,
+    &:focus {
+      background-color: #f5f7ff;
+      border: none;
+      color: #3560fb;
+    }
+  }
+
+  // Pro Feature Section Styles
+  .pro-feature-section {
+    display: flex;
+    width: 100%;
+    height: 316px;
+    padding: 4px 4px 4px 60px;
+    justify-content: space-between;
+    align-items: center;
+
+    border-radius: 6px;
+    border: 1px solid #FFE587;
+    background: #FFF;
+    box-shadow: 0 0 0 8px rgba(255, 214, 64, 0.14);
+  }
+
+  .pro-feature-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+    flex: 1;
+  }
+
+  .pro-badge {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    background-color: #F3E9FE;
+    padding: 4px 8px;
+    margin-top: 4px;
+    border-radius: 6px;
+    width: fit-content;
+    align-items: center;
+  }
+
+  .pro-badge-text {
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 2px;
+    display: flex;
+    color: #B26CFF;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .pro-feature-text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .pro-feature-title {
+    font-family: "Heebo", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #151720;
+    line-height: 1;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .pro-feature-description {
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #494A4C;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 490px;
+  }
+
+  .pro-feature-actions {
+    margin-top: 33px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .upgrade-plan-btn {
+    height: 36px;
+    background-color: #B26CFF;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #FFFFFF;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    min-width: 143px;
+    // antd gives every Button a default drop shadow; this is a flat CTA.
+    box-shadow: none;
+
+    &:hover {
+      background-color: #F3E9FE;
+      color: #151720;
+      box-shadow: none;
+    }
+  }
+
+  .show-all-features-link {
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #151720;
+    text-decoration: none;
+    border-bottom: 1px solid #151720;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    div {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    &:hover {
+      color: #494A4C;
+      border-bottom-color: #494A4C;
+    }
+  }
+
+  // Compact pro-feature card (Holidays / Weekly Schedule / Special Days locked tabs)
+  .pro-feature-compact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    padding: 40px 20px;
+  }
+
+  .pro-feature-compact-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .pro-feature-compact-title {
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #151720;
+    line-height: 24px;
+    margin: 0;
+  }
+
+  .pro-feature-compact-description {
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #494A4C;
+    line-height: 20px;
+    margin: 0;
+    max-width: 360px;
+  }
+
+  // Responsive design for pro feature section
+  @media (max-width: 1200px) {
+    .pro-feature-container {
+      flex-direction: column;
+      gap: 24px;
+      align-items: flex-start;
+      padding: 24px;
+    }
+
+    .pro-feature-content {
+      gap: 24px;
+      width: 100%;
+    }
+
+    .pro-feature-actions {
+      width: 100%;
+      flex-wrap: wrap;
+    }
+  }
+
+  // Pro Feature Lock — blurred real content behind a glossy centered overlay.
+  .pro-locked {
+    position: relative;
+    width: 100%;
+    min-height: 320px;
+  }
+
+  .pro-locked__preview {
+    filter: blur(3.5px);
+    opacity: 0.55;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .pro-locked__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    text-align: center;
+    background: radial-gradient(circle at center,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(255, 255, 255, 0.78) 45%,
+        rgba(255, 255, 255, 0.45) 100%);
+  }
+
+  .pro-locked__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #F3E9FE;
+    color: #B26CFF;
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .pro-locked__title {
+    font-family: "Heebo", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #151720;
+    line-height: 100%;
+    margin: 4px 0 0;
+  }
+
+  .pro-locked__desc {
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #494a4c;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 460px;
+  }
+
+  .pro-locked__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .pro-locked__btn {
+    min-width: 143px;
+    height: 36px;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #B26CFF;
+    // antd gives every Button a default drop shadow; this is a flat CTA.
+    box-shadow: none;
+
+    &:hover,
+    &:focus {
+      color: #151720 !important;
+      background: #F3E9FE !important;
+      box-shadow: none;
+    }
+  }
+
+  .pro-locked__features-link {
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #151720;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #151720;
+    padding: 0;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    div {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    &:hover {
+      color: #494A4C;
+      border-bottom-color: #494A4C;
+    }
+  }
+}
+
+/* Pro upsell CTA that replaces a disabled "Add …" action once a free-plan
+   limit is reached (currently the Agents filter bar). Mirrors the onboarding
+   repeater's locked button — that lives in onboarding.scss, which the admin
+   bundle does not load, so the treatment is restated here rather than shared. */
+.pro-unlock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #d5d7db;
+  border-radius: 6px;
+  background: #fff;
+  color: #97999e;
+  font-family: "Heebo", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    color 0.3s ease;
+
+  // Heebo leaves more room above its cap height than below the baseline, so
+  // against a flex-centred icon the label reads a pixel high. Same nudge the
+  // onboarding version of this button carries.
+  span {
+    position: relative;
+    top: 1px;
+  }
+
+  // SVGs default to inline, which leaves a few px of baseline whitespace
+  // around them — that reads as the icon itself sitting off-centre.
+  svg {
+    display: block;
+  }
+
+  // `color` carries both the label and the glyph (the icon is drawn with
+  // currentColor), so one declaration recolours the whole control.
+  &:hover,
+  &:focus {
+    background: #F3E9FE;
+    border-color: #F3E9FE;
+    color: #151720;
+    text-decoration: none;
+  }
+}
+
+/* Dark tooltip for the toggle-row info icon. Default antd spacing reads as
+   congested once the text wraps onto a second line — this widens the
+   line-height and padding so the lines don't sit stuck to each other. */
+.toggle-row-tooltip {
+  .ant-tooltip-inner {
+    background: #151720;
+    box-shadow: 0 4px 8px 0 rgba(10, 11, 15, 0.3);
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+    min-height: auto;
+  }
+
+  .ant-tooltip-arrow::before {
+    background: #151720;
+  }
+}
+
+/* Dark tooltip for the locked CTA above — same treatment as
+   `.onboarding-locked-tooltip` in onboarding.scss. */
+.pro-locked-tooltip {
+  .ant-tooltip-inner {
+    background: #151720;
+    box-shadow: 0 4px 8px 0 rgba(10, 11, 15, 0.3);
+    padding: 7px 10px 7px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 16px;
+    word-spacing: 1px;
+    min-height: auto;
+    // Fixed rather than sized to the label, so the text wraps onto a second
+    // line instead of running out as one long strip. `box-sizing` pinned so
+    // the 164px is the bubble's outer width, padding included, and the antd
+    // defaults that would otherwise fight it are cleared.
+    box-sizing: border-box;
+    width: 164px;
+    min-width: 0;
+    max-width: none;
+    white-space: normal;
+  }
+
+  .ant-tooltip-arrow::before {
+    background: #151720;
+  }
+}
+
+/* Tooltips on the topbar's Documentation / Support buttons. Top-level, not
+   nested under the app root — antd portals the bubble to <body>, so a nested
+   selector would never match it. Same dark treatment as the two tooltips
+   above. */
+.topbar-tooltip {
+  // antd positions the popup `sizePopupArrow / 2 + marginXXS` (8 + 4 = 12px)
+  // below the button, and the visible tip occupies the first 8px of that — so
+  // its default leaves a 4px gap. Pulling the popup up closes half of it.
+  // This is the dial for that gap: 0 restores antd's 4px, -4px closes it flush.
+  margin-top: -2px;
+
+  .ant-tooltip-inner {
+    background: #151720;
+    box-shadow: 0 4px 8px 0 rgba(10, 11, 15, 0.3);
+    // Padding is measured on the bubble itself — the arrow is a separate
+    // element sitting outside it and takes nothing from these numbers.
+    // 8 + 16 + 8 = the 32px bubble below. Pinned to border-box so that
+    // arithmetic holds: the height would otherwise size the *content* box and
+    // the bubble would come out 16px taller.
+    box-sizing: border-box;
+    padding: 8px 9px;
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 16px;
+    // Fixed, not a floor, so the bubble is 32px whatever the label. antd's own
+    // min-height is the same value here, but it is restated because min-height
+    // beats height in the cascade — leaving antd's to apply would make the
+    // fixed height inert. `min-width` is cleared (antd pads out short labels
+    // with it), and `white-space` keeps the label on the single 16px line this
+    // height assumes.
+    height: 32px;
+    min-height: 32px;
+    min-width: 0;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+  }
+
+  .ant-tooltip-arrow::before {
+    background: #151720;
+  }
+}
+
+/* Pro Features Modal — hover state and the list's columns; the rest of the layout is inline in the component */
+.pro-features-modal__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-rows: repeat(6, auto);
+  gap: 12px;
+
+  // The modal narrows with the screen; one column before the labels start wrapping.
+  @media (max-width: 660px) {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+}
+
+.pro-features-modal__btn {
+
+  // Flat CTA. antd ships a shadow on `.ant-btn` and swaps in another on
+  // hover/active, so every state has to be cleared — and with `!important`,
+  // since the component's own inline `boxShadow: none` was not winning against
+  // antd's generated rules.
+  &,
+  &:hover,
+  &:focus,
+  &:focus-visible,
+  &:active {
+    box-shadow: none !important;
+  }
+
+  &:hover,
+  &:focus {
+    background: #F3E9FE !important;
+    color: #151720 !important;
+  }
+}
+
+/* Empty state for a dashboard card — Recent Activity, Most Booked Services and
+   Upcoming Today all render through `Dashboard/CardEmptyState.jsx`.
+
+   Distinct from `.empty-state-container` in components/common/EmptyState.scss,
+   which is the page-level treatment (120px illustration, 50px padding, a
+   primary action) used by Appointments, Services and Locations — far too large
+   to sit inside a card. */
+.dashboard-card-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  gap: 17px;
+  padding: 0 20px;
+
+  // Grows into whatever the card leaves so the block sits optically centred,
+  // with the min-height only as a floor for short cards.
+  flex: 1;
+  min-height: var(--card-empty-min-height, 240px);
+
+  // Pinned to an exact height instead. `flex: 0 0 auto` is the half that makes
+  // it stick: the cards are flex columns, so a bare height would just be
+  // stretched back out by the parent's own sizing.
+  &--fixed {
+    flex: 0 0 auto;
+    min-height: 0;
+    height: var(--card-empty-height);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    // Only ever takes effect when an action is rendered — with the text block
+    // alone there is no second child for it to separate.
+    gap: 25px;
+  }
+
+  &__text {
+    text-align: center;
+  }
+
+  &__title {
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #151720;
+    margin-bottom: 8px;
+  }
+
+  &__description {
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #494a4c;
+    // Caps the sentence at roughly two lines so it reads as a paragraph under
+    // the title rather than one long strip.
+    max-width: 290px;
+  }
+}
+
+
+// Accordion-style reveal: opens on mount, collapses via `.is-closed` while the
+// owner keeps it mounted for the 300ms exit.
+.rox-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
+  animation: roxCollapseOpen 0.3s ease;
+
+  &.is-closed {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  &__inner {
+    min-height: 0;
+    overflow: hidden;
+    // Clip at the nested Row's outer edge (gutter 16) so input focus rings aren't cut.
+    margin: 0 -8px;
+    padding: 0 8px;
+  }
+}
+
+@keyframes roxCollapseOpen {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+// Responsive layer — last, so it wins ties with the desktop rules above.
+@include meta.load-css("responsive");

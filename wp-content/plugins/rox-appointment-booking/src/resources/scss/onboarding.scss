@@ -1,0 +1,1016 @@
+// Onboarding page styles
+
+.rox-appointment-booking-onboarding {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  margin: 0;
+  z-index: 9999;
+  background-color: #F1F2F7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 160px;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.onboarding-container {
+  max-width: 680px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+.onboarding-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 45px;
+}
+
+.onboarding-title {
+  color: #151720;
+  text-align: center;
+  font-family: "Heebo", sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.onboarding-description {
+  color: #494A4C;
+  text-align: center;
+  font-family: "Heebo", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.onboarding-content {
+  border-radius: 6px;
+  background: #E8E9F0;
+  display: flex;
+  padding: 6px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  align-self: stretch;
+  margin-bottom: 30px;
+}
+
+.onboarding-content-header {
+  display: flex;
+  width: 668px;
+  padding: 24px 24px 18px 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+.onboarding-content-title {
+  font-size: 20px;
+}
+
+.onboarding-location-cards {
+  display: flex;
+  gap: 6px;
+
+}
+
+.onboarding-location-card {
+  display: flex;
+  width: 331px;
+  padding: 40px 65px;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #FFF;
+  position: relative;
+  cursor: pointer;
+  border: 2px solid transparent;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: #3560FB;
+  }
+}
+
+.onboarding-location-card-title {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.onboarding-pro-lock-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 6px;
+  background: #F3E9FE;
+  color: #B26CFF;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 4px 4px 6px;
+}
+
+.onboarding-pro-lock-badge .ant-badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+}
+
+
+/* steps Styles */
+
+.step-component-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+  padding: 0 20px;
+  padding-bottom: 50px;
+  margin: 0 auto;
+}
+
+.onboarding-step-container {
+  display: flex;
+  border-radius: 10px;
+  background: #E8E9F0;
+  padding: 6px;
+  flex-direction: column;
+  gap: 2px;
+  // 4-step flow (no Pro "Location" step).
+  width: 680px;
+  min-width: 680px;
+  max-width: 680px;
+  overflow-y: auto;
+
+  // Pro adds a 5th step ("Location"), which needs more room in the sidebar —
+  // `StepComponents` adds this modifier whenever `steps.length > 4`.
+  &.onboarding-step-container--wide {
+    width: 800px;
+    min-width: 800px;
+    max-width: 800px;
+  }
+}
+
+.onboarding-step-background-wrapper {
+  background: #fff;
+  border-radius: 6px;
+  padding: 20px 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.onboarding-step-content-wrapper {
+  border-radius: 6px;
+  background: #FFF;
+  padding-top: 30px;
+  overflow-y: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.step-content {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+
+  h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+
+  p {
+    margin-bottom: 20px;
+    color: #666;
+  }
+}
+
+.step-content-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 30px;
+  margin-top:1px;
+  margin-bottom: 0;
+}
+
+.step-content-header-title {
+  color: #151720;
+  font-family: "Heebo", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.step-content-header-subTitle {
+  color: #494A4C;
+  font-family: "Heebo", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.step-content-body-wrapper {
+  padding: 0 30px;
+}
+
+.step-content-body-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #151720;
+  font-family: "Heebo", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding-top: 18px;
+  margin-bottom: 20px;
+  border-top: 1px solid #E2E4EA;
+
+  // Work Hours is the only step using StepLayout's own `bodyTitle` (a single
+  // header, not one of the repeated "Agent #1"/"Category #1"/etc. headers,
+  // which carry this extra class) — scoping to it this way leaves every
+  // other step's item headers untouched.
+  &:not(.onboarding-repeater-item-header) {
+    border-top: none;
+    padding-top: 0px;
+  }
+}
+
+.step-content-footer {
+  display: flex;
+  padding: 20px 30px;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  border-top: 1px solid #E2E4EA;
+}
+
+.step-content-footer-back-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #151720;
+  font-family: "Heebo", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+
+  svg {
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    color: #727377;
+
+    svg {
+      transform: translateX(-4px);
+    }
+  }
+}
+
+.step-content-footer-action-button {
+  display: flex;
+  gap: 14px;
+  cursor: pointer;
+  align-items: center;
+}
+
+.step-content-footer-skip-button {
+  color: #97999E;
+  text-align: center;
+  font-family: "Heebo", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding-bottom: 1px;
+  border-bottom: 1px solid #97999E;
+  transition: color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    color: #151720;
+    border-bottom: 1px solid #151720;
+  }
+}
+
+.step-content-footer-continue-button {
+  background-color: #3560fb;
+  border-radius: 6px;
+  gap: 6px;
+  // AntD's primary button ships a default drop shadow.
+  box-shadow: none;
+  transition: background-color 0.2s ease;
+
+  // Animating `gap` grew the button itself (and dragged the text along with
+  // the icon). Move only the icon, in place, so the button's box stays fixed.
+  .ant-btn-icon {
+    display:flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    background-color: #5a7eff;
+
+    .ant-btn-icon {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.completion-container {
+  padding: 0 64px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.completion-icon-wrapper {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+
+.completion-title {
+  color: #151720;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.completion-description {
+  max-width: 370px;
+  color: #494A4C;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 26px;
+  line-height: 1.2;
+}
+
+.completion-usage {
+  width: 100%;
+  border: 1px solid #E2E4EA;
+  border-radius: 10px;
+  background: #fff;
+  padding: 16px 28px;
+  margin-bottom: 20px;
+  text-align: left;
+  box-shadow: 0 1px 2px 0 rgba(21, 23, 32, 0.05);
+}
+
+.completion-usage-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #151720;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 -28px 14px;
+  padding: 0 28px 14px;
+  border-bottom: 1px solid #D5D7DB;
+}
+
+.completion-usage-item {
+  & + & {
+    margin-top: 30px;
+  }
+}
+
+.completion-usage-label {
+  color: #151720;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.completion-usage-text {
+  color: #494A4C;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-bottom:16px;
+
+  strong {
+    color: #151720;
+    font-weight: 600;
+  }
+}
+
+.completion-usage-steps {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #494A4C;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    
+
+    strong {
+      color: #151720;
+      font-weight: 600;
+    }
+  }
+}
+
+.completion-usage-step-number {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(9, 156, 116, 0.1);
+  color: #099C74;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.completion-usage-code.ant-typography {
+  margin-top: 8px;
+  margin-bottom: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #FFFFFF;
+  border: 1.5px solid #D5D7DB;
+  color: #4A6CF7;
+  font-family: monospace;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.2s ease;
+
+
+  .ant-typography-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #E2E4EA;
+    border-radius: 6px;
+    background: #fff;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: #E7EAFA !important;
+      border: 1px solid transparent;
+    }
+  }
+  &:hover{
+    border:1.5px solid #3560FB
+  }
+}
+
+.completion-buttons {
+  display: flex;
+  gap: 14px;
+}
+
+.completion-button-primary,
+.completion-button-secondary {
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow:none;
+  
+}
+
+.completion-button-primary-arrow {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.3s ease-in-out;
+}
+
+.completion-button-primary:hover {
+  .completion-button-primary-arrow {
+    transform: translateX(4px);
+  }
+}
+
+.completion-button-secondary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #494A4C ;
+  transition: color 0.3s ease, border-color 0.3s ease;
+
+  &:hover,
+  &:focus {
+    color: #151720 !important;
+    border-color: #151720 !important;
+  }
+}
+
+.onboarding-category-form {
+  .ant-form-item {
+    margin-bottom: 14px;
+  }
+  .onboarding-repeater-item:not(:last-child) .ant-form-item {
+    margin-bottom: 24px;
+  }
+}
+
+// The Scheduler sits inside a plain `Form.Item`, whose default antd 24px
+// margin-bottom (stacked with `.add-break-button`'s own margin and the
+// footer's border/padding) was pushing the gap to the footer to 64px —
+// trimmed here to land on the requested 46px.
+.onboarding-scheduler-field.ant-form-item {
+  margin-bottom: 6px;
+}
+
+// `.onboarding-repeater-item` no longer needs its own divider rule: dividers
+// between items now come from `.step-content-body-title`'s own border-top
+// (each item's "Agent #N" header reuses that class).
+
+// Combined with `.step-content-body-title` on the "Agent #N" header — adds
+// the remove control flush to the right without touching that shared class.
+.onboarding-repeater-item-header {
+  justify-content: space-between;
+}
+
+// Groups the icon + "Agent #N" text so `.onboarding-repeater-item-header`'s
+// space-between treats them as one block instead of spreading icon, text and
+// the remove control apart individually.
+.onboarding-repeater-item-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.onboarding-repeater-remove {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  color: #EF7471;
+  font-family: "Heebo", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  padding-bottom: 1px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+
+  &:hover {
+    color: #EB4B47;
+    border-color: currentColor;
+  }
+}
+
+// First/Last Name sit on their own wrapped line above Email/Role/Phone
+// (`Col` spans overflow the 24-column `Row`, wrapping automatically) — their
+// margin-bottom is what creates the gap before that second line, so it's
+// bumped from antd's 24px default to the requested 30px.
+.onboarding-agent-name-field {
+  margin-bottom: 30px;
+}
+
+.phone-country-select .ant-select-selector {
+  display: flex !important;
+  align-items: center !important;
+  .ant-select-selection-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    // `.ant-select-selection-item` is flex, but its actual child is an
+    // unclassed `<div>` wrapping the flag `<img>` — that div itself isn't
+    // flex, so the image (14px tall inside a 30px-tall div) falls back to
+    // default inline `vertical-align: baseline`, which reserves extra room
+    // below for text descenders — that's the 5px-top/11px-bottom asymmetry.
+    > div {
+      display: flex;
+      align-items: center;
+    }
+  }
+}
+
+.onboarding-repeater-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #3560FB;
+  font-family: "Heebo", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+
+    span {
+    position: relative;
+    top: 1px;
+  }
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  // SVGs default to inline, which leaves a few px of baseline whitespace
+  // around them — that's what was reading as "not centered" against the text.
+  svg {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  // A border-bottom (not `text-decoration`) spans the whole row — icon and
+  // text both — the same fix already used for the "Remove" control, since
+  // `text-decoration` on a flex container only underlines the text child.
+  border-block: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: border-bottom-color 0.2s ease;
+
+  &:hover {
+    border-bottom-color: currentColor;
+  }
+}
+
+.onboarding-repeater-item + .onboarding-repeater-add {
+  position: relative;
+  top: -9px;
+}
+
+// A descendant's margin can't bubble through a flex item's own boundary to
+// reach its flex siblings — confirmed via DevTools computed styles: the
+// `margin-bottom: -4px` above (previously on `.onboarding-repeater-add`
+// itself) applied correctly but never reached the footer gap, because
+// `.step-content-body-wrapper` is a flex item of `.step-content`. Declared
+// here instead, directly on the flex item, so it actually participates in
+// the flex spacing.
+.step-content-body-wrapper {
+  margin-bottom: -10px;
+}
+
+// Category's own `top: -5px` (below) pushed its footer gap out by ~5px
+// since the original 36px baseline was measured, so it needs its own
+// (smaller) compensating value here rather than inheriting -10px or
+// cancelling back to 0 — its `<Form>` is the only one with its own class,
+// used here to target it specifically.
+.step-content-body-wrapper:has(.onboarding-category-form) {
+  margin-bottom: -5px;
+}
+
+.category-suggestion-wrapper + .onboarding-repeater-add {
+  position: relative;
+  top: -5px;
+}
+
+// Was orange/"yellow" — the squarelock icon (grey by default, via
+// `currentColor`) reads as a plain disabled/locked state instead now,
+// darkening to match the rest of the app's hover convention on hover.
+.onboarding-repeater-add-locked {
+  color: #97999E;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #151720;
+  }
+
+  span {
+    position: relative;
+    top: 2px;
+  }
+}
+
+.onboarding-locked-tooltip {
+  .ant-tooltip-inner {
+    background: #151720;
+    box-shadow: 0 4px 8px 0 rgba(10, 11, 15, 0.3);
+    padding: 6px 11px 6px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 16px;
+    word-spacing: 1px;
+    min-height: auto;
+  }
+
+  .ant-tooltip-arrow::before {
+    background: #151720;
+  }
+}
+
+// The "Copy" tooltip on the shortcode field is antd's own built-in
+// `Typography.Paragraph copyable` tooltip — it already sets
+// `getPopupContainer: node => node.parentNode`, so (unlike a default antd
+// Tooltip, which portals to `document.body`) it stays nested inside
+// `.completion-usage-code` and can be reached with a normal selector.
+.completion-usage-code .ant-tooltip-inner {
+  background: #151720;
+  padding: 4px 8px;
+  font-size: 11px;
+  line-height: 1.1;
+  min-height: auto;
+}
+
+.completion-usage-code .ant-tooltip-arrow::before {
+  background: #151720;
+}
+
+.onboarding-repeater-limit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #F8F9FE;
+  border: 1px solid #E7EAFA;
+  color: #494A4C;
+  font-family: "Heebo", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.category-suggestion-wrapper {
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
+
+.category-suggestion-title {
+  color: #494A4C;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top:4px;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+
+.category-suggestion-list {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.category-suggestion-btn {
+  border-radius: 5px;
+  background: #F3F4F9;
+  cursor: pointer;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight:500;
+  line-height: 1;
+  transition:
+    background-color 0.2s ease;
+
+  &:hover {
+    background: #E7EAFA;
+  }
+}
+
+/* Pro Upgrade Modal Styles */
+.upgrade-pro-modal {
+  box-shadow: 0 10px 20px 2px rgba(10, 11, 15, 0.16), 0 2px 6px 0 rgba(10, 11, 15, 0.20);
+
+  .ant-modal-content {
+    padding: 0 !important;
+    border-radius: 10px;
+  }
+
+  .ant-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    height: 38px;
+    width: 38px;
+  }
+}
+
+.upgrade-modal-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0;
+}
+
+.upgrade-modal-header {
+  padding: 22px 26px;
+  display: flex;
+  gap: 20px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #E2E4EA;
+}
+
+.upgrade-modal-header-text {
+  padding-top: 4px;
+  h2 {
+    color: #151720;
+    font-family: "Heebo", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+
+  p {
+    color: #494A4C;
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0;
+    width: 280px;
+  }
+}
+
+
+.upgrade-modal-features {
+  border-radius: 10px;
+  background: #FFF;
+  padding: 30px;
+  padding-top: 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.upgrade-modal-features-header {
+  width: 100%;
+}
+
+.upgrade-modal-features-title {
+  color: #151720;
+  font-family: "Heebo", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 10px 0 12px 0;
+  line-height: 1;
+}
+
+.upgrade-modal-features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-rows: repeat(6, auto);
+  gap: 4px 12px;
+
+  // The modal narrows with the screen; one column before the labels start wrapping.
+  @media (max-width: 660px) {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #151720;
+    font-family: "Heebo", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0;
+    padding: 4px 0;
+    position: relative;
+    line-height: 1;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+}
+
+.upgrade-modal-button {
+  height: 40px;
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  color: #FFFFFF;
+  font-family: "Heebo", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #B26CFF;
+  margin-top: 20px;
+  transition: background-color 0.2s ease;
+  // AntD's default `.ant-btn` box-shadow shows as a faint line under the button.
+  box-shadow: none;
+
+  &:hover {
+    background-color: #F3E9FE !important;
+    color: #151720 !important;
+  }
+}
+
+.onboarding-skip-setup {
+  // Sits below the grey .onboarding-content box. `align-self` works because
+  // .onboarding-container is a column flex container whose children are
+  // otherwise centred/stretched; the offset is that box's own 6px padding, so
+  // the link lines up with the white cards' right edge rather than the grey
+  // box's outer edge.
+  align-self: flex-end;
+  margin-right: 6px;
+  color: #97999E;
+  font-family: "Heebo", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding-bottom: 1px;
+  border-bottom: 1px solid #97999E;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    color: #151720;
+    border-bottom: 1px solid #151720;
+  }
+}
+
+.skip-setup-modal {
+  .skip-modal-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 10px 6px;
+  }
+
+  .skip-modal-title {
+    color: #151720;
+    font-family: "Heebo", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .skip-modal-description {
+    color: #494A4C;
+    font-family: "Heebo", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .skip-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+
+    .ant-btn-primary {
+      background-color: #3560fb;
+      box-shadow: none;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: #5a7eff;
+      }
+    }
+  }
+}

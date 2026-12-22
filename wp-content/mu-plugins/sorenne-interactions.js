@@ -4,7 +4,7 @@
   const bagLink = document.querySelector('.sorenne-bag a');
   if (!page || !page.querySelector('.sorenne-product')) {
     for (const [link, action] of [[searchLink, 'search'], [bagLink, 'bag']]) {
-      if (link) link.addEventListener('click', event => {
+      if (link && link.hash === '#shop') link.addEventListener('click', event => {
         event.preventDefault();
         window.location.assign('/?sorenne=' + action + '#shop');
       });
@@ -84,8 +84,10 @@
   function updateBagCount() {
     const count = products.reduce((sum, product) => sum + (Number(bag[product.id]) || 0), 0);
     const text = bagLink && bagLink.querySelector('.elementor-button-text');
-    if (text) text.textContent = `Bag (${count})`;
-    if (bagLink) bagLink.setAttribute('aria-label', `Bag, ${count} items`);
+    if (bagLink && bagLink.hash === '#shop') {
+      if (text) text.textContent = `Bag (${count})`;
+      bagLink.setAttribute('aria-label', `Bag, ${count} items`);
+    }
     try { sessionStorage.setItem('sorenne-bag', JSON.stringify(bag)); } catch (_) {}
   }
   function showProduct(product) {
@@ -162,9 +164,10 @@
   for (const link of document.querySelectorAll('.sorenne-main-nav a[href$="#shop"], .sorenne-footer a[href$="#shop"]')) {
     link.addEventListener('click', () => filter('all',false));
   }
-  intercept(page.querySelector('.sorenne-view-all a'), () => filter('all', false));
-  intercept(searchLink, showSearch);
-  intercept(bagLink, showBag);
+  const viewAll = page.querySelector('.sorenne-view-all a');
+  if (viewAll && viewAll.hash === '#shop') intercept(viewAll, () => filter('all', false));
+  if (searchLink && searchLink.hash === '#shop') intercept(searchLink, showSearch);
+  if (bagLink && bagLink.hash === '#shop') intercept(bagLink, showBag);
   if (story) {
     story.classList.add('is-enhanced');
     intercept(page.querySelector('.sorenne-story-open a'), () => dialog('Form follows feeling.', d => {

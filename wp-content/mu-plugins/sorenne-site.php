@@ -4,7 +4,10 @@
  * Description: Source-matched collection filtering, product preview, search, bag and editorial dialogs for the native Elementor layout.
  */
 add_action('wp_enqueue_scripts', function() {
-    wp_enqueue_script('sorenne-interactions', plugin_dir_url(__FILE__).'sorenne-interactions.js', [], '1.0.0', true);
+    $ids = get_option('sorenne_build_ids', []);
+    if (!empty($ids['page']) && is_page((int) $ids['page'])) {
+        wp_enqueue_script('sorenne-interactions', plugin_dir_url(__FILE__).'sorenne-interactions.js', [], '1.0.2', true);
+    }
 });
 add_action('wp_head', function() {
     $ids=get_option('sorenne_build_ids',[]);

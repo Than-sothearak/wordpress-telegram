@@ -1,0 +1,1 @@
+!function(){"use strict";var e,t="ekitOpenGutenkitLibrary";try{e=window.sessionStorage.getItem(t),window.sessionStorage.removeItem(t)}catch(i){return}if(e)var r=0,n=window.setInterval(function(){var e=document.querySelector(".gutenkit-template-library-btn");r++,e?(window.clearInterval(n),e.click()):r>100&&window.clearInterval(n)},300)}();

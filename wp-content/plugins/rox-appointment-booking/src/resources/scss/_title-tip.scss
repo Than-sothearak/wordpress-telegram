@@ -1,0 +1,97 @@
+// The tooltip that carries a card title's full text when the card clamps it.
+//
+// Deliberately unscoped, for the same reason as _toast.scss: useClampedTitle
+// portals the tooltip onto <body>, outside the booking panel's wrapper, so a
+// selector nested under the panel would never reach it.
+//
+// It is portalled rather than drawn inside the card because the card grids are
+// `row-capped-grid`, which is `overflow-y: auto` — anything positioned inside
+// a card is clipped at the grid's edge, which is exactly where the tooltip for
+// a card on the last visible row has to go.
+
+.rox-title-tip {
+  position: fixed;
+  // Above the panel and its modal. The panel's own stacking tops out in the
+  // low thousands; a tooltip is the most transient thing on screen and should
+  // never be the thing that lands behind something else.
+  z-index: 999999;
+
+  // `left`/`top` are the anchor point the hook measures, not the box's corner:
+  // the transform below centres the tooltip horizontally on the title and
+  // lifts it clear of the anchor, so the hook can position it from the title's
+  // rect alone without having measured the tooltip first.
+  transform: translate(-50%, -100%);
+
+  max-width: 280px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+
+  background: #151720;
+  color: #fff;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+
+  font-family: var(--rox-font-family, "Heebo", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+
+  // The whole point is to show the name the card could not: it wraps freely
+  // and is never itself clamped.
+  white-space: normal;
+  overflow-wrap: anywhere;
+
+  // The tooltip sits under the pointer's path to the card. Letting it take
+  // pointer events would make it steal the hover that is keeping it open, and
+  // the pair would flicker.
+  pointer-events: none;
+
+  // Appears at once rather than on the ~1s delay the native `title` takes —
+  // reading the name is the task, so waiting for it is the whole complaint.
+  // The fade is short enough not to read as a delay.
+  animation: rox-title-tip-in 0.12s ease-out;
+}
+
+// Flipped below the anchor when there is no room above it, so a card on the
+// first row keeps its tooltip on screen.
+.rox-title-tip--below {
+  transform: translate(-50%, 0);
+}
+
+// The arrow, drawn as a rotated square tucked behind the body so only its
+// corner shows past the edge.
+.rox-title-tip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.rox-title-tip--above::after {
+  bottom: -3px;
+}
+
+.rox-title-tip--below::after {
+  top: -3px;
+}
+
+@keyframes rox-title-tip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Respect a reduced-motion preference: the tooltip still appears instantly,
+// it just does not fade in.
+@media (prefers-reduced-motion: reduce) {
+  .rox-title-tip {
+    animation: none;
+  }
+}
