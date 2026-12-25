@@ -1,16 +1,13 @@
-/* Site-specific layout details for the native ShopEngine widgets. */
+/* Catalog layout */
 .sorenne-shopengine-archive {
-    --sorenne-paper: #f4f1eb;
-    --sorenne-ink: #11110f;
-    --sorenne-line: #96918a;
     max-width: 1800px;
     margin-inline: auto;
-    font-family: Inter, Arial, sans-serif;
+    font-family: var(--sorenne-sans);
     color: var(--sorenne-ink);
 }
 
 body.sorenne-catalog {
-    background: #f4f1eb;
+    background: var(--sorenne-paper);
 }
 
 .sorenne-shopengine-archive .archive-title {
@@ -18,16 +15,28 @@ body.sorenne-catalog {
     margin: 0;
 }
 
-.sorenne-shopengine-archive .shopengine-archive-description:empty {
+.shopengine-archive-description:empty {
     display: none;
 }
 
-.sorenne-shopengine-archive .shopengine-archive-products .product .woocommerce-loop-product__title {
+.sorenne-catalog .shop-container {
+    width: 100%;
+    max-width: 1800px !important;
+    padding-inline: 0 !important;
+    margin-inline: auto;
+}
+
+.sorenne-catalog .shop-container>.row {
+    margin: 0 !important;
+}
+
+/* Product cards */
+.shopengine-archive-products .woocommerce-loop-product__title {
     letter-spacing: .12em;
     overflow-wrap: anywhere;
 }
 
-.sorenne-shopengine-archive .shopengine-archive-products .product .attachment-woocommerce_thumbnail {
+.shopengine-archive-products .attachment-woocommerce_thumbnail {
     aspect-ratio: .86;
     margin-bottom: 0 !important;
     object-fit: cover;
@@ -35,16 +44,11 @@ body.sorenne-catalog {
     transition: transform .65s cubic-bezier(.2, .8, .2, 1);
 }
 
-.sorenne-shopengine-archive .shopengine-archive-products .product .woocommerce-LoopProduct-link {
+.shopengine-archive-products :is(.woocommerce-LoopProduct-link, .product-thumb, .img-wrap) {
     overflow: hidden;
 }
 
-.sorenne-shopengine-archive .shopengine-archive-products .product .product-thumb,
-.sorenne-shopengine-archive .shopengine-archive-products .product .img-wrap {
-    overflow: hidden;
-}
-
-.sorenne-shopengine-archive .shopengine-archive-products .product .attachment-woocommerce_thumbnail:hover {
+.shopengine-archive-products .attachment-woocommerce_thumbnail:hover {
     transform: scale(1.035);
 }
 
@@ -57,20 +61,58 @@ body.sorenne-catalog {
     letter-spacing: .12em;
 }
 
-.sorenne-shopengine-archive .sorenne-stock-status {
+.shopengine-archive-products .product .price {
+    min-height: 28px;
+}
+
+.shopengine-archive-products .shopengine-product-description-footer {
+    width: 100%;
+}
+
+.shopengine-archive-products .nv-card-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.shopengine-archive-products .woocommerce-loop-product__link {
+    flex: 1;
+}
+
+.sorenne-stock-status {
     display: block;
-    font: 400 11px/1.4 Inter, Arial, sans-serif;
+    font: 400 11px/1.4 var(--sorenne-sans);
     margin: 4px 2px;
     order: 4;
     color: var(--sorenne-ink) !important;
 }
 
-.sorenne-shopengine-archive .sorenne-archive-filters {
+.shopengine-archive-products .product .onsale {
+    color: var(--sorenne-sale-color, #11110f) !important;
+    border-radius: 0;
+}
+
+/* Solace overrides */
+body .elementor .sorenne-shopengine-archive .shopengine-archive-products ul.products li.product .img-wrap img {
+    margin-bottom: 0 !important;
+}
+
+body .elementor .sorenne-shopengine-archive .shopengine-archive-products ul.products li.product .woocommerce-loop-product__title {
+    display: block !important;
+}
+
+body .elementor .sorenne-shopengine-archive .shopengine-archive-products ul.products li.product :is(.sp-product-image, .img-wrap) {
+    height: auto !important;
+    max-height: none !important;
+}
+
+/* Filters and search */
+.sorenne-archive-filters {
     border-block: 1px solid var(--sorenne-line);
     padding: 14px 0;
 }
 
-.sorenne-shopengine-archive .sorenne-archive-filters summary {
+.sorenne-archive-filters summary {
     cursor: pointer;
     font-size: 12px;
     font-weight: 700;
@@ -78,7 +120,7 @@ body.sorenne-catalog {
     text-transform: uppercase;
 }
 
-.sorenne-shopengine-archive .sorenne-filter-form {
+.sorenne-filter-form {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
     gap: 16px;
@@ -86,7 +128,7 @@ body.sorenne-catalog {
     margin-top: 20px;
 }
 
-.sorenne-shopengine-archive .sorenne-filter-form label {
+.sorenne-filter-form label {
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -94,8 +136,7 @@ body.sorenne-catalog {
     font-size: 12px;
 }
 
-.sorenne-shopengine-archive .sorenne-filter-form input:not([type=checkbox]),
-.sorenne-shopengine-archive .sorenne-filter-form select {
+.sorenne-filter-form :is(input:not([type=checkbox]), select) {
     background: transparent;
     color: var(--sorenne-ink);
     border: 1px solid var(--sorenne-line);
@@ -103,64 +144,47 @@ body.sorenne-catalog {
     box-shadow: none;
     min-height: 44px;
     padding: 8px 12px;
-    font: 400 13px/1.4 Inter, Arial, sans-serif;
+    font: 400 13px/1.4 var(--sorenne-sans);
     max-width: 100%;
 }
 
-.sorenne-shopengine-archive .sorenne-filter-form .sorenne-sale-filter {
+.sorenne-filter-form .sorenne-sale-filter {
     flex-direction: row;
     align-items: center;
     min-height: 44px;
 }
 
-.sorenne-shopengine-archive .sorenne-filter-actions {
+.sorenne-filter-actions {
     display: flex;
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
 }
 
-.sorenne-shopengine-archive .sorenne-filter-actions .button {
+.sorenne-filter-actions .button {
     background: transparent;
     color: var(--sorenne-ink);
     border: 1px solid var(--sorenne-ink);
     border-radius: 0;
     min-height: 44px;
-    font: 700 11px/1.4 Inter, Arial, sans-serif;
+    font: 700 11px/1.4 var(--sorenne-sans);
     letter-spacing: .12em;
     text-transform: uppercase;
     padding: 10px 14px;
 }
 
-.sorenne-shopengine-archive .sorenne-filter-actions .button:hover {
+.sorenne-filter-actions .button:hover {
     background: var(--sorenne-ink);
     color: var(--sorenne-paper);
 }
 
-.sorenne-shopengine-archive .sorenne-filter-actions a {
+.sorenne-filter-actions a {
     text-decoration: underline;
     color: var(--sorenne-ink);
     font-size: 12px;
 }
 
-.sorenne-shopengine-archive :is(a, button, input, select, summary):focus-visible {
-    outline: 2px solid #625d54;
-    outline-offset: 4px;
-}
-
-@media(prefers-reduced-motion:reduce) {
-    .sorenne-shopengine-archive .attachment-woocommerce_thumbnail {
-        transition: none;
-    }
-}
-
-/* Solace's more specific sale-color rule must follow the editable widget value. */
-.sorenne-shopengine-archive .shopengine-archive-products .product span.onsale {
-    color: var(--sorenne-sale-color, #11110f) !important;
-    border-radius: 0;
-}
-
-.sorenne-shopengine-archive .shopengine-advanced-search .search-input-group {
+.shopengine-advanced-search .search-input-group {
     border-color: var(--sorenne-line) !important;
 }
 
@@ -169,53 +193,21 @@ body.sorenne-catalog {
     letter-spacing: .08em;
     text-transform: uppercase;
     font-weight: 700;
-}
-
-.sorenne-shopengine-archive .shopengine-archive-products .product .shopengine-product-description-footer {
-    width: 100%;
-}
-
-.sorenne-shopengine-archive .shopengine-archive-products .product .nv-card-content-wrapper {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-.sorenne-shopengine-archive .shopengine-archive-products .product .woocommerce-loop-product__link {
-    flex: 1;
-}
-
-.sorenne-shopengine-archive .shopengine-advanced-search .search-input-group .search-btn {
     order: 2;
 }
 
-.sorenne-shopengine-archive .shopengine-advanced-search .search-input-group input {
+.shopengine-advanced-search input {
     order: 1;
 }
 
-/* Solace's product thumbnail spacing predates the editable ShopEngine controls. */
-body .elementor .sorenne-shopengine-archive .shopengine-archive-products ul.products li.product .img-wrap img {
-    margin-bottom: 0 !important;
+.sorenne-shopengine-archive :is(a, button, input, select, summary):focus-visible {
+    outline: 2px solid #625d54;
+    outline-offset: 4px;
 }
 
-/* The Solace loop expects an h5; keep ShopEngine's editable title tag visible. */
-body .elementor .sorenne-shopengine-archive .shopengine-archive-products ul.products li.product .woocommerce-loop-product__title {
-    display: block !important;
-}
 
-/* Use Elementor's container padding as the archive's horizontal gutter. */
-body.sorenne-catalog .wrapper>.container.shop-container {
-    width: 100%;
-    max-width: 1800px !important;
-    padding-inline: 0 !important;
-    margin-inline: auto;
-}
-
-body.sorenne-catalog .wrapper>.shop-container>.row {
-    margin: 0 !important;
-}
-
-body .elementor .sorenne-shopengine-archive .shopengine-archive-products ul.products li.product :is(.sp-product-image, .img-wrap) {
-    height: auto !important;
-    max-height: none !important;
+@media (prefers-reduced-motion: reduce) {
+    .shopengine-archive-products .attachment-woocommerce_thumbnail {
+        transition: none;
+    }
 }
